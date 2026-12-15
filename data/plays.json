@@ -4593,6 +4593,13 @@
  },
  {
   "station": "triplej",
+  "played_time": "2026-11-12T08:15:48+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
+  "station": "triplej",
   "played_time": "2026-11-12T09:22:46+00:00",
   "artist": "Juice Webster",
   "track": "Pretty Please",
@@ -4838,6 +4845,13 @@
  },
  {
   "station": "triplej",
+  "played_time": "2026-11-15T22:51:59+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "triplej",
   "played_time": "2026-11-16T00:20:41+00:00",
   "artist": "daezy",
   "track": "I WANT YOU",
@@ -4856,6 +4870,20 @@
   "artist": "Teen Jesus and the Jean Teasers",
   "track": "GO WASTE MY TIME",
   "logged_as": "Teen Jesus And The Jean Teasers – GO WASTE MY TIME"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-11-16T09:44:03+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-11-16T09:48:13+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
  },
  {
   "station": "triplej",
@@ -4912,6 +4940,13 @@
   "artist": "Juice Webster",
   "track": "Pretty Please",
   "logged_as": "Juice Webster – Pretty Please"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-11-17T05:07:54+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
  },
  {
   "station": "triplej",
@@ -5264,11 +5299,25 @@
   "logged_as": "Daezy – I WANT YOU"
  },
  {
+  "station": "unearthed",
+  "played_time": "2026-11-22T23:36:33+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
   "station": "triplej",
   "played_time": "2026-11-23T00:07:05+00:00",
   "artist": "Lucky",
   "track": "Take It",
   "logged_as": "Lucky – Take It"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-11-23T02:22:18+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
  },
  {
   "station": "triplej",
@@ -5278,11 +5327,32 @@
   "logged_as": "Lara Buchanan – Only Once"
  },
  {
+  "station": "unearthed",
+  "played_time": "2026-11-23T07:36:24+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-11-23T07:54:16+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
   "station": "triplej",
   "played_time": "2026-11-23T08:04:28+00:00",
   "artist": "daezy",
   "track": "I WANT YOU",
   "logged_as": "Daezy – I WANT YOU"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-11-23T08:36:57+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
  },
  {
   "station": "unearthed",
@@ -5328,6 +5398,13 @@
  },
  {
   "station": "triplej",
+  "played_time": "2026-11-23T20:54:03+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
+  "station": "triplej",
   "played_time": "2026-11-23T23:29:28+00:00",
   "artist": "daezy",
   "track": "I WANT YOU",
@@ -5370,6 +5447,20 @@
  },
  {
   "station": "triplej",
+  "played_time": "2026-11-24T12:23:08+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-11-24T12:50:31+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
+  "station": "triplej",
   "played_time": "2026-11-24T14:53:47+00:00",
   "artist": "daezy",
   "track": "I WANT YOU",
@@ -5381,6 +5472,13 @@
   "artist": "Lara Buchanan",
   "track": "Only Once",
   "logged_as": "Lara Buchanan – Only Once"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-11-24T17:19:35+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
  },
  {
   "station": "unearthed",
@@ -5395,6 +5493,13 @@
   "artist": "Juice Webster",
   "track": "Pretty Please",
   "logged_as": "Juice Webster – Pretty Please"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-11-24T19:22:17+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
  },
  {
   "station": "triplej",
@@ -5412,6 +5517,20 @@
  },
  {
   "station": "triplej",
+  "played_time": "2026-11-25T02:41:06+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-11-25T04:36:28+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
+  "station": "triplej",
   "played_time": "2026-11-25T08:14:16+00:00",
   "artist": "Teen Jesus and the Jean Teasers",
   "track": "GO WASTE MY TIME",
@@ -5426,10 +5545,31 @@
  },
  {
   "station": "triplej",
+  "played_time": "2026-11-25T14:23:46+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "triplej",
   "played_time": "2026-11-25T16:15:34+00:00",
   "artist": "Lucky",
   "track": "Take It",
   "logged_as": "Lucky – Take It"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-11-25T17:41:25+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-11-25T20:07:51+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
  },
  {
   "station": "unearthed",
@@ -5444,6 +5584,13 @@
   "artist": "Teen Jesus and the Jean Teasers",
   "track": "GO WASTE MY TIME",
   "logged_as": "Teen Jesus and the Jean Teasers – GO WASTE MY TIME"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-11-26T00:33:07+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
  },
  {
   "station": "triplej",
@@ -5482,6 +5629,13 @@
  },
  {
   "station": "triplej",
+  "played_time": "2026-11-26T05:56:42+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "triplej",
   "played_time": "2026-11-26T07:08:37+00:00",
   "artist": "daezy",
   "track": "I WANT YOU",
@@ -5496,10 +5650,31 @@
  },
  {
   "station": "triplej",
+  "played_time": "2026-11-26T07:31:15+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-11-26T11:23:35+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
+  "station": "triplej",
   "played_time": "2026-11-26T16:24:27+00:00",
   "artist": "daezy",
   "track": "I WANT YOU",
   "logged_as": "Daezy – I WANT YOU"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-11-26T16:39:40+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
  },
  {
   "station": "unearthed",
@@ -5521,6 +5696,27 @@
   "artist": "Lara Buchanan",
   "track": "Only Once",
   "logged_as": "Lara Buchanan – Only Once"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-11-27T02:34:01+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-11-27T02:36:23+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-11-27T03:44:53+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
  },
  {
   "station": "unearthed",
@@ -5566,6 +5762,13 @@
  },
  {
   "station": "unearthed",
+  "played_time": "2026-11-27T17:45:52+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
+  "station": "unearthed",
   "played_time": "2026-11-27T18:45:14+00:00",
   "artist": "Juice Webster",
   "track": "Pretty Please",
@@ -5601,6 +5804,20 @@
  },
  {
   "station": "triplej",
+  "played_time": "2026-11-27T23:52:10+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-11-28T00:07:40+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "triplej",
   "played_time": "2026-11-28T00:22:20+00:00",
   "artist": "Lucky",
   "track": "Take It",
@@ -5612,6 +5829,20 @@
   "artist": "daezy",
   "track": "I WANT YOU",
   "logged_as": "Daezy – I WANT YOU"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-11-28T01:40:33+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-11-28T03:32:25+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
  },
  {
   "station": "unearthed",
@@ -5649,6 +5880,13 @@
   "logged_as": "Lara Buchanan – Only Once"
  },
  {
+  "station": "triplej",
+  "played_time": "2026-11-28T18:05:27+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
   "station": "unearthed",
   "played_time": "2026-11-28T18:41:43+00:00",
   "artist": "Lucky",
@@ -5661,6 +5899,13 @@
   "artist": "daezy",
   "track": "I WANT YOU",
   "logged_as": "Daezy – I WANT YOU"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-11-28T20:22:09+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
  },
  {
   "station": "unearthed",
@@ -5685,6 +5930,13 @@
  },
  {
   "station": "triplej",
+  "played_time": "2026-11-29T03:04:09+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "triplej",
   "played_time": "2026-11-29T03:07:18+00:00",
   "artist": "daezy",
   "track": "I WANT YOU",
@@ -5696,6 +5948,13 @@
   "artist": "Lara Buchanan",
   "track": "Only Once",
   "logged_as": "Lara Buchanan – Only Once"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-11-29T06:47:30+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
  },
  {
   "station": "triplej",
@@ -5710,6 +5969,13 @@
   "artist": "Juice Webster",
   "track": "Pretty Please",
   "logged_as": "Juice Webster – Pretty Please"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-11-29T14:50:24+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
  },
  {
   "station": "triplej",
@@ -5755,6 +6021,13 @@
  },
  {
   "station": "triplej",
+  "played_time": "2026-11-30T05:06:59+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "triplej",
   "played_time": "2026-11-30T08:07:40+00:00",
   "artist": "Juice Webster",
   "track": "Pretty Please",
@@ -5790,6 +6063,20 @@
  },
  {
   "station": "triplej",
+  "played_time": "2026-11-30T16:49:57+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-11-30T23:33:08+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "triplej",
   "played_time": "2026-12-01T00:22:16+00:00",
   "artist": "daezy",
   "track": "I WANT YOU",
@@ -5801,6 +6088,13 @@
   "artist": "Juice Webster",
   "track": "Pretty Please",
   "logged_as": "Juice Webster – Pretty Please"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-01T03:37:14+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
  },
  {
   "station": "unearthed",
@@ -5822,6 +6116,13 @@
   "artist": "daezy",
   "track": "I WANT YOU",
   "logged_as": "Daezy – I WANT YOU"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-01T12:51:36+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
  },
  {
   "station": "triplej",
@@ -5852,11 +6153,25 @@
   "logged_as": "Lucky – Take It"
  },
  {
+  "station": "unearthed",
+  "played_time": "2026-12-01T21:12:26+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
   "station": "triplej",
   "played_time": "2026-12-01T21:55:43+00:00",
   "artist": "Lara Buchanan",
   "track": "Gold",
   "logged_as": "Lara Buchanan – Gold"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-02T02:10:48+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
  },
  {
   "station": "triplej",
@@ -5874,6 +6189,20 @@
  },
  {
   "station": "triplej",
+  "played_time": "2026-12-02T09:10:46+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-02T09:42:28+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "triplej",
   "played_time": "2026-12-02T09:49:57+00:00",
   "artist": "Lucky",
   "track": "Take It",
@@ -5885,6 +6214,13 @@
   "artist": "daezy",
   "track": "I WANT YOU",
   "logged_as": "Daezy – I WANT YOU"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-02T11:28:00+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
  },
  {
   "station": "unearthed",
@@ -5906,6 +6242,20 @@
   "artist": "Juice Webster",
   "track": "Pretty Please",
   "logged_as": "Juice Webster – Pretty Please"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-03T04:21:49+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-03T05:56:01+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
  },
  {
   "station": "unearthed",
@@ -5943,11 +6293,32 @@
   "logged_as": "Daezy – I WANT YOU"
  },
  {
+  "station": "unearthed",
+  "played_time": "2026-12-03T22:43:31+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-03T23:30:09+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
   "station": "triplej",
   "played_time": "2026-12-04T01:27:23+00:00",
   "artist": "Lucky",
   "track": "Take It",
   "logged_as": "Lucky – Take It"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-04T01:38:05+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
  },
  {
   "station": "unearthed",
@@ -5962,6 +6333,13 @@
   "artist": "Juice Webster",
   "track": "Pretty Please",
   "logged_as": "Juice Webster – Pretty Please"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-04T14:32:39+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
  },
  {
   "station": "triplej",
@@ -5985,11 +6363,25 @@
   "logged_as": "Daezy – I WANT YOU"
  },
  {
+  "station": "triplej",
+  "played_time": "2026-12-04T16:52:00+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
   "station": "unearthed",
   "played_time": "2026-12-04T16:56:29+00:00",
   "artist": "daezy",
   "track": "I WANT YOU",
   "logged_as": "Daezy – I WANT YOU"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-04T21:53:14+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
  },
  {
   "station": "unearthed",
@@ -6013,11 +6405,32 @@
   "logged_as": "Lucky – Take It"
  },
  {
+  "station": "triplej",
+  "played_time": "2026-12-05T00:52:03+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-05T06:18:16+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
   "station": "unearthed",
   "played_time": "2026-12-05T06:56:42+00:00",
   "artist": "Lucky",
   "track": "Take It",
   "logged_as": "Lucky – Take It"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-05T08:31:31+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
  },
  {
   "station": "unearthed",
@@ -6041,6 +6454,13 @@
   "logged_as": "Juice Webster – Pretty Please"
  },
  {
+  "station": "unearthed",
+  "played_time": "2026-12-05T17:54:18+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
   "station": "triplej",
   "played_time": "2026-12-05T21:17:59+00:00",
   "artist": "daezy",
@@ -6055,6 +6475,13 @@
   "logged_as": "Daezy – I WANT YOU"
  },
  {
+  "station": "triplej",
+  "played_time": "2026-12-05T22:33:35+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
   "station": "unearthed",
   "played_time": "2026-12-05T22:52:06+00:00",
   "artist": "Juice Webster",
@@ -6067,6 +6494,13 @@
   "artist": "Teen Jesus and the Jean Teasers",
   "track": "GO WASTE MY TIME",
   "logged_as": "Teen Jesus and the Jean Teasers – GO WASTE MY TIME"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-06T03:56:10+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
  },
  {
   "station": "triplej",
@@ -6097,11 +6531,25 @@
   "logged_as": "Daezy – I WANT YOU"
  },
  {
+  "station": "unearthed",
+  "played_time": "2026-12-06T11:44:49+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
   "station": "triplej",
   "played_time": "2026-12-06T12:42:23+00:00",
   "artist": "Lucky",
   "track": "Take It",
   "logged_as": "Lucky – Take It"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-06T12:59:41+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
  },
  {
   "station": "triplej",
@@ -6126,10 +6574,24 @@
  },
  {
   "station": "unearthed",
+  "played_time": "2026-12-07T01:36:53+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
+  "station": "unearthed",
   "played_time": "2026-12-07T01:58:01+00:00",
   "artist": "Juice Webster",
   "track": "Pretty Please",
   "logged_as": "Juice Webster – Pretty Please"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-07T05:16:52+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
  },
  {
   "station": "triplej",
@@ -6168,6 +6630,13 @@
  },
  {
   "station": "triplej",
+  "played_time": "2026-12-07T17:01:46+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "triplej",
   "played_time": "2026-12-07T17:44:50+00:00",
   "artist": "daezy",
   "track": "I WANT YOU",
@@ -6188,11 +6657,32 @@
   "logged_as": "Juice Webster – Pretty Please"
  },
  {
+  "station": "unearthed",
+  "played_time": "2026-12-07T21:34:17+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-08T01:20:35+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
   "station": "triplej",
   "played_time": "2026-12-08T01:33:42+00:00",
   "artist": "Lucky",
   "track": "Take It",
   "logged_as": "Lucky – Take It"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-08T07:19:53+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
  },
  {
   "station": "unearthed",
@@ -6210,6 +6700,13 @@
  },
  {
   "station": "triplej",
+  "played_time": "2026-12-08T13:04:02+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "triplej",
   "played_time": "2026-12-08T13:18:56+00:00",
   "artist": "daezy",
   "track": "I WANT YOU",
@@ -6223,11 +6720,25 @@
   "logged_as": "Juice Webster – Pretty Please"
  },
  {
+  "station": "unearthed",
+  "played_time": "2026-12-08T15:24:31+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
   "station": "triplej",
   "played_time": "2026-12-08T18:48:08+00:00",
   "artist": "Lucky",
   "track": "Take It",
   "logged_as": "Lucky – Take It"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-08T18:50:29+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
  },
  {
   "station": "unearthed",
@@ -6249,6 +6760,20 @@
   "artist": "Juice Webster",
   "track": "Pretty Please",
   "logged_as": "Juice Webster – Pretty Please"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-09T02:10:04+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-09T05:15:32+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
  },
  {
   "station": "unearthed",
@@ -6273,6 +6798,13 @@
  },
  {
   "station": "triplej",
+  "played_time": "2026-12-09T16:27:43+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "triplej",
   "played_time": "2026-12-09T17:31:33+00:00",
   "artist": "Juice Webster",
   "track": "Pretty Please",
@@ -6280,10 +6812,24 @@
  },
  {
   "station": "triplej",
+  "played_time": "2026-12-09T22:06:23+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "triplej",
   "played_time": "2026-12-09T22:39:19+00:00",
   "artist": "Teen Jesus and the Jean Teasers",
   "track": "GO WASTE MY TIME",
   "logged_as": "Teen Jesus and the Jean Teasers – GO WASTE MY TIME"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-10T00:32:16+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
  },
  {
   "station": "triplej",
@@ -6314,11 +6860,25 @@
   "logged_as": "The Good Kids – No Parks (at the Beach)"
  },
  {
+  "station": "unearthed",
+  "played_time": "2026-12-10T12:00:07+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
   "station": "triplej",
   "played_time": "2026-12-10T13:24:13+00:00",
   "artist": "Lucky",
   "track": "Take It",
   "logged_as": "Lucky – Take It"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-10T13:28:16+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
  },
  {
   "station": "triplej",
@@ -6333,6 +6893,13 @@
   "artist": "Lucky",
   "track": "Take It",
   "logged_as": "Lucky – Take It"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-11T03:26:09+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
  },
  {
   "station": "unearthed",
@@ -6371,10 +6938,31 @@
  },
  {
   "station": "triplej",
+  "played_time": "2026-12-11T16:55:05+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "triplej",
   "played_time": "2026-12-11T18:04:08+00:00",
   "artist": "daezy",
   "track": "I WANT YOU",
   "logged_as": "Daezy – I WANT YOU"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-11T18:15:56+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-11T18:47:18+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
  },
  {
   "station": "unearthed",
@@ -6382,6 +6970,13 @@
   "artist": "Juice Webster",
   "track": "Pretty Please",
   "logged_as": "Juice Webster – Pretty Please"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-11T23:22:21+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
  },
  {
   "station": "triplej",
@@ -6413,10 +7008,24 @@
  },
  {
   "station": "unearthed",
+  "played_time": "2026-12-12T09:00:01+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
+  "station": "unearthed",
   "played_time": "2026-12-12T09:12:54+00:00",
   "artist": "Juice Webster",
   "track": "Pretty Please",
   "logged_as": "Juice Webster – Pretty Please"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-12T15:00:16+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
  },
  {
   "station": "triplej",
@@ -6447,11 +7056,32 @@
   "logged_as": "Lucky – Take It"
  },
  {
+  "station": "triplej",
+  "played_time": "2026-12-12T21:19:56+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-13T03:04:56+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
   "station": "unearthed",
   "played_time": "2026-12-13T11:58:29+00:00",
   "artist": "Lucky",
   "track": "Take It",
   "logged_as": "Lucky – Take It"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-13T13:05:15+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
  },
  {
   "station": "unearthed",
@@ -6497,10 +7127,24 @@
  },
  {
   "station": "triplej",
+  "played_time": "2026-12-13T17:43:17+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "triplej",
   "played_time": "2026-12-13T21:51:48+00:00",
   "artist": "daezy",
   "track": "I WANT YOU",
   "logged_as": "Daezy – I WANT YOU"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-14T00:06:34+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
  },
  {
   "station": "triplej",
@@ -6546,6 +7190,13 @@
  },
  {
   "station": "triplej",
+  "played_time": "2026-12-14T16:44:34+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
+  "station": "triplej",
   "played_time": "2026-12-14T17:12:45+00:00",
   "artist": "daezy",
   "track": "I WANT YOU",
@@ -6566,6 +7217,13 @@
   "logged_as": "Juice Webster – Pretty Please"
  },
  {
+  "station": "unearthed",
+  "played_time": "2026-12-14T20:02:39+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
   "station": "triplej",
   "played_time": "2026-12-14T23:29:54+00:00",
   "artist": "Mid Drift",
@@ -6578,6 +7236,27 @@
   "artist": "daezy",
   "track": "I WANT YOU",
   "logged_as": "Daezy – I WANT YOU"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-15T01:23:20+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-15T02:25:26+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-15T06:07:53+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
  },
  {
   "station": "unearthed",
