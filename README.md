@@ -29,7 +29,8 @@ Counts spins of Community Music roster tracks on triple j, Double J and triple j
 
 ## Day to day
 
-- **Add or remove tracks**: edit `roster.csv` in GitHub (pencil icon). Two columns, `artist,track`, spelled as they appear on the release. Small differences (capitals, "feat.", "(Radio Edit)", "&" vs "and") are handled automatically; remixes are counted separately unless you list the remix title.
+- **Add or remove tracks**: edit `roster.csv` in GitHub (pencil icon). Columns: `artist,track,rotation_add`, with artist and track spelled as they appear on the release.
+- **Rotation adds vs spot plays**: put the date a track was added to triple j rotation in `rotation_add` (DD/MM/YYYY, e.g. `02/11/2026`) and leave it blank for tracks that aren't on rotation. Tracks with a date get rotation statuses and alerts (New add, High / Medium / Light rotation, Stepping down, etc.); tracks without one show as First play, Spot plays or No recent plays, with alerts for an artist's first triple j play and a flag if a track starts getting regular spins without an add date. A future date shows as “Add due”. Changes show up after the next sweep (daily, or Actions → Run workflow). Without a `rotation_add` column, every track is treated as on rotation. Small differences (capitals, "feat.", "(Radio Edit)", "&" vs "and") are handled automatically; remixes are counted separately unless you list the remix title.
 - **Change recipients**: update the `EMAIL_TO` secret.
 - **Run a sweep now**: Actions → Run workflow.
 - **Change stations**: edit `stations` in `config.json` (known IDs: `triplej`, `doublej`, `unearthed`).

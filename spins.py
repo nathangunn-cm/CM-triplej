@@ -82,14 +82,46 @@ def artist_matches(roster_artist: str, play_artists: list[str]) -> bool:
     return False
 
 
+ROTATION_ADD_COLUMNS = ("rotation_add", "rotation_add_date", "rotation_added", "added_to_rotation", "add_date")
+HAS_ROTATION_COLUMN = False
+
+
+def parse_add_date(value: str, where: str) -> str:
+    """Accepts 14/12/2026, 14/12/26, 2026-12-14 or 14 Dec 2026; returns YYYY-MM-DD or ''."""
+    value = (value or "").strip()
+    if not value:
+        return ""
+    for fmt in ("%d/%m/%Y", "%d/%m/%y", "%Y-%m-%d", "%d-%m-%Y", "%d %b %Y", "%d %B %Y"):
+        try:
+            return datetime.strptime(value, fmt).date().isoformat()
+        except ValueError:
+            pass
+    print(f"Warning: couldn't read rotation add date '{value}' for {where}; use DD/MM/YYYY. Ignoring it.")
+    return ""
+
+
 def load_roster() -> list[dict]:
+    """roster.csv columns: artist, track, and optionally rotation_add (date the track was added to
+    rotation; leave blank for spot plays) and group. Header names are case-insensitive."""
+    global HAS_ROTATION_COLUMN
     rows = []
     with open(ROOT / "roster.csv", newline="", encoding="utf-8-sig") as f:
-        for r in csv.DictReader(f):
-            artist, track = (r.get("artist") or "").strip(), (r.get("track") or "").strip()
-            group = (r.get("group") or "").strip()
+        reader = csv.DictReader(f)
+        canon = lambda h: re.sub(r"[^a-z0-9]+", "_", (h or "").strip().lower()).strip("_")
+        cols = {canon(h): h for h in (reader.fieldnames or [])}
+        col = lambda *names: next((cols[n] for n in names if n in cols), None)
+        c_artist, c_track = col("artist"), col("track", "song", "songtitle", "song_title", "title")
+        c_group, c_add = col("group"), col(*ROTATION_ADD_COLUMNS)
+        HAS_ROTATION_COLUMN = c_add is not None
+        for r in reader:
+            artist = (r.get(c_artist) or "").strip() if c_artist else ""
+            track = (r.get(c_track) or "").strip() if c_track else ""
             if artist and track:
-                rows.append({"artist": artist, "track": track, "group": group, "key": norm_title(track)})
+                row = {"artist": artist, "track": track, "group": (r.get(c_group) or "").strip() if c_group else "",
+                       "key": norm_title(track)}
+                if c_add:
+                    row["rotation_add"] = parse_add_date(r.get(c_add), f"{artist} – {track}")
+                rows.append(row)
     return rows
 
 
@@ -239,7 +271,8 @@ def write_dashboard_data(plays: list[dict], roster: list[dict], fetched_from: da
         "timezone": CONFIG.get("timezone"),
         "stations": CONFIG["stations"],
         "station_labels": LABELS,
-        "roster": [{"artist": r["artist"], "track": r["track"], "group": r["group"]} for r in roster],
+        "roster": [{"artist": r["artist"], "track": r["track"], "group": r["group"],
+                    **({"rotation_add": r.get("rotation_add", "")} if HAS_ROTATION_COLUMN else {})} for r in roster],
         "plays": plays,
     }, ensure_ascii=False))
 
