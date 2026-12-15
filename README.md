@@ -5,6 +5,7 @@ Counts spins of Community Music roster tracks on triple j, Double J and triple j
 - **Daily** (around 6am Melbourne): collects the last two days of plays and updates the dashboard.
 - **Mondays** (around 7:30am Melbourne): also emails the 7-day summary to the team.
 - **Dashboard**: open any time; filter by 7 / 28 / 90 days, by station, or by artist; click a track to see every spin with date and time.
+- **Airplay report**: the purple *Airplay report* button (or *Airplay report for this track* inside an expanded track) builds a Community Music–branded A4 report for the whole roster, chosen artists or chosen tracks, over 7 / 14 / 21 / 28 / 42 / 56 / 90 days, all time or custom dates. It breaks spins down by daypart (weekday prime time, evenings & weekends, overnight), shows when they landed by day and hour, the trend, a per-track table and the full spin log. Use *Save as PDF* or *Download CSV* at the top of the report. Report links can be shared or bookmarked; any number of days works in the link, e.g. `report.html?days=35`.
 
 ## One-time setup (about 20 minutes)
 
@@ -38,3 +39,4 @@ Counts spins of Community Music roster tracks on triple j, Double J and triple j
 - The ABC feed isn't an official public API and could change. If a sweep fails, the Actions tab shows the error and nothing is overwritten.
 - Plays aired off vinyl or CD (mostly late-night specialist shows) may not be logged by ABC, so treat counts as a floor.
 - History is kept in `data/plays.json` from the day you start, so trends build up over time.
+- Report dayparts are clock-based and named after triple j's weekday shows. To change the hours (e.g. a schedule change), edit `DAYPARTS` near the top of the script in `docs/report.html`.
