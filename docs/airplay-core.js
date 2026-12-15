@@ -26,7 +26,8 @@ window.CMAirplay = (() => {
     station: "triplej",
     // level = average spins a week over the last 2 weeks
     levels: [ { min: 14, id: "high" }, { min: 7, id: "medium" }, { min: 3, id: "light" }, { min: 0.5, id: "occasional" } ],
-    newDays: 14,             // first spin on the station within this many days = "New add"
+    newDays: 14,             // added to rotation (or first spin) within this many days = "New add" / "First play"
+    spotRegular: 4,          // a track with no add date and this many spins in 7 days gets a "check the add date" flag
     offAirDays: 14,          // no spin for this many days = "Off air"
     building:  { ratio: 1.4, minGain: 3, minSpins: 4 },        // last 7 days vs average of the 2 weeks before
     stepping:  { ratio: 0.65, minDrop: 3, minPrior: 4 },       // last 7 days vs average of the 3 weeks before
@@ -47,6 +48,11 @@ window.CMAirplay = (() => {
     overnight:  { label: "Overnight only",  tone: "bad",   desc: "Spins this week, but none in weekday prime time and mostly overnight." },
     off:        { label: "Off air",         tone: "muted", desc: "No spins on the station in the last two weeks." },
     none:       { label: "Not played",      tone: "muted", desc: "No spins on the station since tracking began." },
+    // tracks with no rotation add date in roster.csv
+    first:      { label: "First play",      tone: "good",  desc: "Not on rotation; first spins on the station in the last two weeks." },
+    spot:       { label: "Spot plays",      tone: "light", desc: "Not on rotation (no add date in roster.csv), but played in the last two weeks." },
+    dormant:    { label: "No recent plays", tone: "muted", desc: "Not on rotation, and no spins in the last two weeks." },
+    pending:    { label: "Add due",         tone: "good",  desc: "Rotation add date in roster.csv is still to come." },
   };
   // =================================================================== END SETTINGS
 
@@ -85,7 +91,13 @@ window.CMAirplay = (() => {
     const since = data.tracking_since ? new Date(data.tracking_since) : (data.plays[0] ? data.plays[0].t : now);
     const stationLabel = (data.station_labels || {})[R.station] || R.station;
     const tracks = new Map();
-    (data.roster || []).forEach(r => tracks.set(key(r), { artist: r.artist, track: r.track }));
+    (data.roster || []).forEach(r => tracks.set(key(r), { artist: r.artist, track: r.track, rotationAdd: r.rotation_add || "" }));
+    // With a rotation_add column in roster.csv, only tracks with a date are treated as rotation adds.
+    const hasAddColumn = (data.roster || []).some(r => Object.prototype.hasOwnProperty.call(r, "rotation_add"));
+    const tzName = data.timezone || "Australia/Melbourne";
+    const offset = t => { const l = h.local(new Date(t)); return Date.UTC(l.y, l.mo - 1, l.d, l.h, l.m) - Math.floor(t / 6e4) * 6e4; };
+    const localMidnight = ymd => { const [y, mo, d] = ymd.split("-").map(Number); const g = Date.UTC(y, mo - 1, d); let t = g - offset(g); return new Date(g - offset(t)); };
+    void tzName;
     data.plays.forEach(p => { if (!tracks.has(key(p))) tracks.set(key(p), { artist: p.artist, track: p.track }); });
     const byKey = new Map();
     data.plays.forEach(p => { const k = key(p); if (!byKey.has(k)) byKey.set(k, []); byKey.get(k).push(p); });
@@ -137,54 +149,87 @@ window.CMAirplay = (() => {
       for (let i = 1; i < st.length; i++) if (st[i].t > ago(7)) { gap = Math.max(gap, (st[i].t - st[i - 1].t) / DAY); }
       m.returnGap = gap;
 
+      // ----- rotation add (from roster.csv)
+      m.addDate = /^\d{4}-\d{2}-\d{2}$/.test(t.rotationAdd || "") ? localMidnight(t.rotationAdd) : null;
+      const onRotation = !hasAddColumn || (m.addDate && m.addDate <= now);
+      const pending = hasAddColumn && m.addDate && m.addDate > now;
+      m.onRotation = !!onRotation; m.pending = !!pending; m.mode = onRotation ? "rotation" : "spot";
+      if (m.addDate) { const since = st.filter(p => p.t >= m.addDate); m.sinceAdd = since.length; m.primeSinceAdd = since.filter(p => p.dp.tier === "prime").length; }
+      m.artistFirst = m.first ? !data.plays.some(p => p.artist === t.artist && p.station === R.station && p.t < m.first) : false;
+
       // ----- status
       let status;
-      if (!st.length) status = "none";
-      else if (m.last < ago(R.offAirDays)) status = "off";
-      else if (m.first > ago(R.newDays)) status = "new";
-      else if (m.w0 >= 3 && !m.prime7 && m.low7 / m.w0 >= 0.5) status = "overnight";
-      else if (m.priorAvg != null && m.priorAvg >= R.stepping.minPrior && m.w0 <= R.stepping.ratio * m.priorAvg && m.priorAvg - m.w0 >= R.stepping.minDrop) status = "stepping";
-      else if (m.prior2Avg != null && m.w0 >= R.building.minSpins && m.w0 >= m.weeks[1] && m.w0 >= R.building.ratio * m.prior2Avg && m.w0 - m.prior2Avg >= R.building.minGain) status = "building";
-      else status = (R.levels.find(l => m.avg2 >= l.min) || { id: "occasional" }).id;
+      if (onRotation) {
+        const isNew = hasAddColumn ? m.addDate > ago(R.newDays) : (m.first && m.first > ago(R.newDays));
+        if (isNew) status = "new";
+        else if (!st.length) status = "none";
+        else if (m.last < ago(R.offAirDays)) status = "off";
+        else if (m.w0 >= 3 && !m.prime7 && m.low7 / m.w0 >= 0.5) status = "overnight";
+        else if (m.priorAvg != null && m.priorAvg >= R.stepping.minPrior && m.w0 <= R.stepping.ratio * m.priorAvg && m.priorAvg - m.w0 >= R.stepping.minDrop) status = "stepping";
+        else if (m.prior2Avg != null && m.w0 >= R.building.minSpins && m.w0 >= m.weeks[1] && m.w0 >= R.building.ratio * m.prior2Avg && m.w0 - m.prior2Avg >= R.building.minGain) status = "building";
+        else status = (R.levels.find(l => m.avg2 >= l.min) || { id: "occasional" }).id;
+      } else {
+        if (!st.length) status = pending ? "pending" : "none";
+        else if (pending) status = "pending";
+        else if (m.first > ago(R.newDays)) status = "first";
+        else if (m.last < ago(R.offAirDays)) status = "dormant";
+        else status = "spot";
+      }
 
       // ----- alerts
       const alerts = [];
       const add = (id, tone, title, detail) => alerts.push({ id, tone, title, detail });
-      if (status === "new") {
-        const firstDp = st[0].dp.label;
+      const firstLine = () => `${when(m.first)} (${st[0].dp.label})` +
+        (m.unearthedBefore ? `, after ${plural(m.unearthedBefore, "Unearthed spin")}` : "") + "." +
+        (m.artistFirst ? ` ${t.artist}'s first ${stationLabel} play since tracking began (${h.fmt(since, { day: "numeric", month: "short" })}).` : "");
+      if (status === "new" && hasAddColumn) {
+        add("new", "good", "Added to rotation",
+          `Added ${h.fDay(m.addDate)}. ${plural(m.sinceAdd, "spin")} since` + (m.sinceAdd ? `, ${m.primeSinceAdd} in weekday prime time.` : ".") +
+          (m.first && m.first < m.addDate ? ` First played ${h.fDay(m.first)}.` : ""));
+      } else if (status === "new") {
         add("new", "good", m.unearthedBefore ? "Crossed over from Unearthed" : "New add",
-          `First ${stationLabel} spin ${when(m.first)} (${firstDp})` +
+          `First ${stationLabel} spin ${when(m.first)} (${st[0].dp.label})` +
           (m.unearthedBefore ? `, after ${plural(m.unearthedBefore, "Unearthed spin")}` : "") +
           `. ${plural(st.length, "spin")} so far` + (m.prime14 ? `, ${m.prime14} in weekday prime time.` : "."));
       }
+      if (status === "first" || (status === "pending" && m.first && m.first > ago(R.newDays)))
+        add("first-play", "good", m.unearthedBefore ? "Crossed over from Unearthed" : m.artistFirst ? `First ${stationLabel} play for the artist` : `First ${stationLabel} play`,
+          firstLine() + (st.length > 1 ? ` ${plural(st.length, "play")} so far.` : ""));
+      if (pending)
+        add("pending", "good", "Rotation add coming up", `Added from ${h.fDay(m.addDate)}, per roster.csv.`);
+      if (!onRotation && !pending && status !== "first" && m.w0 >= R.spotRegular)
+        add("regular", "watch", "Regular spins, no add date", `${plural(m.w0, "spin")} in the last 7 days. If it's been added to rotation, put the date in roster.csv.`);
       if (status === "building")
         add("building", "good", "Building", `${plural(m.w0, "spin")} in the last 7 days, up from an average of ${r1(m.prior2Avg)} a week over the 2 weeks before.`);
-      if (status !== "new" && m.firstPrime && m.firstPrime > ago(7) && m.first < ago(7))
+      if (status !== "new" && status !== "first" && m.firstPrime && m.firstPrime > ago(7) && m.first < ago(7))
         add("first-prime", "good", "First weekday prime-time spin", `${when(m.firstPrime)} (${primes[0].dp.label}).`);
-      if (status !== "new" && m.returnGap >= R.backGapDays)
-        add("back", "good", "Back on air", `Returned after ${Math.round(m.returnGap)} days without a ${stationLabel} spin.`);
-      if (status === "stepping")
-        add("stepping", "bad", "Spins dropping", `${plural(m.w0, "spin")} in the last 7 days, down from an average of ${r1(m.priorAvg)} a week over the 3 weeks before.`);
-      if (status === "overnight")
-        add("overnight", "bad", "Overnight only this week", `${plural(m.w0, "spin")} in the last 7 days, none in weekday prime time and ${m.low7} overnight.`);
-      const prevPrime4 = m.primeWeeks.slice(1, 5).reduce((a, b) => a + b, 0);
-      const lostDaytime = st.length && status !== "off" && status !== "new" && !m.prime7 && m.w0 >= R.lostDaytime.minSpins && prevPrime4 >= R.lostDaytime.minPrevPrime;
-      if (lostDaytime && status !== "overnight")
-        add("lost-daytime", "bad", "Lost its daytime slots", `No weekday prime-time spin since ${when(m.lastPrime)}, after ${prevPrime4} in the 4 weeks before.`);
-      if (!lostDaytime && status !== "overnight" && m.spins14 >= R.shareDrop.minSpins && m.spinsPrev28 >= R.shareDrop.minPrev && m.sharePrev28 - m.share14 >= R.shareDrop.points)
-        add("share", "watch", "Prime-time share falling", `${m.share14}% of spins in weekday prime time over the last 14 days, down from ${m.sharePrev28}% in the 28 days before.`);
-      if (status !== "stepping" && status !== "new" && m.peak2 >= R.offPeak.minPeak && m.avg2 <= R.offPeak.ratio * m.peak2)
-        add("off-peak", "watch", "Down from its peak", `${r1(m.avg2)} spins a week over the last 2 weeks, against a peak of ${r1(m.peak2)} a week in the fortnight from ${h.fmt(m.peakFrom, { day: "numeric", month: "short" })}.`);
-      if (m.last && m.last <= ago(7) && m.last > ago(R.quiet.maxDays)) {
-        const before = [1, 2, 3, 4].map(i => st.filter(p => p.t > new Date(m.last - 7 * i * DAY) && p.t <= new Date(m.last - 7 * (i - 1) * DAY)).length);
-        const avgBefore = before.reduce((a, b) => a + b, 0) / 4;
-        if (avgBefore >= R.quiet.minPrior)
-          add("quiet", "bad", "Gone quiet", `No ${stationLabel} spin since ${when(m.last)}, after about ${r1(avgBefore)} a week in the month before.`);
+      if (status !== "new" && status !== "first" && m.returnGap >= R.backGapDays)
+        add("back", "good", onRotation ? "Back on air" : "Played again", `Returned after ${Math.round(m.returnGap)} days without a ${stationLabel} spin.`);
+      if (onRotation) {
+        if (status === "stepping")
+          add("stepping", "bad", "Spins dropping", `${plural(m.w0, "spin")} in the last 7 days, down from an average of ${r1(m.priorAvg)} a week over the 3 weeks before.`);
+        if (status === "overnight")
+          add("overnight", "bad", "Overnight only this week", `${plural(m.w0, "spin")} in the last 7 days, none in weekday prime time and ${m.low7} overnight.`);
+        const prevPrime4 = m.primeWeeks.slice(1, 5).reduce((a, b) => a + b, 0);
+        const lostDaytime = st.length && status !== "off" && status !== "new" && !m.prime7 && m.w0 >= R.lostDaytime.minSpins && prevPrime4 >= R.lostDaytime.minPrevPrime;
+        if (lostDaytime && status !== "overnight")
+          add("lost-daytime", "bad", "Lost its daytime slots", `No weekday prime-time spin since ${when(m.lastPrime)}, after ${prevPrime4} in the 4 weeks before.`);
+        if (!lostDaytime && status !== "overnight" && m.spins14 >= R.shareDrop.minSpins && m.spinsPrev28 >= R.shareDrop.minPrev && m.sharePrev28 - m.share14 >= R.shareDrop.points)
+          add("share", "watch", "Prime-time share falling", `${m.share14}% of spins in weekday prime time over the last 14 days, down from ${m.sharePrev28}% in the 28 days before.`);
+        if (status !== "stepping" && status !== "new" && m.peak2 >= R.offPeak.minPeak && m.avg2 <= R.offPeak.ratio * m.peak2)
+          add("off-peak", "watch", "Down from its peak", `${r1(m.avg2)} spins a week over the last 2 weeks, against a peak of ${r1(m.peak2)} a week in the fortnight from ${h.fmt(m.peakFrom, { day: "numeric", month: "short" })}.`);
+        if (m.last && m.last <= ago(7) && m.last > ago(R.quiet.maxDays)) {
+          const before = [1, 2, 3, 4].map(i => st.filter(p => p.t > new Date(m.last - 7 * i * DAY) && p.t <= new Date(m.last - 7 * (i - 1) * DAY)).length);
+          const avgBefore = before.reduce((a, b) => a + b, 0) / 4;
+          if (avgBefore >= R.quiet.minPrior)
+            add("quiet", "bad", "Gone quiet", `No ${stationLabel} spin since ${when(m.last)}, after about ${r1(avgBefore)} a week in the month before.`);
+        }
       }
       const meta = STATUS[status];
-      out.set(k, { ...t, key: k, status, label: meta.label, tone: meta.tone, desc: meta.desc, alerts, m });
+      const label = status === "pending" ? `Add due ${h.fmt(m.addDate, { day: "numeric", month: "short" })}` : meta.label;
+      out.set(k, { ...t, key: k, status, label, tone: meta.tone, desc: meta.desc, alerts, m });
     });
-    return { now, station: R.station, stationLabel, tracks: out };
+    return { now, station: R.station, stationLabel, hasAddColumn, tracks: out };
   }
 
   const TONE_ORDER = { bad: 0, watch: 1, good: 2 };

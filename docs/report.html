@@ -116,6 +116,8 @@ table.log { font-size: 8.2pt; }
 table.log td { padding: 1.1mm 2mm 1.1mm 0; }
 table.log.single { width: 125mm; }
 table.rot th { white-space: normal; vertical-align: bottom; line-height: 1.25; }
+table.rot td { white-space: nowrap; }
+table.rot td:first-child { white-space: normal; }
 table.log th.num, table.log td.num { text-align: left; }
 .tierdot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; }
 .muted { color: var(--muted); }
@@ -450,9 +452,9 @@ ul.alerts .muted { color: var(--muted); }
     const rotSection = rot && rotRows.length ? `
       <div>
         <div class="label">Rotation status · ${esc(rot.stationLabel)}, as of ${esc(fDay(now))}</div>
-        <table class="data rot"><thead><tr><th style="width:30%">Track</th><th>Status</th><th class="num">Spins, last 7 days</th><th class="num">Avg a week, 3 weeks before</th><th class="num">Prime-time share, 14 days</th><th>Last prime-time spin</th></tr></thead><tbody>
+        <table class="data rot"><thead><tr><th style="width:28%">Track</th><th>Status</th>${rot.hasAddColumn ? "<th>Rotation add</th>" : ""}<th class="num">Spins, last 7 days</th><th class="num">Avg a week, 3 weeks before</th><th class="num">Prime-time share, 14 days</th><th>Last prime-time spin</th></tr></thead><tbody>
         ${rotRows.map(r => `<tr><td><div class="t-title">${esc(r.track)}</div>${sc.tracks.length > 1 && new Set(sc.tracks.map(t => t.artist)).size > 1 ? `<div class="t-artist">${esc(r.artist)}</div>` : ""}</td>
-          <td><span class="badge ${esc(r.tone)}">${esc(r.label)}</span></td>
+          <td><span class="badge ${esc(r.tone)}">${esc(r.label)}</span></td>${rot.hasAddColumn ? `<td class="muted">${r.m.addDate ? esc(fmt(r.m.addDate, { day: "numeric", month: "short" })) : "Not added"}</td>` : ""}
           <td class="num strong">${r.m.w0}</td>
           <td class="num">${r.m.priorAvg == null ? "–" : Math.round(r.m.priorAvg * 10) / 10}</td>
           <td class="num">${r.m.spins14 ? r.m.share14 + "%" : "–"}${r.m.spins14 && r.m.spinsPrev28 ? ` <span class="muted">(was ${r.m.sharePrev28}%)</span>` : ""}</td>
@@ -520,7 +522,7 @@ ul.alerts .muted { color: var(--muted); }
           <div>
             <p>Source: ABC’s play-history feed, the log behind the “recently played” lists on the triple j site. Counts are logged broadcasts, not audience size, and plays aired off vinyl or CD may be missing, so treat them as a floor.</p>
             <p>Dayparts are clock-based and named after triple j’s weekday shows (Breakfast 6–9am, Mornings 9am–12pm, Lunch 12–3pm, Drive 3–5:30pm). The same hours are used for Double J and Unearthed. Over summer and on public holidays the station runs different shows in these slots.</p>
-            <p>Rotation status is judged on ${esc(rot ? rot.stationLabel : "triple j")} over rolling 7-day weeks: high rotation is about 14+ spins a week, medium 7–13, light 3–6; “building” and “stepping down” mean a clear change on the weeks before.</p>
+            <p>Rotation status is judged on ${esc(rot ? rot.stationLabel : "triple j")} over rolling 7-day weeks: high rotation is about 14+ spins a week, medium 7–13, light 3–6; “building” and “stepping down” mean a clear change on the weeks before.${rot && rot.hasAddColumn ? " Tracks without a rotation add date are shown as first plays or spot plays." : ""}</p>
             <p>${per.canCompare ? `Comparisons are with the ${per.lenDays} days immediately before this period.` : `No comparison is shown because the previous period would start before tracking began (${esc(fDate(trackingSince))}).`} All times are ${esc(tz.split("/").pop().replace("_", " "))} time.</p>
           </div>
         </div>

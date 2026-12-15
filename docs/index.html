@@ -564,7 +564,15 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
   const rotLine = k => {
     const r = rot && rot.tracks.get(k); if (!r || r.status === "none") return "";
     const m = r.m, sl = esc(rot.stationLabel);
-    let t = `<p class="rot-line"><b>${esc(r.label)}</b> on ${sl}: ${m.w0} spin${m.w0 === 1 ? "" : "s"} in the last 7 days`;
+    if (m.mode === "spot") {
+      let t = `<p class="rot-line"><b>${esc(r.label)}</b> on ${sl}, not on rotation` + (m.pending ? ` (add due ${esc(fmt(m.addDate, { day: "numeric", month: "short" }))})` : "") +
+        `: ${m.w0} spin${m.w0 === 1 ? "" : "s"} in the last 7 days`;
+      if (m.last) t += `, last played ${esc(fmtWhen(m.last))}`;
+      if (m.first) t += `, first played ${esc(fmt(m.first, { day: "numeric", month: "short" }))}`;
+      return t + `.</p>`;
+    }
+    let t = `<p class="rot-line"><b>${esc(r.label)}</b> on ${sl}` + (m.addDate ? ` (added ${esc(fmt(m.addDate, { day: "numeric", month: "short" }))})` : "") +
+      `: ${m.w0} spin${m.w0 === 1 ? "" : "s"} in the last 7 days`;
     if (m.priorAvg != null) t += ` (${Math.round(m.priorAvg * 10) / 10} a week over the 3 weeks before)`;
     if (m.spins14) t += `; ${m.share14}% in weekday prime time over the last 14 days` + (m.spinsPrev28 ? ` (${m.sharePrev28}% in the 28 days before)` : "");
     t += ".";
@@ -583,7 +591,10 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
     });
     const sorted = window.CMAirplay.sortAlerts(items);
     const nBad = sorted.filter(x => x.alert.tone !== "good").length, nGood = sorted.length - nBad;
+    const all = [...rot.tracks.values()];
+    const nRot = all.filter(r => r.m.onRotation && r.status !== "none").length, nSpot = all.filter(r => r.m.mode === "spot" && r.status !== "none" && r.status !== "dormant").length;
     document.getElementById("rot-sub").textContent = `${rot.stationLabel}, as of ${fmtWhen(rot.now)}` +
+      (rot.hasAddColumn ? ` · ${nRot} on rotation, ${nSpot} with recent spot plays` : "") +
       (sorted.length ? ` · ${nBad} to watch, ${nGood} good news` : "");
     document.getElementById("rot-grid").innerHTML = sorted.length ? sorted.map(x =>
       `<button type="button" class="alert ${esc(x.alert.tone)}" data-goto="${esc(x.key)}">
@@ -592,7 +603,9 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
         <div class="a-detail">${esc(x.alert.detail)}</div></button>`).join("")
       : `<p class="rot-empty">Nothing to flag on ${esc(rot.stationLabel)} right now${q ? " for this search" : ""}.</p>`;
     document.getElementById("rot-note").textContent =
-      `Rotation is judged on ${rot.stationLabel} over rolling 7-day weeks, whatever period or stations are selected below. Click an alert to open that track.`;
+      `Rotation is judged on ${rot.stationLabel} over rolling 7-day weeks, whatever period or stations are selected below. ` +
+      (rot.hasAddColumn ? "Tracks with a rotation add date in roster.csv get rotation statuses; the rest are treated as spot plays. " :
+        "Tip: add a rotation_add column to roster.csv to separate rotation adds from spot plays. ") + "Click an alert to open that track.";
   }
   document.getElementById("rot-grid").addEventListener("click", e => {
     const b = e.target.closest("[data-goto]"); if (!b) return;
