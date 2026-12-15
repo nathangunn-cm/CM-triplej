@@ -115,6 +115,7 @@ table.data tr { break-inside: avoid; }
 table.log { font-size: 8.2pt; }
 table.log td { padding: 1.1mm 2mm 1.1mm 0; }
 table.log.single { width: 125mm; }
+table.rot th { white-space: normal; vertical-align: bottom; line-height: 1.25; }
 table.log th.num, table.log td.num { text-align: left; }
 .tierdot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; }
 .muted { color: var(--muted); }
@@ -132,6 +133,22 @@ table.log th.num, table.log td.num { text-align: left; }
 .generated { color: var(--muted); font-size: 7.5pt; margin-top: 4mm; }
 
 .avoid { break-inside: avoid; }
+.badge { display: inline-block; font-size: 7.5pt; font-weight: 600; line-height: 1; padding: 1.2mm 2.4mm; border-radius: 999px; white-space: nowrap; }
+.badge.high { background: var(--purple); color: #fff; }
+.badge.medium { background: var(--lilac); color: #4b22c9; }
+.badge.light { background: #f1effc; color: #5b4a99; }
+.badge.good { background: #e3f6ec; color: #0d6b41; }
+.badge.bad { background: #fde8e6; color: #a3261b; }
+.badge.watch { background: #fff2d6; color: #8a5a00; }
+.badge.muted { background: #efefef; color: #6b6b6b; }
+.band .badge { margin-top: 3.5mm; font-size: 8pt; padding: 1.5mm 3mm; background: rgba(255,255,255,.92); }
+.band .badge.high { background: #fff; color: var(--purple); }
+ul.alerts { margin: 3mm 0 0; padding: 0; list-style: none; }
+ul.alerts li { padding: 1.8mm 0 1.8mm 5.5mm; border-bottom: 1px solid var(--rule); position: relative; font-size: 9pt; color: #1a1a1a; break-inside: avoid; }
+ul.alerts li::before { content: ""; position: absolute; left: 0; top: 3.2mm; width: 2.2mm; height: 2.2mm; border-radius: 50%; background: var(--low); }
+ul.alerts li.bad::before { background: #d4483a; } ul.alerts li.watch::before { background: #e0a21a; } ul.alerts li.good::before { background: #1f9d62; }
+ul.alerts b { font-weight: 600; }
+ul.alerts .muted { color: var(--muted); }
 .empty-state { padding: 6mm 0; color: var(--body); font-size: 11pt; }
 .loading { text-align: center; padding: 120px 20px; color: #666; font-size: 15px; }
 
@@ -170,25 +187,11 @@ table.log th.num, table.log td.num { text-align: left; }
 
 <article class="sheet" id="sheet"><div class="loading">Building report…</div></article>
 
+<script src="airplay-core.js"></script>
 <script>
 (() => {
-  // ---------- DAYPARTS: clock-based bands, named after triple j's weekday shows. Edit here if the schedule changes.
-  // days: "wk" = Mon–Fri, "we" = Sat–Sun, "all" = every day. Hours are 24h, decimals allowed (17.5 = 5:30pm).
-  const DAYPARTS = [
-    { id: "breakfast", label: "Breakfast",        hours: "Weekdays 6–9am",       tier: "prime", days: "wk",  from: 6,    to: 9 },
-    { id: "mornings",  label: "Mornings",         hours: "Weekdays 9am–12pm",    tier: "prime", days: "wk",  from: 9,    to: 12 },
-    { id: "lunch",     label: "Lunch",            hours: "Weekdays 12–3pm",      tier: "prime", days: "wk",  from: 12,   to: 15 },
-    { id: "drive",     label: "Drive",            hours: "Weekdays 3–5:30pm",    tier: "prime", days: "wk",  from: 15,   to: 17.5 },
-    { id: "evenings",  label: "Weekday evenings", hours: "Weekdays 5:30pm–12am", tier: "mid",   days: "wk",  from: 17.5, to: 24 },
-    { id: "wkndday",   label: "Weekend daytime",  hours: "Sat–Sun 6am–6pm",      tier: "mid",   days: "we",  from: 6,    to: 18 },
-    { id: "wkndeve",   label: "Weekend evenings", hours: "Sat–Sun 6pm–12am",     tier: "mid",   days: "we",  from: 18,   to: 24 },
-    { id: "overnight", label: "Overnight",        hours: "Every day 12–6am",     tier: "low",   days: "all", from: 0,    to: 6 },
-  ];
-  const TIERS = {
-    prime: { label: "Weekday prime time", short: "Prime time", sub: "Breakfast, Mornings, Lunch, Drive", color: "var(--purple)", hex: "#7940ff" },
-    mid:   { label: "Evenings & weekends", short: "Evenings & weekends", sub: "Weekday evenings, weekend shows", color: "var(--mid)", hex: "#b49bff" },
-    low:   { label: "Overnight", short: "Overnight", sub: "12–6am, every day", color: "var(--low)", hex: "#c4c4cf" },
-  };
+  // Dayparts, tiers and rotation rules live in airplay-core.js (shared with the dashboard).
+  const { DAYPARTS, TIERS, STATUS } = window.CMAirplay;
   const PRESETS = [7, 14, 21, 28, 42, 56, 90, 0];   // 0 = all time
   const LOG_CAP = 400;
   const DAY = 864e5;
@@ -198,7 +201,7 @@ table.log th.num, table.log td.num { text-align: left; }
   const pct = (n, d) => d ? Math.round((n / d) * 100) : 0;
   const plural = (n, w, ws) => `${n} ${n === 1 ? w : (ws || w + "s")}`;
 
-  let data, tz = "Australia/Melbourne", trackingSince, now;
+  let data, tz = "Australia/Melbourne", trackingSince, now, rot = null;
   const params = new URLSearchParams(location.search);
   const state = {
     days: params.has("from") ? "custom" : (params.get("days") ?? "28"),
@@ -247,6 +250,7 @@ table.log th.num, table.log td.num { text-align: left; }
     tz = data.timezone || tz;
     partsFmt = new Intl.DateTimeFormat("en-AU", { timeZone: tz, weekday: "short", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", hourCycle: "h23" });
     data.plays.forEach(p => { p.t = new Date(p.played_time); p.dp = daypart(p.t); });
+    try { rot = window.CMAirplay.rotation(data); } catch (e) { console.error("Rotation status failed", e); }
     now = new Date(data.generated_at);
     trackingSince = data.tracking_since ? new Date(data.tracking_since) : (data.plays[0] ? data.plays[0].t : now);
     if (!state.stations.length) state.stations = [...data.stations];
@@ -437,6 +441,29 @@ table.log th.num, table.log td.num { text-align: left; }
     const logTable = total ? `<table class="data log ${multi ? "" : "single"}"><thead><tr><th>Date</th><th class="num">Time</th><th>Daypart</th><th>Station</th>${multi ? "<th>Track</th>" : ""}</tr></thead><tbody>${logRows}</tbody></table>
       ${total > LOG_CAP ? `<p class="small-note">Showing the latest ${LOG_CAP} of ${total} spins. The CSV download has every spin.</p>` : ""}` : "";
 
+    // rotation status (as of the latest data, on one station)
+    const ORDER = { bad: 0, watch: 1, good: 2, high: 3, medium: 4, light: 5, muted: 6 };
+    const rotRows = rot ? sc.tracks.map(t => rot.tracks.get(key(t))).filter(r => r && r.status !== "none")
+      .sort((a, b) => ORDER[a.tone] - ORDER[b.tone] || b.m.avg2 - a.m.avg2 || a.artist.localeCompare(b.artist)) : [];
+    const rotAlerts = rot ? window.CMAirplay.sortAlerts(rotRows.flatMap(r => r.alerts.map(a => ({ ...r, alert: a })))) : [];
+    const stale = per.end < new Date(now - DAY);
+    const rotSection = rot && rotRows.length ? `
+      <div>
+        <div class="label">Rotation status · ${esc(rot.stationLabel)}, as of ${esc(fDay(now))}</div>
+        <table class="data rot"><thead><tr><th style="width:30%">Track</th><th>Status</th><th class="num">Spins, last 7 days</th><th class="num">Avg a week, 3 weeks before</th><th class="num">Prime-time share, 14 days</th><th>Last prime-time spin</th></tr></thead><tbody>
+        ${rotRows.map(r => `<tr><td><div class="t-title">${esc(r.track)}</div>${sc.tracks.length > 1 && new Set(sc.tracks.map(t => t.artist)).size > 1 ? `<div class="t-artist">${esc(r.artist)}</div>` : ""}</td>
+          <td><span class="badge ${esc(r.tone)}">${esc(r.label)}</span></td>
+          <td class="num strong">${r.m.w0}</td>
+          <td class="num">${r.m.priorAvg == null ? "–" : Math.round(r.m.priorAvg * 10) / 10}</td>
+          <td class="num">${r.m.spins14 ? r.m.share14 + "%" : "–"}${r.m.spins14 && r.m.spinsPrev28 ? ` <span class="muted">(was ${r.m.sharePrev28}%)</span>` : ""}</td>
+          <td class="muted">${r.m.lastPrime ? esc(fDay(r.m.lastPrime)) : "–"}</td></tr>`).join("")}
+        </tbody></table>
+        ${rotAlerts.length ? `<ul class="alerts">${rotAlerts.map(x => `<li class="${esc(x.alert.tone)}"><b>${esc(x.alert.title)}</b>${sc.tracks.length > 1 ? ` · ${esc(x.track)}` : ""}<span class="muted"> — ${esc(x.alert.detail)}</span></li>`).join("")}</ul>` : ""}
+        <p class="small-note">Status compares the last 7 days with the weeks before, on ${esc(rot.stationLabel)} only.${stale ? " It reflects the latest data, not the period this report covers." : ""}</p>
+      </div>` : "";
+    const one = sc.tracks.length === 1 && rot ? rot.tracks.get(key(sc.tracks[0])) : null;
+    const bandBadge = one && one.status !== "none" ? `<span class="badge ${esc(one.tone)}">${esc(one.label)} on ${esc(rot.stationLabel)}</span>` : "";
+
     const glance = `<div class="card avoid"><div class="stats">
         <div class="stat"><div class="n">${total}</div><div class="t">Spins</div><div class="c">${chg(total, prevTotal)}</div></div>
         <div class="stat"><div class="n">${prime}<small>${pct(prime, total)}%</small></div><div class="t">In weekday prime time<br><span class="muted">6am–5:30pm, Mon–Fri</span></div><div class="c">${shareChg(prime, total, prevPrime, prevTotal)}</div></div>
@@ -451,6 +478,7 @@ table.log th.num, table.log td.num { text-align: left; }
         <p class="eyebrow">Airplay report · ${esc(per.label)}</p>
         <h1>${esc(sc.title)}</h1>
         <p class="sub">${esc(sc.sub)}</p>
+        ${bandBadge}
       </header>
       <div class="inner">
         <p class="intro">Radio airplay on <b>${stations.map(lab).map(esc).join(", ").replace(/, ([^,]*)$/, " and $1")}</b>, ${esc(per.range)}. Spins are grouped by when they aired, because a weekday-daytime spin reaches far more listeners than one overnight.</p>
@@ -460,6 +488,8 @@ table.log th.num, table.log td.num { text-align: left; }
 
         <div class="label">Highlights</div>
         <ul class="highlights avoid">${hl.map(h => `<li>${esc(h)}</li>`).join("")}</ul>
+
+        ${rotSection}
 
         ${total ? `
         <div class="avoid">
@@ -490,6 +520,7 @@ table.log th.num, table.log td.num { text-align: left; }
           <div>
             <p>Source: ABC’s play-history feed, the log behind the “recently played” lists on the triple j site. Counts are logged broadcasts, not audience size, and plays aired off vinyl or CD may be missing, so treat them as a floor.</p>
             <p>Dayparts are clock-based and named after triple j’s weekday shows (Breakfast 6–9am, Mornings 9am–12pm, Lunch 12–3pm, Drive 3–5:30pm). The same hours are used for Double J and Unearthed. Over summer and on public holidays the station runs different shows in these slots.</p>
+            <p>Rotation status is judged on ${esc(rot ? rot.stationLabel : "triple j")} over rolling 7-day weeks: high rotation is about 14+ spins a week, medium 7–13, light 3–6; “building” and “stepping down” mean a clear change on the weeks before.</p>
             <p>${per.canCompare ? `Comparisons are with the ${per.lenDays} days immediately before this period.` : `No comparison is shown because the previous period would start before tracking began (${esc(fDate(trackingSince))}).`} All times are ${esc(tz.split("/").pop().replace("_", " "))} time.</p>
           </div>
         </div>

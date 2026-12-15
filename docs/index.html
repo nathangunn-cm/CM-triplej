@@ -106,6 +106,39 @@ dialog.rpt::backdrop { background: rgba(0,0,0,.55); }
 .rpt-actions button { font: inherit; font-size: 0.92rem; border-radius: 999px; padding: 8px 18px; cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--ink); }
 .rpt-actions .go { background: var(--cm-purple); border-color: var(--cm-purple); color: #fff; font-weight: 600; }
 .rpt-actions .go:disabled { opacity: .45; cursor: not-allowed; }
+/* ---------- rotation status + alerts */
+.badge { display: inline-block; font-size: 0.72rem; font-weight: 600; line-height: 1; padding: 4px 8px; border-radius: 999px; white-space: nowrap; vertical-align: 2px; margin-left: 8px; }
+.badge.high { background: var(--cm-purple); color: #fff; }
+.badge.medium { background: var(--cm-lilac); color: #4b22c9; }
+.badge.light { background: #f1effc; color: #5b4a99; }
+.badge.good { background: #e3f6ec; color: #0d6b41; }
+.badge.bad { background: #fde8e6; color: #a3261b; }
+.badge.watch { background: #fff2d6; color: #8a5a00; }
+.badge.muted { background: #efefef; color: #6b6b6b; }
+@media (prefers-color-scheme: dark) {
+  .badge.medium { color: #c9b8ff; } .badge.light { background: #221d3d; color: #b7a8f0; }
+  .badge.good { background: #10301f; color: #6fe0a6; } .badge.bad { background: #3a1512; color: #ff9b8f; }
+  .badge.watch { background: #33270a; color: #f5c35a; } .badge.muted { background: #262626; color: #a0a0a0; }
+}
+.t-title, .alert .a-track { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.t-title .badge, .alert .a-track .badge { margin-left: 0; vertical-align: 0; }
+.rot-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 12px; }
+.rot-head h2 { font-size: 1rem; margin: 0; font-weight: 700; }
+.rot-head span { color: var(--muted); font-size: 0.88rem; }
+.rot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.alert { text-align: left; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+.alert:hover { border-color: var(--muted); }
+.alert.bad { border-left-color: #d4483a; } .alert.watch { border-left-color: #e0a21a; } .alert.good { border-left-color: #1f9d62; }
+.alert .a-title { font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: .05em; }
+.alert.bad .a-title { color: #b3342a; } .alert.watch .a-title { color: #9a6500; } .alert.good .a-title { color: #12804f; }
+@media (prefers-color-scheme: dark) { .alert.bad .a-title { color: #ff8a7d; } .alert.watch .a-title { color: #f5c35a; } .alert.good .a-title { color: #6fe0a6; } }
+.alert .a-track { font-weight: 600; margin-top: 4px; }
+.alert .a-track span { color: var(--muted); font-weight: 400; }
+.alert .a-detail { color: var(--muted); font-size: 0.86rem; margin-top: 3px; }
+.rot-empty { color: var(--muted); font-size: 0.9rem; }
+.rot-note { color: var(--muted); font-size: 0.75rem; margin: 10px 0 0; }
+.rot-line { font-size: 0.86rem; color: var(--muted); margin: 10px 0 0; }
+.rot-line b { color: var(--ink); font-weight: 600; }
 .linkbtn { border: 0; background: none; padding: 0; margin-top: 12px; font: inherit; font-size: 0.86rem; font-weight: 600; color: var(--cm-purple); cursor: pointer; }
 @media (prefers-color-scheme: dark) { .linkbtn, .rpt legend, .rpt-picked button { color: #a98bff; } }
 
@@ -220,6 +253,12 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
     <input type="search" id="q" placeholder="Filter artist or track" aria-label="Filter artist or track">
   </div>
 
+  <section class="panel" aria-label="Rotation watch" id="rotation" hidden>
+    <div class="rot-head"><h2>Rotation watch</h2><span id="rot-sub"></span></div>
+    <div class="rot-grid" id="rot-grid"></div>
+    <p class="rot-note" id="rot-note"></p>
+  </section>
+
   <section class="panel" aria-label="All roster spins in this period">
     <div class="panel-head"><strong id="sum">–</strong><span id="sumtext"></span><span id="sumchg"></span></div>
     <svg class="tape" id="tape" viewBox="0 0 1000 64" preserveAspectRatio="none" role="img"></svg>
@@ -286,6 +325,7 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
   <p class="note">Source: ABC’s play-history feed, the same log behind the “recently played” lists on the triple j site. Plays aired off vinyl or CD, mostly late-night specialist shows, may not be logged. “vs previous” compares with the same length of time immediately before, and is left blank where that falls before tracking began. Times are shown in <span id="tzname">Melbourne</span> time.</p>
 </main>
 
+<script src="airplay-core.js"></script>
 <script>
 (() => {
   const COLORS = { triplej: "var(--triplej)", doublej: "var(--doublej)", unearthed: "var(--unearthed)" };
@@ -293,7 +333,7 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const DAY = 864e5;
   let data, days = 7, groupBy = "track", active = new Set(), query = "", open = new Set();
-  let tz = "Australia/Melbourne", rosterMap = new Map(), trackingSince = null;
+  let tz = "Australia/Melbourne", rosterMap = new Map(), trackingSince = null, rot = null;
 
   const fmt = (d, opts) => new Intl.DateTimeFormat("en-AU", { timeZone: tz, ...opts }).format(d);
   const fmtWhen = d => fmt(d, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
@@ -322,6 +362,7 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
     document.getElementById("tzname").textContent = tz.split("/").pop().replace("_", " ");
     data.plays.forEach(p => p.t = new Date(p.played_time));
     data.roster.forEach(r => rosterMap.set(key(r), r));
+    try { rot = window.CMAirplay ? window.CMAirplay.rotation(data) : null; } catch (e) { console.error("Rotation status failed", e); rot = null; }
     trackingSince = data.tracking_since ? new Date(data.tracking_since) : (data.plays[0] ? data.plays[0].t : null);
     data.stations.forEach(s => active.add(s));
     if (data.roster.some(r => r.group)) document.querySelector('#groupby [data-g="group"]').hidden = false;
@@ -391,6 +432,7 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
   }
 
   function render() {
+    renderRotation();
     const v = view();
     const { now, start, stations, plays, list } = v;
     const span = Math.max(now - start, 1);
@@ -441,7 +483,7 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
       const counts = stations.map(s => `<td class="num ${r.per[s] ? "" : "zero"}">${r.per[s]}</td>`).join("");
       const mini = r.plays.map(p => `<rect x="${x(p.t) - 2}" y="${stations.indexOf(p.station) * (22 / stations.length)}" width="4" height="${22 / stations.length}" fill="${col(p.station)}"/>`).join("");
       let html = `<tr class="track ${grouped ? "grouped" : ""}" tabindex="0" data-k="${esc(k)}" aria-expanded="${isOpen}">
-        <td><div class="t-title">${esc(r.track)}</div>${groupBy === "artist" ? "" : `<div class="t-artist">${esc(r.artist)}</div>`}</td>
+        <td><div class="t-title">${esc(r.track)}${badge(k)}</div>${groupBy === "artist" ? "" : `<div class="t-artist">${esc(r.artist)}</div>`}</td>
         ${counts}<td class="num total">${r.total}</td><td class="chg ${c.cls}">${c.text}</td>
         <td class="mini-col"><svg class="mini" viewBox="0 0 1000 22" preserveAspectRatio="none" aria-hidden="true">${mini}</svg></td>
         <td class="last">${r.last ? esc(fmtWhen(r.last)) : "–"}</td></tr>`;
@@ -451,7 +493,7 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
           `<li><span class="dot" style="background:${col(p.station)}"></span><span class="when">${esc(fmtWhen(p.t))}</span><span class="as" title="${esc(p.logged_as)}">${esc(p.logged_as)}</span></li>`).join("");
         html += `<tr class="log"><td colspan="${cols}"><div class="log-grid">
           <div><h3>Weekly spins</h3>${weeklyChart(all, stations, true, now, Math.max(sinceWeek, weekOf(now) - 11 * 7 * DAY))}
-            <button class="linkbtn" type="button" data-report="${esc(k)}">Airplay report for this track →</button></div>
+            ${rotLine(k)}<button class="linkbtn" type="button" data-report="${esc(k)}">Airplay report for this track →</button></div>
           <div><h3>Spins in this period</h3><ul class="log-list">${items}</ul></div></div></td></tr>`;
       }
       return html;
@@ -512,6 +554,54 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
       ymd(p.t), fmt(p.t, { hour: "numeric", minute: "2-digit" }), label(p.station), p.artist, p.track,
       (rosterMap.get(key(p)) || {}).group || "", p.logged_as]);
     download(`radio-spins-log_${periodTag()}.csv`, [["Date", "Time", "Station", "Artist", "Track", "Group", "Logged as"], ...rows]);
+  });
+
+  // ---------- rotation status + alerts (rules live in airplay-core.js)
+  const badge = k => {
+    const r = rot && rot.tracks.get(k);
+    return r && r.status !== "none" ? `<span class="badge ${esc(r.tone)}" title="${esc(r.desc)} (${esc(rot.stationLabel)})">${esc(r.label)}</span>` : "";
+  };
+  const rotLine = k => {
+    const r = rot && rot.tracks.get(k); if (!r || r.status === "none") return "";
+    const m = r.m, sl = esc(rot.stationLabel);
+    let t = `<p class="rot-line"><b>${esc(r.label)}</b> on ${sl}: ${m.w0} spin${m.w0 === 1 ? "" : "s"} in the last 7 days`;
+    if (m.priorAvg != null) t += ` (${Math.round(m.priorAvg * 10) / 10} a week over the 3 weeks before)`;
+    if (m.spins14) t += `; ${m.share14}% in weekday prime time over the last 14 days` + (m.spinsPrev28 ? ` (${m.sharePrev28}% in the 28 days before)` : "");
+    t += ".";
+    if (m.lastPrime) t += ` Last prime-time spin ${esc(fmtWhen(m.lastPrime))}.`;
+    return t + `</p>`;
+  };
+  function renderRotation() {
+    const box = document.getElementById("rotation");
+    if (!rot) { box.hidden = true; return; }
+    box.hidden = false;
+    const q = query.trim().toLowerCase();
+    const items = [];
+    rot.tracks.forEach(r => {
+      if (q && !(r.artist + " " + r.track + " " + ((rosterMap.get(r.key) || {}).group || "")).toLowerCase().includes(q)) return;
+      r.alerts.forEach(a => items.push({ ...r, alert: a }));
+    });
+    const sorted = window.CMAirplay.sortAlerts(items);
+    const nBad = sorted.filter(x => x.alert.tone !== "good").length, nGood = sorted.length - nBad;
+    document.getElementById("rot-sub").textContent = `${rot.stationLabel}, as of ${fmtWhen(rot.now)}` +
+      (sorted.length ? ` · ${nBad} to watch, ${nGood} good news` : "");
+    document.getElementById("rot-grid").innerHTML = sorted.length ? sorted.map(x =>
+      `<button type="button" class="alert ${esc(x.alert.tone)}" data-goto="${esc(x.key)}">
+        <div class="a-title">${esc(x.alert.title)}</div>
+        <div class="a-track">${esc(x.track)} <span>${esc(x.artist)}</span>${x.alert.id === "new" || x.alert.id === "building" ? "" : badge(x.key)}</div>
+        <div class="a-detail">${esc(x.alert.detail)}</div></button>`).join("")
+      : `<p class="rot-empty">Nothing to flag on ${esc(rot.stationLabel)} right now${q ? " for this search" : ""}.</p>`;
+    document.getElementById("rot-note").textContent =
+      `Rotation is judged on ${rot.stationLabel} over rolling 7-day weeks, whatever period or stations are selected below. Click an alert to open that track.`;
+  }
+  document.getElementById("rot-grid").addEventListener("click", e => {
+    const b = e.target.closest("[data-goto]"); if (!b) return;
+    const k = b.dataset.goto;
+    open.add(k);
+    if (days && days < 28) { days = 28; document.querySelectorAll("#period button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.days === "28"))); }
+    render();
+    const row = [...document.querySelectorAll("tr.track")].find(r => r.dataset.k === k);
+    if (row) { row.scrollIntoView({ behavior: "smooth", block: "center" }); row.focus({ preventScroll: true }); }
   });
 
   // ---------- airplay report builder (opens report.html with the chosen scope and period)
