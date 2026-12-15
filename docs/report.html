@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Airplay report | Community Music</title>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   BRAND SETTINGS (Community Music one-sheet)
+   ===================================================================== */
+:root {
+  --font: "General Sans", "Helvetica Neue", Arial, sans-serif;
+  --purple: #7940ff;        /* section labels, big numbers, prime time */
+  --lilac: #e7e7fb;         /* cards */
+  --mid: #b49bff;           /* evenings & weekends */
+  --low: #c4c4cf;           /* overnight */
+  --ink: #000; --body: #4d4d4d; --muted: #7a7a7a; --rule: #e2e2e2; --grey-card: #f4f4f4;
+  --up: #12804f; --down: #c23b2e;
+  --band: linear-gradient(100deg, #000 0%, #000 22%, #0a0223 34%, #3f1990 52%, #6f2eee 66%, #8a7bf8 80%, #96a7d2 91%, #a3c5b0 100%);
+}
+/* ================================ end brand settings ================= */
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: #e9e9ee; color: var(--ink); font-family: var(--font); font-size: 10pt; line-height: 1.45;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* ---------- toolbar (screen only) */
+.toolbar { position: sticky; top: 0; z-index: 5; background: #000; color: #fff; }
+.toolbar-in { max-width: 1100px; margin: 0 auto; padding: 10px 20px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; font-size: 14px; }
+.toolbar a { color: #fff; text-decoration: none; opacity: .8; }
+.toolbar a:hover { opacity: 1; }
+.chips { display: inline-flex; flex-wrap: wrap; border: 1px solid #3a3a3a; border-radius: 999px; overflow: hidden; }
+.chips button { font: inherit; font-size: 13px; color: #fff; background: none; border: 0; padding: 6px 11px; cursor: pointer; }
+.chips button[aria-pressed="true"] { background: var(--purple); }
+.custom { display: none; gap: 6px; align-items: center; font-size: 13px; }
+.custom.on { display: inline-flex; }
+.custom input { font: inherit; font-size: 13px; background: #161616; color: #fff; border: 1px solid #3a3a3a; border-radius: 6px; padding: 4px 6px; color-scheme: dark; }
+.tb-actions { margin-left: auto; display: flex; gap: 8px; }
+.tb-btn { font: inherit; font-size: 13px; border-radius: 999px; padding: 7px 14px; cursor: pointer; border: 1px solid #3a3a3a; background: transparent; color: #fff; }
+.tb-btn.primary { background: var(--purple); border-color: var(--purple); font-weight: 600; }
+.tb-btn:focus-visible, .chips button:focus-visible, .custom input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* ---------- the sheet (A4) */
+.sheet { width: 210mm; margin: 24px auto 60px; background: #fff; box-shadow: 0 6px 30px rgba(0,0,0,.12); overflow: hidden; }
+.inner { padding: 0 14mm 10mm; }
+
+.band { background: var(--band); color: #fff; padding: 9mm 14mm 8mm; position: relative; }
+.band .mark { height: 34px; width: auto; display: block; }
+.band .links { position: absolute; top: 9mm; right: 14mm; text-align: right; font-weight: 600; font-size: 7.5pt; letter-spacing: .12em; line-height: 1.35; color: #000; }
+.band .eyebrow { margin: 7mm 0 1.5mm; font-weight: 600; font-size: 8pt; letter-spacing: .16em; text-transform: uppercase; color: #cfc6ff; }
+.band h1 { margin: 0; font-weight: 700; font-size: 26pt; line-height: 1.05; letter-spacing: -0.02em; }
+.band .sub { margin: 2.5mm 0 0; font-size: 11pt; color: #e9e6ff; max-width: 150mm; }
+
+.label { margin: 8mm 0 3mm; color: var(--purple); font-weight: 600; font-size: 8pt; letter-spacing: .16em; text-transform: uppercase; }
+.intro { margin: 7mm 0 0; font-size: 11.5pt; line-height: 1.4; color: var(--body); }
+.intro b { color: var(--ink); font-weight: 500; }
+
+.card { background: var(--lilac); border-radius: 14px; padding: 6mm 7mm; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 6mm; }
+.stat { border-top: 1px solid #c9c6ea; padding-top: 3mm; }
+.stat .n { color: var(--purple); font-weight: 700; font-size: 22pt; line-height: 1.05; letter-spacing: -0.01em; }
+.stat .n small { font-size: 11pt; font-weight: 600; margin-left: 1mm; }
+.stat .t { color: var(--body); font-size: 8.5pt; line-height: 1.3; margin-top: 1mm; }
+.stat .c { font-size: 8pt; margin-top: 1mm; font-weight: 500; }
+.chg-up { color: var(--up); } .chg-down { color: var(--down); } .chg-flat { color: var(--muted); }
+.card-foot { margin-top: 4mm; padding-top: 3mm; border-top: 1px solid #c9c6ea; display: flex; flex-wrap: wrap; gap: 2mm 8mm; font-size: 8.5pt; color: var(--body); }
+.card-foot b { color: var(--ink); font-weight: 600; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 5px; vertical-align: 0; }
+
+ul.highlights { margin: 0; padding: 0; list-style: none; }
+ul.highlights li { padding: 2.2mm 0 2.2mm 6mm; border-bottom: 1px solid var(--rule); position: relative; font-size: 10pt; color: #1a1a1a; }
+ul.highlights li::before { content: ""; position: absolute; left: 0; top: 3.9mm; width: 2.2mm; height: 2.2mm; background: var(--purple); border-radius: 50%; }
+ul.highlights li:first-child { border-top: 2.5px solid #000; }
+
+/* daypart bars */
+.dp-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 8mm; align-items: start; }
+.dp { width: 100%; border-collapse: collapse; }
+.dp th { text-align: left; font-weight: 600; font-size: 7.5pt; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; padding: 0 0 1.5mm; border-bottom: 2.5px solid #000; }
+.dp th.num, .dp td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.dp td { padding: 1.8mm 0; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+.dp td.name { font-weight: 600; width: 34%; }
+.dp td.name span { display: block; font-weight: 400; color: var(--muted); font-size: 7.5pt; }
+.dp td.bar { padding: 0 3mm; }
+.dp .track { height: 7px; background: #f1f0f7; border-radius: 4px; overflow: hidden; }
+.dp .fill { height: 100%; border-radius: 4px; }
+.dp td.num { width: 13%; }
+.dp tr.tier td { border-bottom: 0; padding-top: 3mm; padding-bottom: .5mm; font-size: 7.5pt; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+.tiers { display: flex; flex-direction: column; gap: 3mm; }
+.tier-card { border-radius: 12px; padding: 4mm 5mm; background: var(--grey-card); }
+.tier-card.prime { background: var(--lilac); }
+.tier-card .n { font-weight: 700; font-size: 18pt; line-height: 1; }
+.tier-card.prime .n { color: var(--purple); }
+.tier-card .n small { font-size: 9.5pt; font-weight: 600; color: var(--body); margin-left: 1.5mm; }
+.tier-card .t { font-weight: 600; margin-top: 1mm; }
+.tier-card .s { color: var(--body); font-size: 8pt; }
+
+.chart { display: block; width: 100%; height: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 2mm 6mm; font-size: 8pt; color: var(--body); margin-top: 2mm; }
+.legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
+table.data { width: 100%; border-collapse: collapse; font-size: 8.8pt; }
+table.data th { text-align: left; font-weight: 600; font-size: 7.5pt; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; padding: 0 2mm 1.5mm 0; border-bottom: 2.5px solid #000; white-space: nowrap; }
+table.data td { padding: 1.7mm 2mm 1.7mm 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+table.data .num { text-align: right; font-variant-numeric: tabular-nums; }
+table.data td.strong { font-weight: 700; }
+table.data .t-title { font-weight: 600; }
+table.data .t-artist { color: var(--muted); font-size: 8pt; }
+table.data thead { display: table-header-group; }
+table.data tr { break-inside: avoid; }
+table.log { font-size: 8.2pt; }
+table.log td { padding: 1.1mm 2mm 1.1mm 0; }
+table.log.single { width: 125mm; }
+table.log th.num, table.log td.num { text-align: left; }
+.tierdot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; }
+.muted { color: var(--muted); }
+.small-note { color: var(--muted); font-size: 8pt; margin: 2mm 0 0; }
+
+.method { background: var(--grey-card); border-radius: 12px; padding: 5mm 6mm; display: grid; grid-template-columns: 34mm 1fr; gap: 5mm; font-size: 8.3pt; color: #333; margin-top: 9mm; break-inside: avoid; }
+.method h3 { margin: 0; font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; line-height: 1.4; }
+.method p { margin: 0 0 1.6mm; }
+
+.foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 10mm; padding-top: 2mm; break-inside: avoid; }
+.foot img { height: 15px; width: auto; filter: invert(1); display: block; }
+.foot .contact { text-align: right; }
+.foot .contact .k { font-weight: 600; font-size: 8pt; letter-spacing: .16em; color: #444; }
+.foot .contact a { color: var(--purple); font-weight: 600; text-decoration: none; font-size: 9.5pt; }
+.generated { color: var(--muted); font-size: 7.5pt; margin-top: 4mm; }
+
+.avoid { break-inside: avoid; }
+.empty-state { padding: 6mm 0; color: var(--body); font-size: 11pt; }
+.loading { text-align: center; padding: 120px 20px; color: #666; font-size: 15px; }
+
+@page { size: A4; margin: 12mm 0 14mm;
+  @bottom-left { content: "Community Music · Airplay report"; font-family: "General Sans", Arial, sans-serif; font-size: 7pt; color: #8a8a8a; margin-left: 14mm; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font-family: "General Sans", Arial, sans-serif; font-size: 7pt; color: #8a8a8a; margin-right: 14mm; }
+}
+@page :first { margin-top: 0; }
+@media print {
+  body { background: #fff; }
+  .toolbar { display: none; }
+  .sheet { width: auto; margin: 0; box-shadow: none; overflow: visible; }
+  .label { break-after: avoid; }
+}
+@media screen and (max-width: 840px) {
+  .sheet { width: 100%; margin: 0; }
+  .stats, .dp-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <div class="toolbar-in">
+    <a href="./" id="back">← Dashboard</a>
+    <div class="chips" role="group" aria-label="Period" id="period"></div>
+    <span class="custom" id="custom">
+      <label>From <input type="date" id="from"></label>
+      <label>to <input type="date" id="to"></label>
+    </span>
+    <div class="tb-actions">
+      <button class="tb-btn" id="csv">Download CSV</button>
+      <button class="tb-btn primary" id="pdf">Save as PDF</button>
+    </div>
+  </div>
+</div>
+
+<article class="sheet" id="sheet"><div class="loading">Building report…</div></article>
+
+<script>
+(() => {
+  // ---------- DAYPARTS: clock-based bands, named after triple j's weekday shows. Edit here if the schedule changes.
+  // days: "wk" = Mon–Fri, "we" = Sat–Sun, "all" = every day. Hours are 24h, decimals allowed (17.5 = 5:30pm).
+  const DAYPARTS = [
+    { id: "breakfast", label: "Breakfast",        hours: "Weekdays 6–9am",       tier: "prime", days: "wk",  from: 6,    to: 9 },
+    { id: "mornings",  label: "Mornings",         hours: "Weekdays 9am–12pm",    tier: "prime", days: "wk",  from: 9,    to: 12 },
+    { id: "lunch",     label: "Lunch",            hours: "Weekdays 12–3pm",      tier: "prime", days: "wk",  from: 12,   to: 15 },
+    { id: "drive",     label: "Drive",            hours: "Weekdays 3–5:30pm",    tier: "prime", days: "wk",  from: 15,   to: 17.5 },
+    { id: "evenings",  label: "Weekday evenings", hours: "Weekdays 5:30pm–12am", tier: "mid",   days: "wk",  from: 17.5, to: 24 },
+    { id: "wkndday",   label: "Weekend daytime",  hours: "Sat–Sun 6am–6pm",      tier: "mid",   days: "we",  from: 6,    to: 18 },
+    { id: "wkndeve",   label: "Weekend evenings", hours: "Sat–Sun 6pm–12am",     tier: "mid",   days: "we",  from: 18,   to: 24 },
+    { id: "overnight", label: "Overnight",        hours: "Every day 12–6am",     tier: "low",   days: "all", from: 0,    to: 6 },
+  ];
+  const TIERS = {
+    prime: { label: "Weekday prime time", short: "Prime time", sub: "Breakfast, Mornings, Lunch, Drive", color: "var(--purple)", hex: "#7940ff" },
+    mid:   { label: "Evenings & weekends", short: "Evenings & weekends", sub: "Weekday evenings, weekend shows", color: "var(--mid)", hex: "#b49bff" },
+    low:   { label: "Overnight", short: "Overnight", sub: "12–6am, every day", color: "var(--low)", hex: "#c4c4cf" },
+  };
+  const PRESETS = [7, 14, 21, 28, 42, 56, 90, 0];   // 0 = all time
+  const LOG_CAP = 400;
+  const DAY = 864e5;
+
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const key = p => p.artist + " || " + p.track;
+  const pct = (n, d) => d ? Math.round((n / d) * 100) : 0;
+  const plural = (n, w, ws) => `${n} ${n === 1 ? w : (ws || w + "s")}`;
+
+  let data, tz = "Australia/Melbourne", trackingSince, now;
+  const params = new URLSearchParams(location.search);
+  const state = {
+    days: params.has("from") ? "custom" : (params.get("days") ?? "28"),
+    from: params.get("from") || "", to: params.get("to") || "",
+    artists: params.getAll("a"), tracks: params.getAll("t"), stations: params.getAll("s"),
+  };
+
+  // ---------- time-zone helpers
+  let partsFmt;
+  const WD = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 };
+  const local = d => {
+    const o = {}; partsFmt.formatToParts(d).forEach(x => o[x.type] = x.value);
+    return { wd: WD[o.weekday], h: +o.hour % 24, m: +o.minute, y: +o.year, mo: +o.month, d: +o.day };
+  };
+  const fmt = (d, opts) => new Intl.DateTimeFormat("en-AU", { timeZone: tz, ...opts }).format(d);
+  const fDate = d => fmt(d, { day: "numeric", month: "short", year: "numeric" });
+  const fDay = d => fmt(d, { weekday: "short", day: "numeric", month: "short" });
+  const fTime = d => fmt(d, { hour: "numeric", minute: "2-digit" }).replace(" ", "").toLowerCase();
+  const ymd = d => new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+  const tzOffset = t => { const l = local(new Date(t)); return Date.UTC(l.y, l.mo - 1, l.d, l.h, l.m) - Math.floor(t / 6e4) * 6e4; };
+  const zoned = (ymdStr, endOfDay) => {        // local midnight (or end of day) of a YYYY-MM-DD as a Date
+    const [y, m, d] = ymdStr.split("-").map(Number);
+    const guess = Date.UTC(y, m - 1, d + (endOfDay ? 1 : 0));
+    let t = guess - tzOffset(guess);
+    t = guess - tzOffset(t);                   // second pass settles daylight-saving edges
+    return new Date(t - (endOfDay ? 1 : 0));
+  };
+  const dayStart = d => { const l = local(d); return Date.UTC(l.y, l.mo - 1, l.d); };   // calendar day key
+  const weekStart = d => { const t = dayStart(d); return t - ((new Date(t).getUTCDay() + 6) % 7) * DAY; };
+
+  const daypart = d => {
+    const l = local(d), hr = l.h + l.m / 60, we = l.wd >= 5;
+    return DAYPARTS.find(p => (p.days === "all" || (p.days === "we") === we) && hr >= p.from && hr < p.to) || DAYPARTS[DAYPARTS.length - 1];
+  };
+
+  // ---------- load
+  async function load() {
+    try {
+      const r = await fetch("data.json", { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status);
+      data = await r.json();
+    } catch (e) {
+      document.getElementById("sheet").innerHTML = `<div class="loading">Couldn’t load data.json. Open this page from the dashboard’s address so it can find the play data.</div>`;
+      return;
+    }
+    tz = data.timezone || tz;
+    partsFmt = new Intl.DateTimeFormat("en-AU", { timeZone: tz, weekday: "short", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", hourCycle: "h23" });
+    data.plays.forEach(p => { p.t = new Date(p.played_time); p.dp = daypart(p.t); });
+    now = new Date(data.generated_at);
+    trackingSince = data.tracking_since ? new Date(data.tracking_since) : (data.plays[0] ? data.plays[0].t : now);
+    if (!state.stations.length) state.stations = [...data.stations];
+    buildToolbar();
+    render();
+  }
+
+  // ---------- period
+  function period() {
+    let start, end = now, label, range;
+    if (state.days === "custom" && state.from && state.to) {
+      const a = state.from <= state.to ? state.from : state.to, b = state.from <= state.to ? state.to : state.from;
+      start = zoned(a, false); end = new Date(Math.min(zoned(b, true), now));
+      const n = Math.round((zoned(b, true) - start) / DAY);
+      label = `${fDate(start)} – ${fDate(zoned(b, true))}`;
+      range = `${label} (${plural(n, "day")})`;
+    } else if (+state.days > 0) {
+      const n = +state.days;
+      start = new Date(now - n * DAY);
+      label = `Last ${n} days`;
+      range = `${fDate(start)} – ${fDate(now)}`;
+    } else {
+      start = trackingSince;
+      label = "All time";
+      range = `${fDate(start)} – ${fDate(now)} (since tracking began)`;
+    }
+    if (start < trackingSince) start = trackingSince;
+    const len = end - start, prevStart = new Date(start - len);
+    const canCompare = state.days !== "0" && prevStart >= trackingSince && len > 0;
+    const lenDays = Math.max(1, Math.round(len / DAY));
+    return { start, end, prevStart, canCompare, label, range, lenDays };
+  }
+
+  // ---------- scope
+  function scope() {
+    const roster = data.roster.map(r => ({ artist: r.artist, track: r.track }));
+    const all = new Map(); roster.forEach(r => all.set(key(r), r)); data.plays.forEach(p => { if (!all.has(key(p))) all.set(key(p), { artist: p.artist, track: p.track }); });
+    let tracks, title, sub;
+    if (state.tracks.length) {
+      tracks = state.tracks.map(k => all.get(k) || { artist: k.split(" || ")[0], track: k.split(" || ")[1] || k });
+      const artists = [...new Set(tracks.map(t => t.artist))];
+      if (tracks.length === 1) { title = tracks[0].track; sub = tracks[0].artist; }
+      else if (artists.length === 1) { title = artists[0]; sub = tracks.map(t => t.track).join(", "); }
+      else { title = plural(tracks.length, "track"); sub = tracks.map(t => `${t.artist} – ${t.track}`).join(" · "); }
+    } else if (state.artists.length) {
+      tracks = [...all.values()].filter(t => state.artists.includes(t.artist));
+      title = state.artists.length === 1 ? state.artists[0] : state.artists.join(", ");
+      sub = state.artists.length === 1 ? (tracks.length ? `All tracks: ${tracks.map(t => t.track).join(", ")}` : "No tracked releases") : plural(state.artists.length, "artist") + ", all tracks";
+    } else {
+      tracks = [...all.values()];
+      title = "Community Music roster";
+      sub = `All ${plural(tracks.length, "tracked release")}`;
+    }
+    const keys = new Set(tracks.map(key));
+    const isRoster = !state.tracks.length && !state.artists.length;
+    return { tracks, keys, title, sub, isRoster, match: p => keys.has(key(p)) };
+  }
+
+  // ---------- render
+  function render() {
+    const per = period(), sc = scope();
+    const stations = data.stations.filter(s => state.stations.includes(s));
+    const lab = s => data.station_labels[s] || s;
+    const inStations = p => stations.includes(p.station);
+    const plays = data.plays.filter(p => p.t >= per.start && p.t <= per.end && inStations(p) && sc.match(p)).sort((a, b) => b.t - a.t);
+    const prev = per.canCompare ? data.plays.filter(p => p.t >= per.prevStart && p.t < per.start && inStations(p) && sc.match(p)) : [];
+    const rosterAll = data.plays.filter(p => p.t >= per.start && p.t <= per.end && inStations(p));
+
+    const tierCount = (arr, t) => arr.filter(p => p.dp.tier === t).length;
+    const total = plays.length, prime = tierCount(plays, "prime"), low = tierCount(plays, "low"), mid = total - prime - low;
+    const prevTotal = prev.length, prevPrime = tierCount(prev, "prime");
+    const weeks = per.lenDays / 7;
+
+    document.title = `CM Airplay Report - ${sc.title}${sc.tracks.length === 1 ? " - " + sc.sub : ""} - ${per.label}`;
+
+    const chg = (cur, was) => {
+      if (!per.canCompare) return "";
+      const d = cur - was;
+      if (!d) return `<span class="chg-flat">Same as previous ${per.lenDays} days</span>`;
+      return `<span class="${d > 0 ? "chg-up" : "chg-down"}">${d > 0 ? "▲" : "▼"} ${Math.abs(d)} vs previous ${per.lenDays} days (${was})</span>`;
+    };
+    const shareChg = (cur, curT, was, wasT) => {
+      if (!per.canCompare || !wasT || !curT) return "";
+      const a = pct(cur, curT), b = pct(was, wasT), d = a - b;
+      if (!d) return `<span class="chg-flat">Same share as previous period</span>`;
+      return `<span class="${d > 0 ? "chg-up" : "chg-down"}">${d > 0 ? "▲" : "▼"} ${Math.abs(d)} pts vs previous (${b}%)</span>`;
+    };
+
+    // highlights
+    const hl = [];
+    if (!total) hl.push(`No spins logged in this period${per.canCompare && prevTotal ? `, after ${plural(prevTotal, "spin")} in the previous ${per.lenDays} days` : ""}.`);
+    else {
+      let s = `${plural(total, "spin")} ${per.label.startsWith("Last") ? "in the " + per.label.toLowerCase() : "in this period"}`;
+      if (per.canCompare) { const d = total - prevTotal; s += d ? `, ${d > 0 ? "up" : "down"} ${Math.abs(d)} on the previous ${per.lenDays} days (${prevTotal})` : `, level with the previous ${per.lenDays} days`; }
+      hl.push(s + ".");
+      let q = `${prime} of ${total} (${pct(prime, total)}%) aired in weekday prime time and ${low} (${pct(low, total)}%) overnight`;
+      if (per.canCompare && prevTotal) { const d = pct(prime, total) - pct(prevPrime, prevTotal); q += d ? `; the prime-time share is ${d > 0 ? "up" : "down"} ${Math.abs(d)} points on the previous period (${pct(prevPrime, prevTotal)}%)` : "; the prime-time share is unchanged on the previous period"; }
+      hl.push(q + ".");
+      const byDp = DAYPARTS.map(d => [d, plays.filter(p => p.dp.id === d.id).length]).sort((a, b) => b[1] - a[1]);
+      if (byDp[0][1]) hl.push(`Most-played daypart: ${byDp[0][0].label} (${plural(byDp[0][1], "spin")}${byDp[1][1] ? `), followed by ${byDp[1][0].label} (${byDp[1][1]})` : ")"}.`);
+      if (!sc.isRoster && rosterAll.length) hl.push(`For comparison, ${pct(tierCount(rosterAll, "prime"), rosterAll.length)}% of all ${plural(rosterAll.length, "roster spin")} in this period aired in weekday prime time.`);
+      const lastPrime = data.plays.filter(p => inStations(p) && sc.match(p) && p.dp.tier === "prime" && p.t <= per.end).reduce((m, p) => (!m || p.t > m.t ? p : m), null);
+      if (lastPrime) hl.push(`Last weekday prime-time spin: ${fDay(lastPrime.t)} ${fmt(lastPrime.t, { year: "numeric" })}, ${fTime(lastPrime.t)} (${lastPrime.dp.label}, ${lab(lastPrime.station)}${sc.tracks.length > 1 ? `, ${lastPrime.track}` : ""}).`);
+    }
+
+    // station split
+    const stationLine = stations.map(s => `<span><span class="dot" style="background:${({ triplej: "#2f55e4", doublej: "#d68d00", unearthed: "#1e9e6a" })[s] || "#8a5cd6"}"></span><b>${plays.filter(p => p.station === s).length}</b> ${esc(lab(s))}</span>`).join("");
+
+    // daypart table
+    let dpRows = "", lastTier = "";
+    const dpMax = Math.max(1, ...DAYPARTS.map(d => plays.filter(p => p.dp.id === d.id).length));
+    DAYPARTS.forEach(d => {
+      if (d.tier !== lastTier) { dpRows += `<tr class="tier"><td colspan="4">${esc(TIERS[d.tier].label)}</td></tr>`; lastTier = d.tier; }
+      const n = plays.filter(p => p.dp.id === d.id).length;
+      dpRows += `<tr><td class="name">${esc(d.label)}<span>${esc(d.hours)}</span></td>
+        <td class="bar"><div class="track"><div class="fill" style="width:${(n / dpMax) * 100}%;background:${TIERS[d.tier].color}"></div></div></td>
+        <td class="num">${n}</td><td class="num muted">${pct(n, total)}%</td></tr>`;
+    });
+    const tierCard = (t, n, cls) => `<div class="tier-card ${cls}"><div class="n">${n}<small>${pct(n, total)}%</small></div><div class="t">${esc(TIERS[t].label)}</div><div class="s">${esc(TIERS[t].sub)}</div></div>`;
+
+    // heatmap: weekday x hour
+    const grid = Array.from({ length: 7 }, () => Array(24).fill(0));
+    plays.forEach(p => { const l = local(p.t); grid[l.wd][l.h]++; });
+    const gMax = Math.max(1, ...grid.flat());
+    const cw = 30, ch = 20, gx = 34, gy = 4;
+    let hm = "";
+    ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].forEach((n, r) => {
+      hm += `<text x="${gx - 6}" y="${gy + r * ch + 14}" text-anchor="end" font-size="10" fill="#7a7a7a">${n}</text>`;
+      for (let h = 0; h < 24; h++) {
+        const v = grid[r][h], a = v ? 0.18 + 0.82 * Math.sqrt(v / gMax) : 0;
+        hm += `<rect x="${gx + h * cw + 1}" y="${gy + r * ch + 1}" width="${cw - 2}" height="${ch - 2}" rx="3" fill="${v ? `rgba(121,64,255,${a.toFixed(3)})` : "#f3f3f6"}"><title>${n} ${h}:00 – ${v} spin${v === 1 ? "" : "s"}</title></rect>`;
+        if (v) hm += `<text x="${gx + h * cw + cw / 2}" y="${gy + r * ch + 14}" text-anchor="middle" font-size="9.5" font-weight="600" fill="${a > 0.55 ? "#fff" : "#2a1066"}">${v}</text>`;
+      }
+    });
+    for (let h = 0; h < 24; h += 3) hm += `<text x="${gx + h * cw + 1}" y="${gy + 7 * ch + 14}" font-size="10" fill="#7a7a7a">${h === 0 ? "12am" : h === 12 ? "12pm" : h < 12 ? h + "am" : (h - 12) + "pm"}</text>`;
+    hm += `<rect x="${gx + 6 * cw}" y="${gy}" width="${11.5 * cw}" height="${5 * ch}" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="4 3" rx="4"/>`;
+    const hmSvg = `<svg class="chart" viewBox="0 0 ${gx + 24 * cw + 4} ${gy + 7 * ch + 22}" role="img" aria-label="Spins by weekday and hour">${hm}</svg>`;
+
+    // spins over time (daily up to 35 days, otherwise weekly), stacked by tier
+    const byWeek = per.lenDays > 35;
+    const bucketOf = d => byWeek ? weekStart(d) : dayStart(d);
+    const buckets = []; const step = byWeek ? 7 * DAY : DAY;
+    for (let b = bucketOf(per.start); b <= bucketOf(per.end); b += step) buckets.push(b);
+    const counts = buckets.map(() => ({ prime: 0, mid: 0, low: 0 }));
+    plays.forEach(p => { const i = buckets.indexOf(bucketOf(p.t)); if (i >= 0) counts[i][p.dp.tier]++; });
+    const tMax = Math.max(1, ...counts.map(c => c.prime + c.mid + c.low));
+    const W = 760, H = 170, padL = 26, padB = 22, n = buckets.length, bw = (W - padL) / n;
+    let ts = "";
+    const tickStep = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500].find(st => Math.ceil(tMax / st) <= 5) || 1000;
+    const yMax = Math.max(tMax, Math.ceil(tMax / tickStep) * tickStep);
+    for (let v = 0; v <= yMax; v += tickStep) {
+      const i = v, y = H - padB - (v / yMax) * (H - padB - 10);
+      ts += `<line x1="${padL}" x2="${W}" y1="${y}" y2="${y}" stroke="${i ? "#ececf1" : "#000"}" stroke-width="${i ? 1 : 1.5}"/><text x="${padL - 5}" y="${y + 3.5}" text-anchor="end" font-size="9.5" fill="#7a7a7a">${v}</text>`;
+    }
+    const labelEvery = Math.ceil(n / (byWeek ? 13 : 15));
+    counts.forEach((c, i) => {
+      let y = H - padB; const x = padL + i * bw + Math.max(1, bw * 0.14), w = Math.max(1.5, bw * 0.72);
+      ["prime", "mid", "low"].forEach(t => {
+        if (!c[t]) return; const h = (c[t] / yMax) * (H - padB - 10); y -= h;
+        ts += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${TIERS[t].hex}"/>`;
+      });
+      const tot = c.prime + c.mid + c.low;
+      ts += `<rect x="${padL + i * bw}" y="0" width="${bw}" height="${H - padB}" fill="transparent"><title>${byWeek ? "Week of " : ""}${new Intl.DateTimeFormat("en-AU", { timeZone: "UTC", weekday: byWeek ? undefined : "short", day: "numeric", month: "short" }).format(buckets[i])}: ${tot} spin${tot === 1 ? "" : "s"} (${c.prime} prime time)</title></rect>`;
+      if (i % labelEvery === 0) ts += `<text x="${padL + i * bw + bw / 2}" y="${H - 6}" text-anchor="middle" font-size="9.5" fill="#7a7a7a">${new Intl.DateTimeFormat("en-AU", { timeZone: "UTC", day: "numeric", month: "short" }).format(buckets[i])}</text>`;
+    });
+    const tsSvg = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Spins over time">${ts}</svg>`;
+    const legend = ["prime", "mid", "low"].map(t => `<span><i style="background:${TIERS[t].hex}"></i>${esc(TIERS[t].short)}</span>`).join("");
+
+    // per-track table
+    const lastEver = new Map();
+    data.plays.forEach(p => { if (inStations(p) && p.t <= per.end) { const k = key(p); if (!lastEver.has(k) || p.t > lastEver.get(k)) lastEver.set(k, p.t); } });
+    const rows = sc.tracks.map(t => {
+      const ps = plays.filter(p => key(p) === key(t)), pv = prev.filter(p => key(p) === key(t));
+      return { ...t, n: ps.length, prev: pv.length, prime: tierCount(ps, "prime"), low: tierCount(ps, "low"), per: Object.fromEntries(stations.map(s => [s, ps.filter(p => p.station === s).length])), last: lastEver.get(key(t)) };
+    });
+    const played = rows.filter(r => r.n).sort((a, b) => b.n - a.n || b.prime - a.prime || a.artist.localeCompare(b.artist));
+    const silent = rows.filter(r => !r.n);
+    const showTrackTable = sc.tracks.length > 1;
+    const vsCell = r => { if (!per.canCompare) return `<td class="num muted">–</td>`; const d = r.n - r.prev; return `<td class="num ${d > 0 ? "chg-up" : d < 0 ? "chg-down" : "muted"}">${!r.prev && r.n ? "new" : d ? (d > 0 ? "+" : "−") + Math.abs(d) : "same"}</td>`; };
+    const trackTable = played.length ? `<table class="data"><thead><tr><th>Track</th>${stations.map(s => `<th class="num">${esc(lab(s))}</th>`).join("")}<th class="num">Spins</th><th class="num">Prime</th><th class="num">Overnight</th><th class="num">vs prev</th><th>Last spin</th></tr></thead><tbody>
+      ${played.map(r => `<tr><td><div class="t-title">${esc(r.track)}</div><div class="t-artist">${esc(r.artist)}</div></td>${stations.map(s => `<td class="num ${r.per[s] ? "" : "muted"}">${r.per[s]}</td>`).join("")}
+        <td class="num strong">${r.n}</td><td class="num">${pct(r.prime, r.n)}%</td><td class="num">${pct(r.low, r.n)}%</td>${vsCell(r)}<td class="muted">${r.last ? esc(fDay(r.last)) : "–"}</td></tr>`).join("")}
+      </tbody></table>${silent.length ? `<p class="small-note">No spins in this period: ${silent.map(r => esc(`${r.artist} – ${r.track}`)).join(", ")}.</p>` : ""}` : "";
+
+    // spin log
+    const multi = sc.tracks.length > 1, oneArtist = new Set(sc.tracks.map(t => t.artist)).size === 1;
+    const logRows = plays.slice(0, LOG_CAP).map(p => `<tr><td>${esc(fDay(p.t))}</td><td class="num">${esc(fTime(p.t))}</td><td><span class="tierdot" style="background:${TIERS[p.dp.tier].hex}"></span>${esc(p.dp.label)}</td><td>${esc(lab(p.station))}</td>${multi ? `<td>${oneArtist ? esc(p.track) : `${esc(p.artist)} – ${esc(p.track)}`}</td>` : ""}</tr>`).join("");
+    const logTable = total ? `<table class="data log ${multi ? "" : "single"}"><thead><tr><th>Date</th><th class="num">Time</th><th>Daypart</th><th>Station</th>${multi ? "<th>Track</th>" : ""}</tr></thead><tbody>${logRows}</tbody></table>
+      ${total > LOG_CAP ? `<p class="small-note">Showing the latest ${LOG_CAP} of ${total} spins. The CSV download has every spin.</p>` : ""}` : "";
+
+    const glance = `<div class="card avoid"><div class="stats">
+        <div class="stat"><div class="n">${total}</div><div class="t">Spins</div><div class="c">${chg(total, prevTotal)}</div></div>
+        <div class="stat"><div class="n">${prime}<small>${pct(prime, total)}%</small></div><div class="t">In weekday prime time<br><span class="muted">6am–5:30pm, Mon–Fri</span></div><div class="c">${shareChg(prime, total, prevPrime, prevTotal)}</div></div>
+        <div class="stat"><div class="n">${low}<small>${pct(low, total)}%</small></div><div class="t">Overnight<br><span class="muted">12–6am</span></div></div>
+        <div class="stat"><div class="n">${(total / weeks).toFixed(total / weeks < 10 ? 1 : 0)}</div><div class="t">Spins per week<br><span class="muted">average across ${plural(per.lenDays, "day")}</span></div></div>
+      </div><div class="card-foot">${stationLine}${sc.tracks.length > 1 ? `<span><b>${played.length}</b> of ${plural(sc.tracks.length, "track")} played</span>` : ""}</div></div>`;
+
+    document.getElementById("sheet").innerHTML = `
+      <header class="band">
+        <img class="mark" src="mark.png" alt="Community Music">
+        <div class="links">WWW.COMMUNITYMUSIC.NET<br>@COMMUNITYMUSICDISTRO</div>
+        <p class="eyebrow">Airplay report · ${esc(per.label)}</p>
+        <h1>${esc(sc.title)}</h1>
+        <p class="sub">${esc(sc.sub)}</p>
+      </header>
+      <div class="inner">
+        <p class="intro">Radio airplay on <b>${stations.map(lab).map(esc).join(", ").replace(/, ([^,]*)$/, " and $1")}</b>, ${esc(per.range)}. Spins are grouped by when they aired, because a weekday-daytime spin reaches far more listeners than one overnight.</p>
+
+        <div class="label">At a glance</div>
+        ${glance}
+
+        <div class="label">Highlights</div>
+        <ul class="highlights avoid">${hl.map(h => `<li>${esc(h)}</li>`).join("")}</ul>
+
+        ${total ? `
+        <div class="avoid">
+          <div class="label">When the spins landed</div>
+          ${hmSvg}
+          <p class="small-note">Spins by day and hour, ${esc(tz.split("/").pop().replace("_", " "))} time. The dashed outline marks weekday prime time.</p>
+        </div>
+
+        <div class="label">Spin quality by daypart</div>
+        <div class="dp-grid avoid">
+          <table class="dp"><thead><tr><th>Daypart</th><th></th><th class="num">Spins</th><th class="num">Share</th></tr></thead><tbody>${dpRows}</tbody></table>
+          <div class="tiers">${tierCard("prime", prime, "prime")}${tierCard("mid", mid, "")}${tierCard("low", low, "")}</div>
+        </div>
+
+        <div class="avoid">
+          <div class="label">Spins ${byWeek ? "per week" : "per day"}</div>
+          ${tsSvg}
+          <div class="legend">${legend}${byWeek ? `<span class="muted">Weeks run Monday to Sunday; the first and last may be partial.</span>` : ""}</div>
+        </div>
+
+        ${showTrackTable ? `<div class="label">By track</div>${trackTable}` : ""}
+
+        <div class="label">Spin log</div>
+        ${logTable}` : `<p class="empty-state">No spins were logged for this selection in this period. Try a longer period or more stations.</p>`}
+
+        <div class="method">
+          <h3>How to read this report</h3>
+          <div>
+            <p>Source: ABC’s play-history feed, the log behind the “recently played” lists on the triple j site. Counts are logged broadcasts, not audience size, and plays aired off vinyl or CD may be missing, so treat them as a floor.</p>
+            <p>Dayparts are clock-based and named after triple j’s weekday shows (Breakfast 6–9am, Mornings 9am–12pm, Lunch 12–3pm, Drive 3–5:30pm). The same hours are used for Double J and Unearthed. Over summer and on public holidays the station runs different shows in these slots.</p>
+            <p>${per.canCompare ? `Comparisons are with the ${per.lenDays} days immediately before this period.` : `No comparison is shown because the previous period would start before tracking began (${esc(fDate(trackingSince))}).`} All times are ${esc(tz.split("/").pop().replace("_", " "))} time.</p>
+          </div>
+        </div>
+
+        <div class="foot">
+          <img src="logo.svg" alt="Community Music">
+          <div class="contact"><div class="k">GET IN TOUCH</div><a href="mailto:hello@communitymusic.net">hello@communitymusic.net</a></div>
+        </div>
+        <p class="generated">Generated ${esc(fDate(new Date()))} from data updated ${esc(fDay(now))} ${esc(fTime(now))}.</p>
+      </div>`;
+
+    window.__report = { plays, per, sc, stations };   // used by the CSV button
+  }
+
+  // ---------- toolbar
+  function buildToolbar() {
+    const box = document.getElementById("period");
+    box.innerHTML = PRESETS.map(d => `<button data-d="${d}">${d ? d + " days" : "All time"}</button>`).join("") + `<button data-d="custom">Custom</button>`;
+    const sync = () => {
+      box.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.d === String(state.days))));
+      document.getElementById("custom").classList.toggle("on", state.days === "custom");
+      const q = new URLSearchParams();
+      if (state.days === "custom") { if (state.from) q.set("from", state.from); if (state.to) q.set("to", state.to); } else q.set("days", state.days);
+      state.artists.forEach(a => q.append("a", a)); state.tracks.forEach(t => q.append("t", t));
+      if (state.stations.length !== data.stations.length) state.stations.forEach(s => q.append("s", s));
+      history.replaceState(null, "", "?" + q.toString());
+    };
+    if (state.days !== "custom" && !PRESETS.includes(+state.days)) PRESETS.push(+state.days);  // e.g. ?days=35 from a link
+    const from = document.getElementById("from"), to = document.getElementById("to");
+    const minD = ymd(trackingSince), maxD = ymd(now);
+    [from, to].forEach(i => { i.min = minD; i.max = maxD; });
+    if (!state.from) state.from = ymd(new Date(now - 27 * DAY)); if (!state.to) state.to = maxD;
+    from.value = state.from; to.value = state.to;
+    box.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.days = b.dataset.d; sync(); render(); });
+    [from, to].forEach(i => i.addEventListener("change", () => { state.from = from.value; state.to = to.value; if (state.from && state.to) { sync(); render(); } }));
+    sync();
+  }
+
+  const slug = s => String(s).toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").slice(0, 60);
+  document.getElementById("csv").addEventListener("click", () => {
+    const r = window.__report; if (!r) return;
+    const cell = v => { const s = String(v ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+    const head = ["Date", "Day", "Time", "Daypart", "Daypart group", "Station", "Artist", "Track", "Logged as"];
+    const rows = [...r.plays].sort((a, b) => b.t - a.t).map(p => [ymd(p.t), fmt(p.t, { weekday: "short" }), fTime(p.t), p.dp.label, TIERS[p.dp.tier].label, data.station_labels[p.station] || p.station, p.artist, p.track, p.logged_as]);
+    const blob = new Blob(["﻿" + [head, ...rows].map(x => x.map(cell).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    const scopeName = r.sc.tracks.length === 1 ? `${r.sc.tracks[0].artist} ${r.sc.tracks[0].track}` : r.sc.title;
+    a.href = URL.createObjectURL(blob);
+    a.download = `cm-airplay-report_${slug(scopeName)}_${slug(r.per.label)}_${ymd(now)}.csv`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  document.getElementById("pdf").addEventListener("click", async () => { try { await document.fonts.ready; } catch (e) {} window.print(); });
+
+  load();
+})();
+</script>
+</body>
+</html>

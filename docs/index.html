@@ -64,6 +64,50 @@ h1 { font-weight: 700; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1; marg
 }
 .btn:hover { border-color: var(--band-ink); }
 .btn:focus-visible { outline-color: var(--band-ink); }
+.btn.primary { background: var(--cm-purple); border-color: var(--cm-purple); color: #fff; font-weight: 600; }
+.btn.primary:hover { background: #6a30f2; border-color: #6a30f2; }
+
+/* ---------- airplay report builder */
+:root { --cm-purple: #7940ff; --cm-lilac: #e7e7fb; }
+@media (prefers-color-scheme: dark) { :root { --cm-lilac: #24204a; } }
+dialog.rpt { border: 0; border-radius: 16px; padding: 0; width: min(640px, calc(100vw - 24px)); max-height: calc(100vh - 32px);
+  background: var(--surface); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.35); font-family: var(--brand-font); }
+dialog.rpt::backdrop { background: rgba(0,0,0,.55); }
+.rpt form { display: flex; flex-direction: column; max-height: calc(100vh - 32px); }
+.rpt-head { background: linear-gradient(100deg, #000 0%, #0a0223 30%, #3f1990 55%, #6f2eee 72%, #8a7bf8 86%, #a3c5b0 100%); color: #fff; padding: 18px 22px 16px; position: relative; }
+.rpt-head h2 { margin: 0; font-size: 1.45rem; font-weight: 700; letter-spacing: -0.01em; }
+.rpt-head p { margin: 4px 0 0; color: #ddd6ff; font-size: 0.86rem; max-width: 46ch; }
+.rpt-x { position: absolute; top: 12px; right: 12px; border: 0; background: transparent; color: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; padding: 4px 8px; border-radius: 8px; }
+.rpt-body { padding: 6px 22px 4px; overflow-y: auto; }
+.rpt fieldset { border: 0; padding: 0; margin: 16px 0 0; }
+.rpt legend { color: var(--cm-purple); font-weight: 600; font-size: 0.72rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 8px; padding: 0; }
+.rpt .seg { flex-wrap: wrap; }
+.rpt .seg button[aria-pressed="true"] { background: var(--cm-purple); color: #fff; }
+.rpt-pick { margin-top: 10px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.rpt-pick input[type="search"] { margin: 0; width: 100%; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 9px 12px; min-width: 0; }
+.rpt-list { max-height: 220px; overflow-y: auto; padding: 4px 0; }
+.rpt-list .a-head { font-weight: 700; font-size: 0.8rem; color: var(--muted); padding: 8px 12px 2px; }
+.rpt-list label { display: flex; align-items: center; gap: 9px; padding: 5px 12px; cursor: pointer; font-size: 0.92rem; }
+.rpt-list label:hover { background: color-mix(in srgb, var(--surface) 80%, var(--line)); }
+.rpt-list label input { accent-color: var(--cm-purple); width: 16px; height: 16px; margin: 0; }
+.rpt-list .meta { color: var(--muted); font-size: 0.8rem; margin-left: auto; font-variant-numeric: tabular-nums; }
+.rpt-list.grouped label { padding-left: 22px; }
+.rpt-picked { display: flex; justify-content: space-between; gap: 10px; padding: 7px 12px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); background: var(--bg); }
+.rpt-picked button { border: 0; background: none; color: var(--cm-purple); font: inherit; font-weight: 600; cursor: pointer; padding: 0; }
+.rpt-custom[hidden] { display: none; }
+.rpt-custom { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 10px; font-size: 0.9rem; align-items: center; }
+.rpt-custom input { font: inherit; font-size: 0.9rem; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.rpt-stations { display: flex; gap: 16px; flex-wrap: wrap; }
+.rpt-stations input { accent-color: var(--cm-purple); }
+.rpt-summary { margin: 16px 0 4px; padding: 10px 12px; background: var(--cm-lilac); border-radius: 10px; font-size: 0.88rem; }
+.rpt-summary b { font-weight: 600; }
+.rpt-actions { display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding: 14px 22px 18px; border-top: 1px solid var(--line); }
+.rpt-actions .note-inline { color: var(--muted); font-size: 0.8rem; margin-right: auto; }
+.rpt-actions button { font: inherit; font-size: 0.92rem; border-radius: 999px; padding: 8px 18px; cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--ink); }
+.rpt-actions .go { background: var(--cm-purple); border-color: var(--cm-purple); color: #fff; font-weight: 600; }
+.rpt-actions .go:disabled { opacity: .45; cursor: not-allowed; }
+.linkbtn { border: 0; background: none; padding: 0; margin-top: 12px; font: inherit; font-size: 0.86rem; font-weight: 600; color: var(--cm-purple); cursor: pointer; }
+@media (prefers-color-scheme: dark) { .linkbtn, .rpt legend, .rpt-picked button { color: #a98bff; } }
 
 .controls { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 24px 0 18px; align-items: center; }
 .ctl-label { color: var(--muted); font-size: 0.85rem; margin-right: -10px; }
@@ -151,6 +195,7 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
       </div>
     </div>
     <div class="downloads">
+      <button class="btn primary" id="dl-report">Airplay report</button>
       <button class="btn" id="dl-summary">Download summary CSV</button>
       <button class="btn" id="dl-log">Download play log CSV</button>
     </div>
@@ -195,6 +240,48 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
   </div>
 
   <details class="silent" id="silent"><summary></summary><ul></ul></details>
+
+  <dialog class="rpt" id="rpt" aria-labelledby="rpt-h">
+    <form method="dialog" id="rpt-form">
+      <div class="rpt-head">
+        <h2 id="rpt-h">Airplay report</h2>
+        <p>A Community Music–branded report on spin quality, with every spin listed. It opens in a new tab, ready to save as a PDF or CSV.</p>
+        <button class="rpt-x" value="cancel" aria-label="Close">×</button>
+      </div>
+      <div class="rpt-body">
+        <fieldset>
+          <legend>Report on</legend>
+          <div class="seg" role="group" aria-label="Report on" id="rpt-scope">
+            <button type="button" data-v="roster">Whole roster</button>
+            <button type="button" data-v="artist">Artists</button>
+            <button type="button" data-v="track">Tracks</button>
+          </div>
+          <div class="rpt-pick" id="rpt-pick" hidden>
+            <input type="search" id="rpt-q" placeholder="Search" aria-label="Search artists or tracks">
+            <div class="rpt-list" id="rpt-list"></div>
+            <div class="rpt-picked"><span id="rpt-count"></span><button type="button" id="rpt-clear">Clear</button></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Period</legend>
+          <div class="seg" role="group" aria-label="Report period" id="rpt-period"></div>
+          <div class="rpt-custom" id="rpt-custom" hidden>
+            <label>From <input type="date" id="rpt-from"></label>
+            <label>to <input type="date" id="rpt-to"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Stations</legend>
+          <div class="rpt-stations" id="rpt-stations"></div>
+        </fieldset>
+        <div class="rpt-summary" id="rpt-summary"></div>
+      </div>
+      <div class="rpt-actions">
+        <button value="cancel">Cancel</button>
+        <button type="button" class="go" id="rpt-go">Open report</button>
+      </div>
+    </form>
+  </dialog>
 
   <p class="note">Source: ABC’s play-history feed, the same log behind the “recently played” lists on the triple j site. Plays aired off vinyl or CD, mostly late-night specialist shows, may not be logged. “vs previous” compares with the same length of time immediately before, and is left blank where that falls before tracking began. Times are shown in <span id="tzname">Melbourne</span> time.</p>
 </main>
@@ -363,7 +450,8 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
         const items = [...r.plays].sort((a, b) => b.t - a.t).map(p =>
           `<li><span class="dot" style="background:${col(p.station)}"></span><span class="when">${esc(fmtWhen(p.t))}</span><span class="as" title="${esc(p.logged_as)}">${esc(p.logged_as)}</span></li>`).join("");
         html += `<tr class="log"><td colspan="${cols}"><div class="log-grid">
-          <div><h3>Weekly spins</h3>${weeklyChart(all, stations, true, now, Math.max(sinceWeek, weekOf(now) - 11 * 7 * DAY))}</div>
+          <div><h3>Weekly spins</h3>${weeklyChart(all, stations, true, now, Math.max(sinceWeek, weekOf(now) - 11 * 7 * DAY))}
+            <button class="linkbtn" type="button" data-report="${esc(k)}">Airplay report for this track →</button></div>
           <div><h3>Spins in this period</h3><ul class="log-list">${items}</ul></div></div></td></tr>`;
       }
       return html;
@@ -426,10 +514,107 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
     download(`radio-spins-log_${periodTag()}.csv`, [["Date", "Time", "Station", "Artist", "Track", "Group", "Logged as"], ...rows]);
   });
 
+  // ---------- airplay report builder (opens report.html with the chosen scope and period)
+  const RPT_PRESETS = [7, 14, 21, 28, 42, 56, 90, 0];       // days; 0 = all time
+  const rpt = { mode: "roster", artists: new Set(), tracks: new Set(), days: "28", from: "", to: "", stations: new Set() };
+  const dlg = document.getElementById("rpt");
+  const $ = id => document.getElementById(id);
+
+  function rptCatalog() {
+    const all = new Map();
+    data.roster.forEach(r => all.set(key(r), { artist: r.artist, track: r.track }));
+    data.plays.forEach(p => { if (!all.has(key(p))) all.set(key(p), { artist: p.artist, track: p.track }); });
+    const counts = new Map(); data.plays.forEach(p => counts.set(key(p), (counts.get(key(p)) || 0) + 1));
+    const tracks = [...all.values()].map(t => ({ ...t, k: key(t), n: counts.get(key(t)) || 0 }))
+      .sort((a, b) => a.artist.localeCompare(b.artist, "en", { sensitivity: "base" }) || a.track.localeCompare(b.track));
+    const artists = new Map(); tracks.forEach(t => { const a = artists.get(t.artist) || { name: t.artist, tracks: 0, n: 0 }; a.tracks++; a.n += t.n; artists.set(t.artist, a); });
+    return { tracks, artists: [...artists.values()] };
+  }
+
+  function rptRenderList() {
+    const cat = rptCatalog(), q = $("rpt-q").value.trim().toLowerCase(), list = $("rpt-list");
+    $("rpt-pick").hidden = rpt.mode === "roster";
+    list.classList.toggle("grouped", rpt.mode === "track");
+    if (rpt.mode === "artist") {
+      list.innerHTML = cat.artists.filter(a => !q || a.name.toLowerCase().includes(q)).map(a =>
+        `<label><input type="checkbox" data-a="${esc(a.name)}" ${rpt.artists.has(a.name) ? "checked" : ""}>${esc(a.name)}<span class="meta">${a.tracks} track${a.tracks === 1 ? "" : "s"}</span></label>`).join("") || `<div class="a-head">No matches</div>`;
+    } else if (rpt.mode === "track") {
+      let html = "", last = null;
+      cat.tracks.filter(t => !q || (t.artist + " " + t.track).toLowerCase().includes(q)).forEach(t => {
+        if (t.artist !== last) { html += `<div class="a-head">${esc(t.artist)}</div>`; last = t.artist; }
+        html += `<label><input type="checkbox" data-t="${esc(t.k)}" ${rpt.tracks.has(t.k) ? "checked" : ""}>${esc(t.track)}<span class="meta">${t.n} spin${t.n === 1 ? "" : "s"} tracked</span></label>`;
+      });
+      list.innerHTML = html || `<div class="a-head">No matches</div>`;
+    }
+    rptSync();
+  }
+
+  function rptSync() {
+    document.querySelectorAll("#rpt-scope button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === rpt.mode)));
+    document.querySelectorAll("#rpt-period button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.d === rpt.days)));
+    $("rpt-custom").hidden = rpt.days !== "custom";
+    const picked = rpt.mode === "artist" ? rpt.artists : rpt.tracks;
+    $("rpt-count").textContent = rpt.mode === "artist" ? `${picked.size} artist${picked.size === 1 ? "" : "s"} selected` : `${picked.size} track${picked.size === 1 ? "" : "s"} selected`;
+    const what = rpt.mode === "roster" ? "the whole roster"
+      : rpt.mode === "artist" ? (rpt.artists.size ? [...rpt.artists].join(", ") : "no artists yet")
+      : (rpt.tracks.size === 1 ? [...rpt.tracks][0].replace(" || ", " – ") : rpt.tracks.size ? `${rpt.tracks.size} tracks` : "no tracks yet");
+    const when = rpt.days === "custom" ? (rpt.from && rpt.to ? `${rpt.from} to ${rpt.to}` : "pick dates") : +rpt.days ? `the last ${rpt.days} days` : "all time";
+    const st = data.stations.filter(s => rpt.stations.has(s)).map(label).join(", ") || "no stations";
+    $("rpt-summary").innerHTML = `Report on <b>${esc(what)}</b> for <b>${esc(when)}</b>, ${esc(st)}.`;
+    const ok = rpt.stations.size && (rpt.mode === "roster" || picked.size) && (rpt.days !== "custom" || (rpt.from && rpt.to));
+    $("rpt-go").disabled = !ok;
+  }
+
+  function openReport(prefill = {}) {
+    if (!data) return;
+    rpt.mode = prefill.mode || "roster";
+    rpt.tracks = new Set(prefill.tracks || []);
+    rpt.artists = new Set(prefill.artists || []);
+    rpt.days = String(days === 0 ? 0 : RPT_PRESETS.includes(days) ? days : 28);
+    rpt.stations = new Set(data.stations.filter(s => active.has(s)));
+    const maxD = ymd(new Date(data.generated_at)), minD = ymd(trackingSince || new Date(data.generated_at));
+    ["rpt-from", "rpt-to"].forEach(id => { $(id).min = minD; $(id).max = maxD; });
+    rpt.to = $("rpt-to").value = maxD;
+    rpt.from = $("rpt-from").value = ymd(new Date(new Date(data.generated_at) - 27 * DAY));
+    $("rpt-stations").innerHTML = data.stations.map(s =>
+      `<label class="station-toggle"><input type="checkbox" data-rs="${esc(s)}" ${rpt.stations.has(s) ? "checked" : ""}><span class="dot" style="background:${col(s)}"></span>${esc(label(s))}</label>`).join("");
+    $("rpt-q").value = "";
+    rptRenderList();
+    dlg.showModal();
+  }
+
+  $("rpt-period").innerHTML = RPT_PRESETS.map(d => `<button type="button" data-d="${d}">${d ? d + " days" : "All time"}</button>`).join("") + `<button type="button" data-d="custom">Custom dates</button>`;
+  $("rpt-scope").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; rpt.mode = b.dataset.v; $("rpt-q").value = ""; rptRenderList(); });
+  $("rpt-period").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; rpt.days = b.dataset.d; rptSync(); });
+  $("rpt-q").addEventListener("input", rptRenderList);
+  $("rpt-list").addEventListener("change", e => {
+    const i = e.target; if (i.dataset.a != null) (i.checked ? rpt.artists.add(i.dataset.a) : rpt.artists.delete(i.dataset.a));
+    if (i.dataset.t != null) (i.checked ? rpt.tracks.add(i.dataset.t) : rpt.tracks.delete(i.dataset.t));
+    rptSync();
+  });
+  $("rpt-clear").addEventListener("click", () => { (rpt.mode === "artist" ? rpt.artists : rpt.tracks).clear(); rptRenderList(); });
+  $("rpt-stations").addEventListener("change", e => { const s = e.target.dataset.rs; e.target.checked ? rpt.stations.add(s) : rpt.stations.delete(s); rptSync(); });
+  ["rpt-from", "rpt-to"].forEach(id => $(id).addEventListener("change", () => { rpt.from = $("rpt-from").value; rpt.to = $("rpt-to").value; rptSync(); }));
+  $("rpt-form").addEventListener("submit", e => { if (e.submitter && e.submitter.value !== "cancel") e.preventDefault(); });
+  $("rpt-go").addEventListener("click", () => {
+    const q = new URLSearchParams();
+    if (rpt.days === "custom") { q.set("from", rpt.from); q.set("to", rpt.to); } else q.set("days", rpt.days);
+    if (rpt.mode === "artist") rpt.artists.forEach(a => q.append("a", a));
+    if (rpt.mode === "track") rpt.tracks.forEach(t => q.append("t", t));
+    if (rpt.stations.size !== data.stations.length) rpt.stations.forEach(s => q.append("s", s));
+    window.open("report.html?" + q.toString(), "_blank", "noopener");
+    dlg.close();
+  });
+  $("dl-report").addEventListener("click", () => openReport());
+
   // ---------- controls
   const toggle = row => { const k = row.dataset.k; open.has(k) ? open.delete(k) : open.add(k); render(); };
   const tb = document.getElementById("tbody");
-  tb.addEventListener("click", e => { const row = e.target.closest("tr.track"); if (row) toggle(row); });
+  tb.addEventListener("click", e => {
+    const rb = e.target.closest("[data-report]");
+    if (rb) { openReport({ mode: "track", tracks: [rb.dataset.report] }); return; }
+    const row = e.target.closest("tr.track"); if (row) toggle(row);
+  });
   tb.addEventListener("keydown", e => { const row = e.target.closest("tr.track"); if (row && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(row); } });
   const seg = (id, attr, set) => document.getElementById(id).addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
