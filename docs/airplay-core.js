@@ -27,7 +27,6 @@ window.CMAirplay = (() => {
     // level = average spins a week over the last 2 weeks
     levels: [ { min: 14, id: "high" }, { min: 7, id: "medium" }, { min: 3, id: "light" }, { min: 0.5, id: "occasional" } ],
     newDays: 14,             // added to rotation (or first spin) within this many days = "New add" / "First play"
-    spotRegular: 4,          // a track with no add date and this many spins in 7 days gets a "check the add date" flag
     offAirDays: 14,          // no spin for this many days = "Off air"
     building:  { ratio: 1.4, minGain: 3, minSpins: 4 },        // last 7 days vs average of the 2 weeks before
     stepping:  { ratio: 0.65, minDrop: 3, minPrior: 4 },       // last 7 days vs average of the 3 weeks before
@@ -52,7 +51,6 @@ window.CMAirplay = (() => {
     first:      { label: "First play",      tone: "good",  desc: "Not on rotation; first spins on the station in the last two weeks." },
     spot:       { label: "Spot plays",      tone: "light", desc: "Not on rotation (no add date in roster.csv), but played in the last two weeks." },
     dormant:    { label: "No recent plays", tone: "muted", desc: "Not on rotation, and no spins in the last two weeks." },
-    pending:    { label: "Add due",         tone: "good",  desc: "Rotation add date in roster.csv is still to come." },
   };
   // =================================================================== END SETTINGS
 
@@ -152,8 +150,7 @@ window.CMAirplay = (() => {
       // ----- rotation add (from roster.csv)
       m.addDate = /^\d{4}-\d{2}-\d{2}$/.test(t.rotationAdd || "") ? localMidnight(t.rotationAdd) : null;
       const onRotation = !hasAddColumn || (m.addDate && m.addDate <= now);
-      const pending = hasAddColumn && m.addDate && m.addDate > now;
-      m.onRotation = !!onRotation; m.pending = !!pending; m.mode = onRotation ? "rotation" : "spot";
+      m.onRotation = !!onRotation; m.mode = onRotation ? "rotation" : "spot";
       if (m.addDate) { const since = st.filter(p => p.t >= m.addDate); m.sinceAdd = since.length; m.primeSinceAdd = since.filter(p => p.dp.tier === "prime").length; }
       m.artistFirst = m.first ? !data.plays.some(p => p.artist === t.artist && p.station === R.station && p.t < m.first) : false;
 
@@ -169,8 +166,7 @@ window.CMAirplay = (() => {
         else if (m.prior2Avg != null && m.w0 >= R.building.minSpins && m.w0 >= m.weeks[1] && m.w0 >= R.building.ratio * m.prior2Avg && m.w0 - m.prior2Avg >= R.building.minGain) status = "building";
         else status = (R.levels.find(l => m.avg2 >= l.min) || { id: "occasional" }).id;
       } else {
-        if (!st.length) status = pending ? "pending" : "none";
-        else if (pending) status = "pending";
+        if (!st.length) status = "none";
         else if (m.first > ago(R.newDays)) status = "first";
         else if (m.last < ago(R.offAirDays)) status = "dormant";
         else status = "spot";
@@ -192,13 +188,9 @@ window.CMAirplay = (() => {
           (m.unearthedBefore ? `, after ${plural(m.unearthedBefore, "Unearthed spin")}` : "") +
           `. ${plural(st.length, "spin")} so far` + (m.prime14 ? `, ${m.prime14} in weekday prime time.` : "."));
       }
-      if (status === "first" || (status === "pending" && m.first && m.first > ago(R.newDays)))
+      if (status === "first")
         add("first-play", "good", m.unearthedBefore ? "Crossed over from Unearthed" : m.artistFirst ? `First ${stationLabel} play for the artist` : `First ${stationLabel} play`,
           firstLine() + (st.length > 1 ? ` ${plural(st.length, "play")} so far.` : ""));
-      if (pending)
-        add("pending", "good", "Rotation add coming up", `Added from ${h.fDay(m.addDate)}, per roster.csv.`);
-      if (!onRotation && !pending && status !== "first" && m.w0 >= R.spotRegular)
-        add("regular", "watch", "Regular spins, no add date", `${plural(m.w0, "spin")} in the last 7 days. If it's been added to rotation, put the date in roster.csv.`);
       if (status === "building")
         add("building", "good", "Building", `${plural(m.w0, "spin")} in the last 7 days, up from an average of ${r1(m.prior2Avg)} a week over the 2 weeks before.`);
       if (status !== "new" && status !== "first" && m.firstPrime && m.firstPrime > ago(7) && m.first < ago(7))
@@ -226,8 +218,7 @@ window.CMAirplay = (() => {
         }
       }
       const meta = STATUS[status];
-      const label = status === "pending" ? `Add due ${h.fmt(m.addDate, { day: "numeric", month: "short" })}` : meta.label;
-      out.set(k, { ...t, key: k, status, label, tone: meta.tone, desc: meta.desc, alerts, m });
+      out.set(k, { ...t, key: k, status, label: meta.label, tone: meta.tone, desc: meta.desc, alerts, m });
     });
     return { now, station: R.station, stationLabel, hasAddColumn, tracks: out };
   }

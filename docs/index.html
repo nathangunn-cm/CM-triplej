@@ -565,7 +565,7 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
     const r = rot && rot.tracks.get(k); if (!r || r.status === "none") return "";
     const m = r.m, sl = esc(rot.stationLabel);
     if (m.mode === "spot") {
-      let t = `<p class="rot-line"><b>${esc(r.label)}</b> on ${sl}, not on rotation` + (m.pending ? ` (add due ${esc(fmt(m.addDate, { day: "numeric", month: "short" }))})` : "") +
+      let t = `<p class="rot-line"><b>${esc(r.label)}</b> on ${sl}, not on rotation` +
         `: ${m.w0} spin${m.w0 === 1 ? "" : "s"} in the last 7 days`;
       if (m.last) t += `, last played ${esc(fmtWhen(m.last))}`;
       if (m.first) t += `, first played ${esc(fmt(m.first, { day: "numeric", month: "short" }))}`;
