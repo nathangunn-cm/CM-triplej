@@ -359,7 +359,7 @@ ul.alerts .muted { color: var(--muted); }
     }
 
     // station split
-    const stationLine = stations.map(s => `<span><span class="dot" style="background:${({ triplej: "#2f55e4", doublej: "#d68d00", unearthed: "#1e9e6a" })[s] || "#8a5cd6"}"></span><b>${plays.filter(p => p.station === s).length}</b> ${esc(lab(s))}</span>`).join("");
+    const stationLine = stations.map(s => `<span><span class="dot" style="background:${({ triplej: "#e03124", doublej: "#000000", unearthed: "#6ae859" })[s] || "#8a5cd6"}"></span><b>${plays.filter(p => p.station === s).length}</b> ${esc(lab(s))}</span>`).join("");
 
     // daypart table
     let dpRows = "", lastTier = "";
