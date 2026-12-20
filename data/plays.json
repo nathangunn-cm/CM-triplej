@@ -7761,5 +7761,82 @@
   "artist": "Juice Webster",
   "track": "Pretty Please",
   "logged_as": "Juice Webster – Pretty Please"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-20T00:35:41+00:00",
+  "artist": "The Good Kids",
+  "track": "No Parks (At The Beach)",
+  "logged_as": "The Good Kids – No Parks (at the Beach)"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-20T03:18:16+00:00",
+  "artist": "Coco Elise",
+  "track": "Sadie",
+  "logged_as": "Coco Elise – Sadie"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-20T04:06:38+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-20T06:46:10+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-20T08:53:33+00:00",
+  "artist": "daezy",
+  "track": "I WANT YOU",
+  "logged_as": "Daezy – I WANT YOU"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-20T11:47:26+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-20T12:13:50+00:00",
+  "artist": "Juice Webster",
+  "track": "Pretty Please",
+  "logged_as": "Juice Webster – Pretty Please"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-20T16:29:22+00:00",
+  "artist": "Juice Webster",
+  "track": "Pretty Please",
+  "logged_as": "Juice Webster – Pretty Please"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-20T17:33:25+00:00",
+  "artist": "The Good Kids",
+  "track": "No Parks (At The Beach)",
+  "logged_as": "The Good Kids – No Parks (at the Beach)"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-20T17:39:09+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-20T18:17:41+00:00",
+  "artist": "Lucky",
+  "track": "Take It",
+  "logged_as": "Lucky – Take It"
  }
 ]
