@@ -11,6 +11,12 @@ Usage:
   python spins.py --days 90       # backfill 90 days
   python spins.py --email         # also send the weekly email
   python spins.py --dry-run-email # print the email instead of sending it
+
+Roster: read from the Google Sheet named in config.json ("roster_sheet") when set,
+otherwise from roster.csv. A good sheet read is also saved to roster.csv as a backup.
+
+Health check: if the feed looks broken (e.g. triple j returns far fewer plays than
+normal) the run stops with an error, so GitHub emails you and nothing is overwritten.
 """
 
 import argparse
@@ -35,6 +41,8 @@ ROOT = Path(__file__).parent
 API = "https://music.abcradio.net.au/api/v1/plays/search.json"
 HISTORY = ROOT / "data" / "plays.json"
 DASH_DATA = ROOT / "docs" / "data.json"
+UNLISTED = ROOT / "data" / "unlisted.json"   # spins by roster artists on tracks not in the roster
+UNLISTED_KEEP_DAYS = 120
 PAGE_SIZE = 100
 
 CONFIG = json.loads((ROOT / "config.json").read_text())
@@ -100,12 +108,61 @@ def parse_add_date(value: str, where: str) -> str:
     return ""
 
 
+ROSTER_SOURCE = "roster.csv"
+WARNINGS: list[str] = []   # shown as a banner on the dashboard
+
+
+def sheet_csv_url(url: str) -> str:
+    """Turn a Google Sheet link into its CSV export address. 'Publish to web' CSV links pass through."""
+    url = url.strip()
+    if "output=csv" in url or "format=csv" in url or "tqx=out:csv" in url:
+        return url
+    m = re.search(r"/spreadsheets/d/([a-zA-Z0-9_-]+)", url)
+    if not m:
+        return url
+    gid = re.search(r"[#&?]gid=(\d+)", url)
+    return f"https://docs.google.com/spreadsheets/d/{m.group(1)}/export?format=csv" + (f"&gid={gid.group(1)}" if gid else "")
+
+
+def roster_text() -> str:
+    """Roster CSV text: from the Google Sheet if configured and readable, else roster.csv."""
+    global ROSTER_SOURCE
+    url = (CONFIG.get("roster_sheet") or "").strip()
+    local = (ROOT / "roster.csv").read_text(encoding="utf-8-sig") if (ROOT / "roster.csv").exists() else ""
+    if not url:
+        return local
+    problem = ""
+    try:
+        r = requests.get(sheet_csv_url(url), timeout=30, headers={"User-Agent": "CM-spin-tracker/1.0"})
+        r.raise_for_status()
+        r.encoding = "utf-8"
+        text = r.text.lstrip("\ufeff")
+        head = text.splitlines()[0].lower() if text.strip() else ""
+        if "<html" in text[:500].lower():
+            problem = "Google returned a sign-in page. Set the sheet's sharing to 'Anyone with the link: Viewer'."
+        elif "artist" not in head or not any(k in head for k in ("track", "song", "title")):
+            problem = "the first row needs 'artist' and 'track' column headings."
+        else:
+            ROSTER_SOURCE = "Google Sheet"
+            if text.strip() != local.strip():
+                (ROOT / "roster.csv").write_text(text if text.endswith("\n") else text + "\n", encoding="utf-8")
+                print("Roster: saved the Google Sheet's contents to roster.csv")
+            return text
+    except requests.RequestException as e:
+        problem = f"couldn't reach it ({e.__class__.__name__})."
+    msg = f"Couldn't read the roster Google Sheet: {problem} Using the last saved roster.csv instead."
+    print("Warning: " + msg)
+    WARNINGS.append(msg)
+    return local
+
+
 def load_roster() -> list[dict]:
-    """roster.csv columns: artist, track, and optionally rotation_add (date the track was added to
+    """Roster columns: artist, track, and optionally rotation_add (date the track was added to
     rotation; leave blank for spot plays) and group. Header names are case-insensitive."""
     global HAS_ROTATION_COLUMN
     rows = []
-    with open(ROOT / "roster.csv", newline="", encoding="utf-8-sig") as f:
+    import io
+    with io.StringIO(roster_text(), newline="") as f:
         reader = csv.DictReader(f)
         canon = lambda h: re.sub(r"[^a-z0-9]+", "_", (h or "").strip().lower()).strip("_")
         cols = {canon(h): h for h in (reader.fieldnames or [])}
@@ -228,6 +285,86 @@ def match_plays(items: list[dict], station: str, roster: list[dict]) -> list[dic
     return hits
 
 
+CREDIT_SPLIT = re.compile(r"\s*(?:,|&|\+|/|\bx\b|\bvs\.?\b|\bfeat\.?|\bft\.?|\bfeaturing\b|\bwith\b)\s*", re.I)
+
+
+def roster_artist_for(play_artist_names: list[str], roster_artists: dict[str, str]) -> str | None:
+    """Strict artist match for unlisted tracks: a credited name must equal a roster artist exactly
+    (after normalising), so 'Lucky Daye' never counts as 'Lucky'."""
+    for name in play_artist_names:
+        for part in [name] + CREDIT_SPLIT.split(name):
+            hit = roster_artists.get(norm(part))
+            if hit:
+                return hit
+    return None
+
+
+def find_unlisted(items: list[dict], station: str, roster: list[dict]) -> list[dict]:
+    """Plays by a roster artist of a title that isn't on the roster."""
+    roster_artists = {norm(r["artist"]): r["artist"] for r in roster}
+    listed = {(norm(r["artist"]), r["key"]) for r in roster}
+    out = []
+    for it in items:
+        rec = it.get("recording") or {}
+        title = (rec.get("title") or "").strip()
+        if not title or not it.get("played_time"):
+            continue
+        names = play_artists(it)
+        artist = roster_artist_for(names, roster_artists)
+        if not artist or (norm(artist), norm_title(title)) in listed:
+            continue
+        if match_plays([it], station, roster):   # already counted under a roster track
+            continue
+        out.append({
+            "station": it.get("service_id") or station,
+            "played_time": datetime.fromisoformat(it["played_time"].replace("Z", "+00:00")).astimezone(timezone.utc).isoformat(),
+            "artist": artist,
+            "track": title,
+            "logged_as": f"{', '.join(names)} – {title}",
+        })
+    return out
+
+
+def update_unlisted(new: list[dict], roster: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Merge new unlisted plays into data/unlisted.json, drop old ones, and move any whose track has
+    since been added to the roster into the main play history. Returns (still_unlisted, promoted)."""
+    old = json.loads(UNLISTED.read_text()) if UNLISTED.exists() else []
+    seen = {play_id(p): p for p in old}
+    for p in new:
+        seen.setdefault(play_id(p), p)
+    cutoff = datetime.now(timezone.utc) - timedelta(days=UNLISTED_KEEP_DAYS)
+    by_key = {(norm(r["artist"]), r["key"]): r for r in roster}
+    keep, promoted = [], []
+    for p in sorted(seen.values(), key=lambda p: p["played_time"]):
+        r = by_key.get((norm(p["artist"]), norm_title(p["track"])))
+        if r:
+            promoted.append({**p, "artist": r["artist"], "track": r["track"]})
+        elif datetime.fromisoformat(p["played_time"]) >= cutoff:
+            keep.append(p)
+    UNLISTED.parent.mkdir(exist_ok=True)
+    UNLISTED.write_text(json.dumps(keep, indent=1, ensure_ascii=False))
+    if promoted:
+        print(f"Unlisted: {len(promoted)} earlier spins now counted under newly added roster tracks")
+    print(f"Unlisted: {len(keep)} spins by roster artists on tracks not in the roster (last {UNLISTED_KEEP_DAYS} days)")
+    return keep, promoted
+
+
+# ---------------------------------------------------------------- health check
+
+def health_problems(scanned: dict[str, int], days: int) -> list[str]:
+    """Reasons to believe the feed is broken. Thresholds can be changed in config.json ("health")."""
+    h = {"triplej_min_per_day": 150, "min_plays_per_station": 1, **(CONFIG.get("health") or {})}
+    out = []
+    for st, n in scanned.items():
+        if n < h["min_plays_per_station"]:
+            out.append(f"{LABELS.get(st, st)} returned no plays at all over {days} day(s).")
+    tj = scanned.get("triplej")
+    if tj is not None and days >= 1 and tj / days < h["triplej_min_per_day"]:
+        out.append(f"triple j returned only {tj / days:.0f} plays a day (normally 300+; the alarm is set "
+                   f"below {h['triplej_min_per_day']}).")
+    return out
+
+
 # ---------------------------------------------------------------- storage
 
 def play_id(p: dict) -> str:
@@ -249,7 +386,8 @@ def merge_history(new: list[dict]) -> list[dict]:
     return plays
 
 
-def write_dashboard_data(plays: list[dict], roster: list[dict], fetched_from: datetime | None) -> None:
+def write_dashboard_data(plays: list[dict], roster: list[dict], fetched_from: datetime | None,
+                         unlisted: list[dict] | None = None) -> None:
     """tracking_since = earliest moment the feed has been scanned, kept across runs,
     so the dashboard knows when a 'previous period' comparison is complete."""
     since = []
@@ -274,7 +412,23 @@ def write_dashboard_data(plays: list[dict], roster: list[dict], fetched_from: da
         "roster": [{"artist": r["artist"], "track": r["track"], "group": r["group"],
                     **({"rotation_add": r.get("rotation_add", "")} if HAS_ROTATION_COLUMN else {})} for r in roster],
         "plays": plays,
+        "unlisted": unlisted if unlisted is not None else (json.loads(UNLISTED.read_text()) if UNLISTED.exists() else []),
+        "unlisted_since": unlisted_since(),
+        "roster_source": ROSTER_SOURCE,
+        "warnings": WARNINGS,
     }, ensure_ascii=False))
+
+
+def unlisted_since() -> str | None:
+    """When unlisted-track watching began (kept in data.json across runs)."""
+    if DASH_DATA.exists():
+        try:
+            v = json.loads(DASH_DATA.read_text()).get("unlisted_since")
+            if v:
+                return v
+        except ValueError:
+            pass
+    return datetime.now(timezone.utc).isoformat()
 
 
 # ---------------------------------------------------------------- email
@@ -372,20 +526,33 @@ def main():
 
     roster = load_roster()
     print(f"Roster: {len(roster)} tracks")
-    new = []
+    new, new_unlisted, scanned = [], [], {}
     if not args.skip_fetch:
         for st in CONFIG["stations"]:
             items = fetch_plays(st, args.days)
             hits = match_plays(items, st, roster)
+            extra = find_unlisted(items, st, roster)
+            scanned[st] = len(items)
             print(f"{LABELS.get(st, st)}: scanned {len(items)} plays over {args.days} days "
-                  f"(~{len(items) / max(args.days, 1):.0f}/day), {len(hits)} roster spins")
+                  f"(~{len(items) / max(args.days, 1):.0f}/day), {len(hits)} roster spins, "
+                  f"{len(extra)} by roster artists on unlisted tracks")
             if args.find:
                 find_report(items, st, args.find, roster)
             new.extend(hits)
+            new_unlisted.extend(extra)
             del items
-    plays = merge_history(new)
+        problems = health_problems(scanned, args.days)
+        if problems:
+            print("\nHEALTH CHECK FAILED: the ABC feed looks broken or incomplete, so nothing was saved.")
+            for p in problems:
+                print("  - " + p)
+            print("If this keeps happening, the feed may have changed. The dashboard will show a warning "
+                  "once its data is more than 36 hours old.")
+            sys.exit(1)
+    unlisted, promoted = update_unlisted(new_unlisted, roster)
+    plays = merge_history(new + promoted)
     fetched_from = None if args.skip_fetch else datetime.now(timezone.utc) - timedelta(days=args.days)
-    write_dashboard_data(plays, roster, fetched_from)
+    write_dashboard_data(plays, roster, fetched_from, unlisted)
 
     if args.email or args.dry_run_email:
         subject, html, text = build_email(plays, roster)

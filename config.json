@@ -1,6 +1,19 @@
 {
-  "stations": ["triplej", "doublej", "unearthed"],
-  "station_labels": {"triplej": "triple j", "doublej": "Double J", "unearthed": "Unearthed"},
+  "stations": [
+    "triplej",
+    "doublej",
+    "unearthed"
+  ],
+  "station_labels": {
+    "triplej": "triple j",
+    "doublej": "Double J",
+    "unearthed": "Unearthed"
+  },
   "timezone": "Australia/Melbourne",
-  "report_days": 7
+  "report_days": 7,
+  "roster_sheet": "https://docs.google.com/spreadsheets/d/1-gU9pwOW98VcNFMrVMyovDoLseIIyay1CbIhJCQBKNw/edit",
+  "health": {
+    "triplej_min_per_day": 150,
+    "min_plays_per_station": 1
+  }
 }
