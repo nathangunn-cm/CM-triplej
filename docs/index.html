@@ -733,5 +733,51 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
   load();
 })();
 </script>
+<style>
+/* ---- Spin list: grid instead of columns, so long lists scroll down, never sideways ---- */
+.log-list { columns: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); column-gap: 20px; align-content: start; }
+
+/* ---- Mobile layout: tracks as stacked cards, no sideways panning ---- */
+@media (max-width: 760px) {
+  main { padding-left: 16px; padding-right: 16px; }
+  header { padding-left: 16px; padding-right: 16px; }
+  .table-scroll { overflow-x: visible; }
+  .table-scroll table, .table-scroll tbody { display: block; width: 100%; }
+  .table-scroll thead { display: none; }
+  tr.track, tr.grp { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 12px 2px; border-bottom: 1px solid var(--line); }
+  tr.track td, tr.grp td { display: block; padding: 0; border: 0; background: none !important; }
+  tr.track td:first-child, tr.grp td:first-child { flex: 1 0 100%; }
+  tr.grouped { padding-left: 14px; }
+  tr.grouped td:first-child { padding-left: 0; }
+  tr.grp { background: color-mix(in srgb, var(--bg) 60%, var(--surface)); padding-left: 8px; padding-right: 8px; }
+  tr.track td.mini-col, tr.grp td.mini-col, tr.track td:empty, tr.grp td:empty { display: none; }
+  td[data-label]::before { content: attr(data-label) " "; color: var(--muted); font-size: 0.75rem; font-weight: 400; }
+  td.num, td.chg { white-space: nowrap; }
+  td.total { font-size: 1.1rem; }
+  td.last { flex-basis: 100%; font-size: 0.82rem; white-space: normal; }
+  tr.log { display: block; }
+  tr.log td { display: block; padding: 4px 0 16px; border-bottom: 1px solid var(--line); }
+  .log-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .log-list { grid-template-columns: minmax(0, 1fr); max-height: 320px; }
+  .log-list li { flex-wrap: wrap; gap: 0 8px; padding: 5px 0; }
+  .log-list .when { min-width: 0; }
+  .log-list .as { flex-basis: 100%; padding-left: 18px; white-space: normal; }
+}
+</style>
+<script>
+/* Mobile layout helper: labels each cell with its column name for the stacked card view */
+(() => {
+  const tb = document.getElementById("tbody"), th = document.getElementById("thead");
+  if (!tb || !th) return;
+  const label = () => {
+    const heads = [...th.querySelectorAll("th")].map(h => h.textContent.trim());
+    tb.querySelectorAll("tr.track, tr.grp").forEach(tr => [...tr.children].forEach((td, i) => {
+      if (i > 0 && heads[i] && td.textContent.trim()) td.dataset.label = heads[i];
+    }));
+  };
+  new MutationObserver(label).observe(tb, { childList: true });
+  label();
+})();
+</script>
 </body>
 </html>
