@@ -29,6 +29,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
 
+      # If the ABC feed looks broken, this step fails on purpose: GitHub emails you and nothing is saved.
       - name: Fetch spins
         env:
           DAYS: ${{ github.event.inputs.days || '2' }}
@@ -44,6 +45,6 @@ jobs:
         run: |
           git config user.name "spin-tracker-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/plays.json docs/data.json
+          git add data/plays.json data/unlisted.json docs/data.json roster.csv
           git diff --cached --quiet || git commit -m "Spin sweep $(date -u +%F)"
           git push
