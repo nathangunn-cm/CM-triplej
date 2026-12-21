@@ -207,6 +207,28 @@ tr.log td { background: var(--surface); padding: 6px 10px 16px; }
 .log-list .as { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 details.silent { margin-top: 26px; color: var(--muted); }
+
+/* data warnings (stale data, roster sheet problems) */
+.notice { margin: 18px 0 0; padding: 12px 14px; border-radius: 10px; background: #fff2d6; color: #5c3c00; border-left: 4px solid #e0a100; font-size: 0.9rem; }
+.notice p { margin: 0; } .notice p + p { margin-top: 6px; }
+.notice b { font-weight: 600; }
+@media (prefers-color-scheme: dark) { .notice { background: #33270a; color: #f5d796; } }
+
+/* spins by roster artists on tracks not yet in the roster */
+.unl { margin-top: 22px; }
+.unl-list { list-style: none; margin: 0; padding: 0; }
+.unl-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+.unl-list li:first-child { border-top: 0; padding-top: 2px; }
+.unl-list .u-name { flex: 1 1 240px; min-width: 0; }
+.unl-list .u-name b { font-weight: 600; }
+.unl-list .u-name span { color: var(--muted); margin-left: 8px; }
+.unl-list .u-st { display: inline-flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums; font-size: 0.88rem; }
+.unl-list .u-tot { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 4.5em; }
+.unl-list .u-last { color: var(--muted); font-size: 0.82rem; min-width: 11em; }
+
+/* week labels: centred on their bar, allowed to spill over unlabelled neighbours */
+.wk-labels span { overflow: visible; text-align: left; }
+.wk-labels span i { font-style: normal; display: inline-block; position: relative; left: 50%; transform: translateX(-50%); }
 details.silent summary { cursor: pointer; font-weight: 600; }
 details.silent ul { columns: 2 260px; padding-left: 18px; }
 .note { color: var(--muted); font-size: 0.8rem; margin-top: 36px; max-width: 72ch; }
@@ -233,10 +255,13 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
       <button class="btn primary" id="dl-report">Airplay report</button>
       <button class="btn" id="dl-summary">Download summary CSV</button>
       <button class="btn" id="dl-log">Download play log CSV</button>
+      <button class="btn" id="copy-link">Copy link to this view</button>
     </div>
   </header>
 </div>
 <main>
+
+  <div class="notice" id="notice" role="status" hidden></div>
 
   <div class="controls">
     <div class="seg" role="group" aria-label="Period" id="period">
@@ -279,6 +304,12 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
       <tbody id="tbody"></tbody>
     </table>
   </div>
+
+  <section class="panel unl" id="unlisted" aria-label="Other tracks by roster artists" hidden>
+    <div class="panel-head"><h2>Other tracks by roster artists</h2><span id="unl-sub"></span></div>
+    <ul class="unl-list" id="unl-list"></ul>
+    <p class="rot-note" id="unl-note"></p>
+  </section>
 
   <details class="silent" id="silent"><summary></summary><ul></ul></details>
 
@@ -336,6 +367,7 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
   const DAY = 864e5;
   let data, days = 7, groupBy = "track", active = new Set(), query = "", open = new Set();
   let tz = "Australia/Melbourne", rosterMap = new Map(), trackingSince = null, rot = null;
+  const NARROW = window.matchMedia("(max-width: 760px)");
 
   const fmt = (d, opts) => new Intl.DateTimeFormat("en-AU", { timeZone: tz, ...opts }).format(d);
   const fmtWhen = d => fmt(d, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
@@ -369,13 +401,79 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
     data.stations.forEach(s => active.add(s));
     if (data.roster.some(r => r.group)) document.querySelector('#groupby [data-g="group"]').hidden = false;
     document.getElementById("updated").textContent =
-      "Updated " + fmtWhen(new Date(data.generated_at)) + " · " + data.roster.length + " tracks tracked";
+      "Updated " + fmtWhen(new Date(data.generated_at)) + " · " + data.roster.length + " tracks tracked" +
+      (data.roster_source === "Google Sheet" ? " · roster from Google Sheet" : "");
     const box = document.getElementById("stations");
+    readLink();
     box.innerHTML = data.stations.map(s =>
-      `<label class="station-toggle"><input type="checkbox" checked data-s="${esc(s)}"><span class="dot" style="background:${col(s)}"></span>${esc(label(s))}</label>`).join("");
+      `<label class="station-toggle"><input type="checkbox" ${active.has(s) ? "checked" : ""} data-s="${esc(s)}"><span class="dot" style="background:${col(s)}"></span>${esc(label(s))}</label>`).join("");
     box.addEventListener("change", e => { const s = e.target.dataset.s; e.target.checked ? active.add(s) : active.delete(s); render(); });
+    showNotices();
+    syncControls();
     render();
+    scrollToOpen();
+    window.addEventListener("hashchange", () => { readLink(); syncStations(); syncControls(); render(); scrollToOpen(); });
+    NARROW.addEventListener("change", () => render());
   }
+
+  // ---------- warnings: stale data, roster sheet problems
+  function showNotices() {
+    const msgs = [];
+    const ageH = (Date.now() - new Date(data.generated_at)) / 36e5;
+    if (ageH > 36) {
+      const ago = ageH < 48 ? `${Math.round(ageH)} hours` : `${Math.round(ageH / 24)} days`;
+      msgs.push(`<b>This data is ${ago} old.</b> The daily sweep normally runs around 6am, so it may have failed. Check the Actions tab of the CM-triplej repo on GitHub.`);
+    }
+    (data.warnings || []).forEach(w => msgs.push(esc(w)));
+    const n = document.getElementById("notice");
+    n.innerHTML = msgs.map(m => `<p>${m}</p>`).join("");
+    n.hidden = !msgs.length;
+  }
+
+  // ---------- shareable links: the view lives in the address (#days=28&q=daezy…)
+  function readLink() {
+    const q = new URLSearchParams(location.hash.slice(1));
+    const d = q.get("days");
+    days = d != null && [7, 28, 90, 0].includes(+d) ? +d : 7;
+    const g = q.get("group");
+    groupBy = (g === "artist" || (g === "group" && data.roster.some(r => r.group))) ? g : "track";
+    query = q.get("q") || "";
+    const st = (q.get("st") || "").split(",").filter(s => data.stations.includes(s));
+    active = new Set(st.length ? st : data.stations);
+    open = new Set(q.getAll("open"));
+  }
+  function writeLink() {
+    const q = new URLSearchParams();
+    if (days !== 7) q.set("days", days);
+    if (groupBy !== "track") q.set("group", groupBy);
+    if (query.trim()) q.set("q", query.trim());
+    if (active.size !== data.stations.length) q.set("st", data.stations.filter(s => active.has(s)).join(","));
+    open.forEach(k => q.append("open", k));
+    const h = q.toString();
+    history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
+  }
+  function syncControls() {
+    document.querySelectorAll("#period button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.days === days)));
+    document.querySelectorAll("#groupby button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.g === groupBy)));
+    document.getElementById("q").value = query;
+  }
+  function syncStations() {
+    document.querySelectorAll("#stations input[data-s]").forEach(i => i.checked = active.has(i.dataset.s));
+  }
+  function scrollToOpen() {
+    const k = [...open][0]; if (!k) return;
+    const row = [...document.querySelectorAll("tr.track")].find(r => r.dataset.k === k);
+    if (row) requestAnimationFrame(() => row.scrollIntoView({ block: "start" }));
+  }
+  document.getElementById("copy-link").addEventListener("click", async e => {
+    const b = e.currentTarget, url = location.href;
+    try { await navigator.clipboard.writeText(url); }
+    catch (err) {
+      const t = document.createElement("textarea"); t.value = url; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove();
+    }
+    b.textContent = "Link copied"; setTimeout(() => (b.textContent = "Copy link to this view"), 2000);
+  });
 
   // ---------- shared view model (also used by CSV export)
   function view() {
@@ -422,14 +520,14 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
     plays.forEach(p => { const i = weeks.indexOf(weekOf(p.t)); if (i >= 0 && p.station in counts[i]) counts[i][p.station]++; });
     const max = Math.max(1, ...counts.map(c => Object.values(c).reduce((a, b) => a + b, 0)));
     const cur = weekOf(now);
-    const every = Math.ceil(weeks.length / (small ? 4 : 13));
+    const every = Math.ceil(weeks.length / (small ? (NARROW.matches ? 3 : 4) : (NARROW.matches ? 5 : 13)));
     const bars = weeks.map((w, i) => {
       const tot = Object.values(counts[i]).reduce((a, b) => a + b, 0);
       const segs = stations.map(s => counts[i][s] ? `<div style="height:${(counts[i][s] / max) * (small ? 54 : 124)}px;background:${col(s)}"></div>` : "").join("");
       const tip = `Week of ${weekLabel(w)}: ${tot} spin${tot === 1 ? "" : "s"}` + stations.filter(s => counts[i][s]).map(s => `, ${label(s)} ${counts[i][s]}`).join("");
       return `<div class="wk ${w === cur ? "current" : ""}" title="${esc(tip)}">${!small || tot ? `<div class="n">${tot || ""}</div>` : ""}<div class="stack">${segs}</div></div>`;
     }).join("");
-    const labels = weeks.map((w, i) => `<span>${i % every === 0 ? esc(weekLabel(w)) : ""}</span>`).join("");
+    const labels = weeks.map((w, i) => `<span>${i % every === 0 ? `<i>${esc(weekLabel(w))}</i>` : ""}</span>`).join("");
     return `<div class="weeks ${small ? "small" : ""}">${bars}</div><div class="wk-labels ${small ? "small" : ""}">${labels}</div>`;
   }
 
@@ -528,6 +626,39 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
     det.hidden = !silent.length;
     det.querySelector("summary").textContent = `No spins in this period (${silent.length})`;
     det.querySelector("ul").innerHTML = silent.map(r => `<li>${esc(r.artist)} – ${esc(r.track)}</li>`).join("");
+
+    renderUnlisted(v);
+    writeLink();
+  }
+
+  // ---------- spins by roster artists on tracks that aren't in the roster yet
+  function renderUnlisted(v) {
+    const box = document.getElementById("unlisted");
+    const q = query.trim().toLowerCase();
+    const plays = (data.unlisted || []).map(p => (p.t = p.t || new Date(p.played_time), p))
+      .filter(p => p.t >= v.start && active.has(p.station) && (!q || (p.artist + " " + p.track).toLowerCase().includes(q)));
+    const groups = new Map();
+    plays.forEach(p => {
+      const k = p.artist.toLowerCase() + "|" + p.track.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      const g = groups.get(k) || { artist: p.artist, track: p.track, n: 0, per: {}, last: null };
+      g.n++; g.per[p.station] = (g.per[p.station] || 0) + 1;
+      if (!g.last || p.t > g.last) g.last = p.t;
+      groups.set(k, g);
+    });
+    const list = [...groups.values()].sort((a, b) => b.n - a.n || b.last - a.last);
+    box.hidden = !list.length;
+    if (!list.length) return;
+    document.getElementById("unl-sub").textContent =
+      `${list.length} track${list.length === 1 ? "" : "s"}, ${plays.length} spin${plays.length === 1 ? "" : "s"}, ` + (days ? `last ${days} days` : "all time");
+    document.getElementById("unl-list").innerHTML = list.map(g => `<li>
+      <div class="u-name"><b>${esc(g.track)}</b><span>${esc(g.artist)}</span></div>
+      ${v.stations.filter(s => g.per[s]).map(s => `<span class="u-st"><span class="dot" style="background:${col(s)}"></span>${esc(label(s))} ${g.per[s]}</span>`).join("")}
+      <span class="u-tot">${g.n} spin${g.n === 1 ? "" : "s"}</span>
+      <span class="u-last">Last ${esc(fmtWhen(g.last))}</span></li>`).join("");
+    const since = data.unlisted_since ? fmt(new Date(data.unlisted_since), { day: "numeric", month: "short" }) : null;
+    document.getElementById("unl-note").textContent =
+      "These tracks aren't in the roster, so they aren't counted above. Add one to the roster and its spins" +
+      (since ? ` since ${since}` : "") + " are counted at the next sweep. Only exact artist names count here, so “Lucky Daye” is never mistaken for Lucky.";
   }
 
   // ---------- CSV export
@@ -606,8 +737,8 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
       : `<p class="rot-empty">Nothing to flag on ${esc(rot.stationLabel)} right now${q ? " for this search" : ""}.</p>`;
     document.getElementById("rot-note").textContent =
       `Rotation is judged on ${rot.stationLabel} over rolling 7-day weeks, whatever period or stations are selected below. ` +
-      (rot.hasAddColumn ? "Tracks with a rotation add date in roster.csv get rotation statuses; the rest are treated as spot plays. " :
-        "Tip: add a rotation_add column to roster.csv to separate rotation adds from spot plays. ") + "Click an alert to open that track.";
+      (rot.hasAddColumn ? "Tracks with a rotation add date in the roster get rotation statuses; the rest are treated as spot plays. " :
+        "Tip: add a rotation_add column to the roster to separate rotation adds from spot plays. ") + "Click an alert to open that track.";
   }
   document.getElementById("rot-grid").addEventListener("click", e => {
     const b = e.target.closest("[data-goto]"); if (!b) return;
