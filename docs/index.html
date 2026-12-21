@@ -126,6 +126,13 @@ dialog.rpt::backdrop { background: rgba(0,0,0,.55); }
 .rot-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 12px; }
 .rot-head h2 { font-size: 1rem; margin: 0; font-weight: 700; }
 .rot-head span { color: var(--muted); font-size: 0.88rem; }
+.rot-toggle { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 0; margin: 0; font: inherit; font-weight: inherit; color: inherit; cursor: pointer; }
+.rot-toggle svg { width: 16px; height: 16px; color: var(--muted); transition: transform .15s ease; }
+.rot-toggle[aria-expanded="false"] svg { transform: rotate(-90deg); }
+.rot-toggle:hover svg { color: var(--ink); }
+#rotation.collapsed { padding-bottom: 18px; }
+#rotation.collapsed .rot-head { margin-bottom: 0; }
+@media (prefers-reduced-motion: reduce) { .rot-toggle svg { transition: none; } }
 .rot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
 .alert { text-align: left; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; }
 .alert:hover { border-color: var(--muted); }
@@ -281,9 +288,11 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
   </div>
 
   <section class="panel" aria-label="Rotation watch" id="rotation" hidden>
-    <div class="rot-head"><h2>Rotation watch</h2><span id="rot-sub"></span></div>
-    <div class="rot-grid" id="rot-grid"></div>
-    <p class="rot-note" id="rot-note"></p>
+    <div class="rot-head"><h2><button type="button" class="rot-toggle" id="rot-toggle" aria-expanded="true" aria-controls="rot-body">Rotation watch<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2><span id="rot-sub"></span></div>
+    <div id="rot-body">
+      <div class="rot-grid" id="rot-grid"></div>
+      <p class="rot-note" id="rot-note"></p>
+    </div>
   </section>
 
   <section class="panel" aria-label="All roster spins in this period">
@@ -308,6 +317,7 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
   <section class="panel unl" id="unlisted" aria-label="Other tracks by roster artists" hidden>
     <div class="panel-head"><h2>Other tracks by roster artists</h2><span id="unl-sub"></span></div>
     <ul class="unl-list" id="unl-list"></ul>
+    <button type="button" class="linkbtn" id="unl-more" hidden></button>
     <p class="rot-note" id="unl-note"></p>
   </section>
 
@@ -632,6 +642,9 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
   }
 
   // ---------- spins by roster artists on tracks that aren't in the roster yet
+  let unlAll = false;
+  const UNL_SHOW = 8;
+  document.getElementById("unl-more").addEventListener("click", () => { unlAll = !unlAll; renderUnlisted(view()); });
   function renderUnlisted(v) {
     const box = document.getElementById("unlisted");
     const q = query.trim().toLowerCase();
@@ -650,7 +663,10 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
     if (!list.length) return;
     document.getElementById("unl-sub").textContent =
       `${list.length} track${list.length === 1 ? "" : "s"}, ${plays.length} spin${plays.length === 1 ? "" : "s"}, ` + (days ? `last ${days} days` : "all time");
-    document.getElementById("unl-list").innerHTML = list.map(g => `<li>
+    const more = document.getElementById("unl-more");
+    more.hidden = list.length <= UNL_SHOW;
+    more.textContent = unlAll ? "Show fewer" : `Show all ${list.length} tracks`;
+    document.getElementById("unl-list").innerHTML = (unlAll ? list : list.slice(0, UNL_SHOW)).map(g => `<li>
       <div class="u-name"><b>${esc(g.track)}</b><span>${esc(g.artist)}</span></div>
       ${v.stations.filter(s => g.per[s]).map(s => `<span class="u-st"><span class="dot" style="background:${col(s)}"></span>${esc(label(s))} ${g.per[s]}</span>`).join("")}
       <span class="u-tot">${g.n} spin${g.n === 1 ? "" : "s"}</span>
@@ -740,6 +756,19 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
       (rot.hasAddColumn ? "Tracks with a rotation add date in the roster get rotation statuses; the rest are treated as spot plays. " :
         "Tip: add a rotation_add column to the roster to separate rotation adds from spot plays. ") + "Click an alert to open that track.";
   }
+  // collapse / expand, remembered in this browser
+  const rotToggle = document.getElementById("rot-toggle");
+  const setRotOpen = isOpen => {
+    rotToggle.setAttribute("aria-expanded", String(isOpen));
+    document.getElementById("rot-body").hidden = !isOpen;
+    document.getElementById("rotation").classList.toggle("collapsed", !isOpen);
+  };
+  try { setRotOpen(localStorage.getItem("cm-rotation-open") !== "0"); } catch (e) { setRotOpen(true); }
+  rotToggle.addEventListener("click", () => {
+    const isOpen = rotToggle.getAttribute("aria-expanded") !== "true";
+    setRotOpen(isOpen);
+    try { localStorage.setItem("cm-rotation-open", isOpen ? "1" : "0"); } catch (e) {}
+  });
   document.getElementById("rot-grid").addEventListener("click", e => {
     const b = e.target.closest("[data-goto]"); if (!b) return;
     const k = b.dataset.goto;
