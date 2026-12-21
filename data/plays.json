@@ -7838,5 +7838,82 @@
   "artist": "Lucky",
   "track": "Take It",
   "logged_as": "Lucky – Take It"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-20T22:13:29+00:00",
+  "artist": "Mid Drift",
+  "track": "Red Lights",
+  "logged_as": "Mid Drift – Red Lights"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-21T00:37:34+00:00",
+  "artist": "Lucky",
+  "track": "Biting Heels",
+  "logged_as": "Lucky – Biting Heels"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-21T00:40:37+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-21T03:20:20+00:00",
+  "artist": "Juice Webster",
+  "track": "Pretty Please",
+  "logged_as": "Juice Webster – Pretty Please"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-21T03:36:24+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-21T04:57:46+00:00",
+  "artist": "daezy",
+  "track": "I WANT YOU",
+  "logged_as": "Daezy – I WANT YOU"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-21T06:02:55+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-21T06:51:37+00:00",
+  "artist": "Lucky",
+  "track": "Take It",
+  "logged_as": "Lucky – Take It"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-21T07:57:05+00:00",
+  "artist": "The Good Kids",
+  "track": "No Parks (At The Beach)",
+  "logged_as": "The Good Kids – No Parks (at the Beach)"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-21T10:34:12+00:00",
+  "artist": "Lucky",
+  "track": "Take It",
+  "logged_as": "Lucky – Take It"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-21T12:57:29+00:00",
+  "artist": "daezy",
+  "track": "I WANT YOU",
+  "logged_as": "Daezy – I WANT YOU"
  }
 ]
