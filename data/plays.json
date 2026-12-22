@@ -8307,5 +8307,19 @@
   "artist": "The Rions",
   "track": "Idol",
   "logged_as": "The Rions – Idol"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-22T00:33:08+00:00",
+  "artist": "Lara Buchanan",
+  "track": "Gold",
+  "logged_as": "Lara Buchanan – Gold"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-22T00:35:51+00:00",
+  "artist": "Juice Webster",
+  "track": "Pretty Please",
+  "logged_as": "Juice Webster – Pretty Please"
  }
 ]
