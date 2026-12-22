@@ -50,20 +50,6 @@
  },
  {
   "station": "unearthed",
-  "played_time": "2026-09-23T21:16:33+00:00",
-  "artist": "Mid Drift",
-  "track": "Madness",
-  "logged_as": "Mid Drift – Madness"
- },
- {
-  "station": "triplej",
-  "played_time": "2026-09-23T23:47:26+00:00",
-  "artist": "Mid Drift",
-  "track": "Madness",
-  "logged_as": "Mid Drift – Madness"
- },
- {
-  "station": "unearthed",
   "played_time": "2026-09-24T01:06:27+00:00",
   "artist": "The Rions",
   "track": "Anakin",
@@ -103,13 +89,6 @@
   "artist": "Coco Elise",
   "track": "Rest my tyres",
   "logged_as": "Coco Elise – Rest my tyres"
- },
- {
-  "station": "triplej",
-  "played_time": "2026-09-25T22:43:09+00:00",
-  "artist": "The Rions",
-  "track": "Idol",
-  "logged_as": "The Rions – Idol"
  },
  {
   "station": "unearthed",
@@ -169,13 +148,6 @@
  },
  {
   "station": "unearthed",
-  "played_time": "2026-09-27T19:24:36+00:00",
-  "artist": "The Rions",
-  "track": "Idol",
-  "logged_as": "The Rions – Idol"
- },
- {
-  "station": "unearthed",
   "played_time": "2026-09-27T22:57:19+00:00",
   "artist": "Coco Elise",
   "track": "Rest my tyres",
@@ -187,13 +159,6 @@
   "artist": "Juice Webster",
   "track": "Kind of Fantasy",
   "logged_as": "Juice Webster – Kind of Fantasy"
- },
- {
-  "station": "triplej",
-  "played_time": "2026-09-28T16:46:09+00:00",
-  "artist": "Mid Drift",
-  "track": "Madness",
-  "logged_as": "Mid Drift – Madness"
  },
  {
   "station": "unearthed",
@@ -236,13 +201,6 @@
   "artist": "Juice Webster",
   "track": "Kissing",
   "logged_as": "Juice Webster – Kissing"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-09-29T23:52:57+00:00",
-  "artist": "Mid Drift",
-  "track": "Madness",
-  "logged_as": "Mid Drift – Madness"
  },
  {
   "station": "unearthed",
@@ -322,20 +280,6 @@
   "logged_as": "The Good Kids – Lean In"
  },
  {
-  "station": "triplej",
-  "played_time": "2026-10-01T14:50:25+00:00",
-  "artist": "Mid Drift",
-  "track": "Madness",
-  "logged_as": "Mid Drift – Madness"
- },
- {
-  "station": "triplej",
-  "played_time": "2026-10-01T18:28:14+00:00",
-  "artist": "The Rions",
-  "track": "Idol",
-  "logged_as": "The Rions – Idol"
- },
- {
   "station": "unearthed",
   "played_time": "2026-10-02T04:20:02+00:00",
   "artist": "Coco Elise",
@@ -362,13 +306,6 @@
   "artist": "Coco Elise",
   "track": "Rest my tyres",
   "logged_as": "Coco Elise – Rest my tyres"
- },
- {
-  "station": "triplej",
-  "played_time": "2026-10-03T05:59:46+00:00",
-  "artist": "Mid Drift",
-  "track": "Madness",
-  "logged_as": "Mid Drift – Madness"
  },
  {
   "station": "unearthed",
@@ -568,13 +505,6 @@
  },
  {
   "station": "unearthed",
-  "played_time": "2026-10-08T15:30:59+00:00",
-  "artist": "The Rions",
-  "track": "Idol",
-  "logged_as": "The Rions – Idol"
- },
- {
-  "station": "unearthed",
   "played_time": "2026-10-08T16:37:35+00:00",
   "artist": "Coco Elise",
   "track": "Rest my tyres",
@@ -616,20 +546,6 @@
   "logged_as": "Coco Elise – Rest my tyres"
  },
  {
-  "station": "triplej",
-  "played_time": "2026-10-09T18:54:51+00:00",
-  "artist": "Mid Drift",
-  "track": "Madness",
-  "logged_as": "Mid Drift – Madness"
- },
- {
-  "station": "triplej",
-  "played_time": "2026-10-10T02:25:37+00:00",
-  "artist": "The Rions",
-  "track": "Idol",
-  "logged_as": "The Rions – Idol"
- },
- {
   "station": "unearthed",
   "played_time": "2026-10-10T06:27:53+00:00",
   "artist": "Coco Elise",
@@ -663,13 +579,6 @@
   "artist": "Mid Drift",
   "track": "Open Hand",
   "logged_as": "Mid Drift – Open Hand"
- },
- {
-  "station": "triplej",
-  "played_time": "2026-10-11T05:39:13+00:00",
-  "artist": "Mid Drift",
-  "track": "Madness",
-  "logged_as": "Mid Drift – Madness"
  },
  {
   "station": "unearthed",
@@ -707,13 +616,6 @@
   "logged_as": "The Rions – Maybe I'm Just a Freak"
  },
  {
-  "station": "triplej",
-  "played_time": "2026-10-12T18:30:04+00:00",
-  "artist": "Mid Drift",
-  "track": "Madness",
-  "logged_as": "Mid Drift – Madness"
- },
- {
   "station": "unearthed",
   "played_time": "2026-10-13T03:31:44+00:00",
   "artist": "Juice Webster",
@@ -747,13 +649,6 @@
   "artist": "Lucky",
   "track": "Lady Beetle",
   "logged_as": "Lucky – Lady Beetle"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-10-14T12:37:58+00:00",
-  "artist": "Mid Drift",
-  "track": "Madness",
-  "logged_as": "Mid Drift – Madness"
  },
  {
   "station": "triplej",
@@ -868,13 +763,6 @@
   "logged_as": "Coco Elise – Colour The Stencil"
  },
  {
-  "station": "triplej",
-  "played_time": "2026-10-18T20:27:21+00:00",
-  "artist": "The Rions",
-  "track": "Idol",
-  "logged_as": "The Rions – Idol"
- },
- {
   "station": "unearthed",
   "played_time": "2026-10-18T22:45:56+00:00",
   "artist": "The Rions",
@@ -929,13 +817,6 @@
   "artist": "The Rions",
   "track": "Lobby Calls",
   "logged_as": "The Rions – Lobby Calls"
- },
- {
-  "station": "triplej",
-  "played_time": "2026-10-20T19:24:22+00:00",
-  "artist": "Mid Drift",
-  "track": "Madness",
-  "logged_as": "Mid Drift – Madness"
  },
  {
   "station": "unearthed",
@@ -1065,13 +946,6 @@
  },
  {
   "station": "unearthed",
-  "played_time": "2026-10-24T06:18:36+00:00",
-  "artist": "The Rions",
-  "track": "Idol",
-  "logged_as": "The Rions – Idol"
- },
- {
-  "station": "unearthed",
   "played_time": "2026-10-24T10:42:53+00:00",
   "artist": "The Grogans",
   "track": "I Cannot Read Your Mind",
@@ -1100,13 +974,6 @@
  },
  {
   "station": "unearthed",
-  "played_time": "2026-10-26T03:53:17+00:00",
-  "artist": "Mid Drift",
-  "track": "Madness",
-  "logged_as": "Mid Drift – Madness"
- },
- {
-  "station": "unearthed",
   "played_time": "2026-10-26T08:50:39+00:00",
   "artist": "Juice Webster",
   "track": "Kind of Fantasy",
@@ -1132,13 +999,6 @@
   "artist": "The Grogans",
   "track": "Country Mile",
   "logged_as": "The Grogans – Country Mile"
- },
- {
-  "station": "triplej",
-  "played_time": "2026-10-26T15:15:40+00:00",
-  "artist": "The Rions",
-  "track": "Idol",
-  "logged_as": "The Rions – Idol"
  },
  {
   "station": "unearthed",
@@ -1177,24 +1037,10 @@
  },
  {
   "station": "triplej",
-  "played_time": "2026-10-27T23:45:29+00:00",
-  "artist": "Mid Drift",
-  "track": "Madness",
-  "logged_as": "Mid Drift – Madness"
- },
- {
-  "station": "triplej",
   "played_time": "2026-10-28T01:14:02+00:00",
   "artist": "Teen Jesus and the Jean Teasers",
   "track": "Balcony",
   "logged_as": "Teen Jesus And The Jean Teasers – Balcony"
- },
- {
-  "station": "triplej",
-  "played_time": "2026-10-28T02:20:15+00:00",
-  "artist": "The Rions",
-  "track": "Idol",
-  "logged_as": "The Rions – Idol"
  },
  {
   "station": "unearthed",
@@ -1286,13 +1132,6 @@
   "artist": "Juice Webster",
   "track": "Kind of Fantasy",
   "logged_as": "Juice Webster – Kind of Fantasy"
- },
- {
-  "station": "triplej",
-  "played_time": "2026-10-30T23:22:46+00:00",
-  "artist": "Mid Drift",
-  "track": "Madness",
-  "logged_as": "Mid Drift – Madness"
  },
  {
   "station": "unearthed",
@@ -1414,13 +1253,6 @@
   "logged_as": "Lucky – Houston"
  },
  {
-  "station": "triplej",
-  "played_time": "2026-11-03T14:12:00+00:00",
-  "artist": "Mid Drift",
-  "track": "Madness",
-  "logged_as": "Mid Drift – Madness"
- },
- {
   "station": "unearthed",
   "played_time": "2026-11-03T16:34:20+00:00",
   "artist": "Juice Webster",
@@ -1461,13 +1293,6 @@
   "artist": "The Good Kids",
   "track": "Damage",
   "logged_as": "The Good Kids – Damage"
- },
- {
-  "station": "triplej",
-  "played_time": "2026-11-05T03:13:52+00:00",
-  "artist": "Mid Drift",
-  "track": "Madness",
-  "logged_as": "Mid Drift – Madness"
  },
  {
   "station": "unearthed",
@@ -1573,20 +1398,6 @@
   "artist": "Coco Elise",
   "track": "His bed is on the beach",
   "logged_as": "Coco Elise – His bed is on the beach"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-11-08T14:45:55+00:00",
-  "artist": "Mid Drift",
-  "track": "Madness",
-  "logged_as": "Mid Drift – Madness"
- },
- {
-  "station": "triplej",
-  "played_time": "2026-11-08T15:33:58+00:00",
-  "artist": "The Rions",
-  "track": "Idol",
-  "logged_as": "The Rions – Idol"
  },
  {
   "station": "unearthed",
@@ -1904,13 +1715,6 @@
   "logged_as": "Coco Elise – His bed is on the beach"
  },
  {
-  "station": "triplej",
-  "played_time": "2026-11-14T18:11:30+00:00",
-  "artist": "The Rions",
-  "track": "Idol",
-  "logged_as": "The Rions – Idol"
- },
- {
   "station": "unearthed",
   "played_time": "2026-11-14T20:20:24+00:00",
   "artist": "Juice Webster",
@@ -1972,13 +1776,6 @@
   "artist": "The Good Kids",
   "track": "Dirtbag",
   "logged_as": "The Good Kids – Dirtbag"
- },
- {
-  "station": "triplej",
-  "played_time": "2026-11-16T15:14:33+00:00",
-  "artist": "Mid Drift",
-  "track": "Madness",
-  "logged_as": "Mid Drift – Madness"
  },
  {
   "station": "unearthed",
@@ -2373,13 +2170,6 @@
   "logged_as": "The Rions – Night Light"
  },
  {
-  "station": "triplej",
-  "played_time": "2026-11-25T23:55:59+00:00",
-  "artist": "Mid Drift",
-  "track": "Madness",
-  "logged_as": "Mid Drift – Madness"
- },
- {
   "station": "unearthed",
   "played_time": "2026-11-26T02:07:10+00:00",
   "artist": "Coco Elise",
@@ -2507,13 +2297,6 @@
  },
  {
   "station": "triplej",
-  "played_time": "2026-11-28T19:41:08+00:00",
-  "artist": "Mid Drift",
-  "track": "Madness",
-  "logged_as": "Mid Drift – Madness"
- },
- {
-  "station": "triplej",
   "played_time": "2026-11-28T22:23:35+00:00",
   "artist": "The Rions",
   "track": "Take What You Want",
@@ -2597,13 +2380,6 @@
   "logged_as": "Lucky – Houston"
  },
  {
-  "station": "triplej",
-  "played_time": "2026-12-01T20:45:44+00:00",
-  "artist": "The Rions",
-  "track": "Idol",
-  "logged_as": "The Rions – Idol"
- },
- {
   "station": "unearthed",
   "played_time": "2026-12-01T20:49:25+00:00",
   "artist": "Juice Webster",
@@ -2623,13 +2399,6 @@
   "artist": "Coco Elise",
   "track": "Avoid your stare",
   "logged_as": "Coco Elise – Avoid your stare"
- },
- {
-  "station": "triplej",
-  "played_time": "2026-12-02T08:43:44+00:00",
-  "artist": "Mid Drift",
-  "track": "Madness",
-  "logged_as": "Mid Drift – Madness"
  },
  {
   "station": "unearthed",
@@ -2689,24 +2458,10 @@
  },
  {
   "station": "unearthed",
-  "played_time": "2026-12-04T00:30:56+00:00",
-  "artist": "The Rions",
-  "track": "Idol",
-  "logged_as": "The Rions – Idol"
- },
- {
-  "station": "unearthed",
   "played_time": "2026-12-04T05:12:28+00:00",
   "artist": "The Rions",
   "track": "Lobby Calls",
   "logged_as": "The Rions – Lobby Calls"
- },
- {
-  "station": "triplej",
-  "played_time": "2026-12-04T05:19:08+00:00",
-  "artist": "The Rions",
-  "track": "Idol",
-  "logged_as": "The Rions – Idol"
  },
  {
   "station": "unearthed",
@@ -2749,13 +2504,6 @@
   "artist": "Coco Elise",
   "track": "Avoid your stare",
   "logged_as": "Coco Elise – Avoid your stare"
- },
- {
-  "station": "triplej",
-  "played_time": "2026-12-06T00:51:54+00:00",
-  "artist": "Mid Drift",
-  "track": "Madness",
-  "logged_as": "Mid Drift – Madness"
  },
  {
   "station": "unearthed",
@@ -2821,32 +2569,11 @@
   "logged_as": "Coco Elise – His bed is on the beach"
  },
  {
-  "station": "triplej",
-  "played_time": "2026-12-08T16:13:16+00:00",
-  "artist": "Mid Drift",
-  "track": "Madness",
-  "logged_as": "Mid Drift – Madness"
- },
- {
   "station": "unearthed",
   "played_time": "2026-12-08T20:57:45+00:00",
   "artist": "The Rions",
   "track": "Lobby Calls",
   "logged_as": "The Rions – Lobby Calls"
- },
- {
-  "station": "triplej",
-  "played_time": "2026-12-08T23:31:18+00:00",
-  "artist": "The Rions",
-  "track": "Idol",
-  "logged_as": "The Rions – Idol"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-12-09T00:41:44+00:00",
-  "artist": "Mid Drift",
-  "track": "Madness",
-  "logged_as": "Mid Drift – Madness"
  },
  {
   "station": "unearthed",
@@ -2898,13 +2625,6 @@
   "logged_as": "Coco Elise – Colour The Stencil"
  },
  {
-  "station": "triplej",
-  "played_time": "2026-12-11T06:17:36+00:00",
-  "artist": "Mid Drift",
-  "track": "Madness",
-  "logged_as": "Mid Drift – Madness"
- },
- {
   "station": "unearthed",
   "played_time": "2026-12-11T12:20:32+00:00",
   "artist": "The Grogans",
@@ -2931,13 +2651,6 @@
   "artist": "Coco Elise",
   "track": "His bed is on the beach",
   "logged_as": "Coco Elise – His bed is on the beach"
- },
- {
-  "station": "triplej",
-  "played_time": "2026-12-12T19:40:27+00:00",
-  "artist": "The Rions",
-  "track": "Idol",
-  "logged_as": "The Rions – Idol"
  },
  {
   "station": "unearthed",
@@ -3010,32 +2723,11 @@
   "logged_as": "The Grogans – I Cannot Read Your Mind"
  },
  {
-  "station": "triplej",
-  "played_time": "2026-12-15T05:29:54+00:00",
-  "artist": "The Rions",
-  "track": "Idol",
-  "logged_as": "The Rions – Idol"
- },
- {
   "station": "unearthed",
   "played_time": "2026-12-15T11:40:19+00:00",
   "artist": "Coco Elise",
   "track": "Suddenly Your Mind's A Fortress",
   "logged_as": "Coco Elise – Suddenly Your Mind's A Fortress"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-12-16T01:15:47+00:00",
-  "artist": "Mid Drift",
-  "track": "Madness",
-  "logged_as": "Mid Drift – Madness"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-12-16T03:06:18+00:00",
-  "artist": "The Rions",
-  "track": "Idol",
-  "logged_as": "The Rions – Idol"
  },
  {
   "station": "unearthed",
@@ -3071,13 +2763,6 @@
   "artist": "Lucky",
   "track": "Houston",
   "logged_as": "Lucky – Houston"
- },
- {
-  "station": "triplej",
-  "played_time": "2026-12-17T14:09:33+00:00",
-  "artist": "Mid Drift",
-  "track": "Madness",
-  "logged_as": "Mid Drift – Madness"
  },
  {
   "station": "unearthed",
@@ -3143,39 +2828,11 @@
   "logged_as": "Coco Elise – Avoid your stare"
  },
  {
-  "station": "triplej",
-  "played_time": "2026-12-19T22:28:43+00:00",
-  "artist": "The Rions",
-  "track": "Idol",
-  "logged_as": "The Rions – Idol"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-12-20T02:15:46+00:00",
-  "artist": "Mid Drift",
-  "track": "Madness",
-  "logged_as": "Mid Drift – Madness"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-12-20T04:06:17+00:00",
-  "artist": "The Rions",
-  "track": "Idol",
-  "logged_as": "The Rions – Idol"
- },
- {
   "station": "unearthed",
   "played_time": "2026-12-20T04:25:23+00:00",
   "artist": "Lucky",
   "track": "Adored",
   "logged_as": "Lucky – Adored"
- },
- {
-  "station": "triplej",
-  "played_time": "2026-12-20T22:11:07+00:00",
-  "artist": "The Grogans",
-  "track": "Six Weeks",
-  "logged_as": "The Grogans – Six Weeks"
  },
  {
   "station": "unearthed",
@@ -3197,12 +2854,5 @@
   "artist": "Coco Elise",
   "track": "Porcelain Tiles",
   "logged_as": "Coco Elise – Porcelain Tiles"
- },
- {
-  "station": "triplej",
-  "played_time": "2026-12-21T23:07:44+00:00",
-  "artist": "The Rions",
-  "track": "Idol",
-  "logged_as": "The Rions – Idol"
  }
 ]
