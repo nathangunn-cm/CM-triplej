@@ -23,8 +23,8 @@ jobs:
   sweep:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
@@ -46,5 +46,13 @@ jobs:
           git config user.name "spin-tracker-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/plays.json data/unlisted.json docs/data.json roster.csv
-          git diff --cached --quiet || git commit -m "Spin sweep $(date -u +%F)"
-          git push
+          if git diff --cached --quiet; then echo "Nothing new to save"; exit 0; fi
+          git commit -m "Spin sweep $(date -u +%F)"
+          # Someone may have pushed (e.g. a code change) while this run was fetching.
+          # If so, replay this sweep's commit on top of theirs and try again.
+          for attempt in 1 2 3; do
+            if git push; then exit 0; fi
+            echo "Push rejected (the repo changed during the run); updating and retrying ($attempt/3)"
+            git pull --rebase -X theirs origin main || { git rebase --abort; exit 1; }
+          done
+          exit 1
