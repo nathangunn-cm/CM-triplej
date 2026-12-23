@@ -8398,5 +8398,89 @@
   "artist": "Lucky",
   "track": "Take It",
   "logged_as": "Lucky – Take It"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-23T00:06:49+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-23T00:19:58+00:00",
+  "artist": "Lara Buchanan",
+  "track": "Gold",
+  "logged_as": "Lara Buchanan – Gold"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-23T00:39:06+00:00",
+  "artist": "The Good Kids",
+  "track": "No Parks (At The Beach)",
+  "logged_as": "The Good Kids – No Parks (at the Beach)"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-23T01:15:47+00:00",
+  "artist": "Mid Drift",
+  "track": "Madness",
+  "logged_as": "Mid Drift – Madness"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-23T02:18:04+00:00",
+  "artist": "Coco Elise",
+  "track": "Sadie",
+  "logged_as": "Coco Elise – Sadie"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-23T03:05:44+00:00",
+  "artist": "The Rions",
+  "track": "Idol",
+  "logged_as": "The Rions – Idol"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-23T04:14:08+00:00",
+  "artist": "daezy",
+  "track": "I WANT YOU",
+  "logged_as": "Daezy – I WANT YOU"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-23T05:04:32+00:00",
+  "artist": "Teen Jesus and the Jean Teasers",
+  "track": "GO WASTE MY TIME",
+  "logged_as": "Teen Jesus and the Jean Teasers – GO WASTE MY TIME"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-23T05:40:38+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-23T08:27:56+00:00",
+  "artist": "Lara Buchanan",
+  "track": "Only Once",
+  "logged_as": "Lara Buchanan – Only Once"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-23T09:55:34+00:00",
+  "artist": "Lucky",
+  "track": "Take It",
+  "logged_as": "Lucky – Take It"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-23T12:03:52+00:00",
+  "artist": "Mid Drift",
+  "track": "Madness",
+  "logged_as": "Mid Drift – Madness"
  }
 ]
