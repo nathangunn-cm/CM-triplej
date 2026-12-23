@@ -24946,5 +24946,82 @@
   "artist": "The Good Kids",
   "track": "No Parks (At The Beach)",
   "logged_as": "The Good Kids – No Parks (at the Beach)"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-23T17:52:18+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-23T18:11:48+00:00",
+  "artist": "Lucky",
+  "track": "Take It",
+  "logged_as": "Lucky – Take It"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-23T18:33:43+00:00",
+  "artist": "Charlie O'Derry",
+  "track": "North Frontier",
+  "logged_as": "Charlie O'Derry – North Frontier"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-23T18:51:28+00:00",
+  "artist": "Piper Butcher",
+  "track": "Never Know You Again",
+  "logged_as": "Piper Butcher – Never Know You Again"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-23T19:37:25+00:00",
+  "artist": "Nathan Lamont",
+  "track": "Like We Used To",
+  "logged_as": "Nathan Lamont – Like We Used To"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-23T19:52:59+00:00",
+  "artist": "Juice Webster",
+  "track": "Pretty Please",
+  "logged_as": "Juice Webster – Pretty Please"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-23T20:49:27+00:00",
+  "artist": "Norwood",
+  "track": "Radiator",
+  "logged_as": "Norwood – Radiator"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-23T21:08:17+00:00",
+  "artist": "Selve",
+  "track": "Weekends",
+  "logged_as": "Selve – Weekends"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-23T22:06:48+00:00",
+  "artist": "daezy",
+  "track": "I WANT YOU",
+  "logged_as": "Daezy – I WANT YOU"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-23T22:31:29+00:00",
+  "artist": "Piper Butcher",
+  "track": "Never Know You Again",
+  "logged_as": "Piper Butcher – Never Know You Again"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-23T22:47:29+00:00",
+  "artist": "Fanny Lumsden",
+  "track": "By The River",
+  "logged_as": "Fanny Lumsden, Paul Kelly – By The River"
  }
 ]
