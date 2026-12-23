@@ -41,7 +41,11 @@ ROOT = Path(__file__).parent
 API = "https://music.abcradio.net.au/api/v1/plays/search.json"
 HISTORY = ROOT / "data" / "plays.json"
 DASH_DATA = ROOT / "docs" / "data.json"
-UNLISTED = ROOT / "data" / "unlisted.json"   # spins by roster artists on tracks not in the roster
+UNLISTED = ROOT / "data" / "unlisted.json"
+ART_SOURCES = ROOT / "data" / "artwork_sources.json"   # "artist || track" -> cover image link (from the CM platform)
+ART_DIR = ROOT / "docs" / "art"                        # small thumbnails served with the dashboard
+ART_INDEX = ROOT / "docs" / "artwork.json"             # "artist || track" -> thumbnail path, read by the dashboard
+ART_SIZE = 192   # spins by roster artists on tracks not in the roster
 UNLISTED_KEEP_DAYS = 120
 PAGE_SIZE = 100
 
@@ -104,7 +108,7 @@ def parse_add_date(value: str, where: str) -> str:
             return datetime.strptime(value, fmt).date().isoformat()
         except ValueError:
             pass
-    print(f"Warning: couldn't read rotation add date '{value}' for {where}; use DD/MM/YYYY. Ignoring it.")
+    print(f"Warning: couldn't read the date '{value}' for {where}; use DD/MM/YYYY. Ignoring it.")
     return ""
 
 
@@ -185,6 +189,8 @@ def load_roster() -> list[dict]:
         c_artist, c_track = col("artist"), col("track", "song", "songtitle", "song_title", "title")
         c_group, c_add = col("group"), col(*ROTATION_ADD_COLUMNS)
         c_ex = col("exclude", "excluded", "ignore", "skip")
+        c_fp = col("first_play", "firstplay", "first_play_date", "triple_j_first_play")
+        c_art = col("artwork", "artwork_url", "cover", "cover_url", "art")
         HAS_ROTATION_COLUMN = c_add is not None
         for r in reader:
             artist = (r.get(c_artist) or "").strip() if c_artist else ""
@@ -199,6 +205,13 @@ def load_roster() -> list[dict]:
                        "key": norm_title(track)}
                 if c_add:
                     row["rotation_add"] = parse_add_date(r.get(c_add), f"{artist} – {track}")
+                art = (r.get(c_art) or "").strip() if c_art else ""
+                if art.startswith("http"):
+                    row["artwork"] = art
+                fp = (r.get(c_fp) or "").strip() if c_fp else ""
+                if fp:
+                    # official triple j First Play: a date, or yes/x if the date isn't known
+                    row["first_play"] = "yes" if fp.lower() in EXCLUDE_YES else parse_add_date(fp, f"{artist} – {track} (first_play)")
                 rows.append(row)
     return rows
 
@@ -372,6 +385,55 @@ def update_unlisted(new: list[dict], roster: list[dict]) -> tuple[list[dict], li
     return keep, promoted
 
 
+# ---------------------------------------------------------------- artwork
+
+def update_artwork(roster: list[dict]) -> None:
+    """Make small square thumbnails of each tracked release's cover, once per cover.
+    Sources: data/artwork_sources.json, plus an optional 'artwork' column in the roster (a link)."""
+    import hashlib, io
+    try:
+        from PIL import Image
+    except ImportError:
+        print("Artwork: Pillow not installed, skipping")
+        return
+    sources = json.loads(ART_SOURCES.read_text()) if ART_SOURCES.exists() else {}
+    for r in roster:
+        if r.get("artwork"):
+            sources[f"{r['artist']} || {r['track']}"] = r["artwork"]
+    keys = {f"{r['artist']} || {r['track']}" for r in roster}
+    ART_DIR.mkdir(parents=True, exist_ok=True)
+    index, made, failed = {}, 0, []
+    for k, url in sorted(sources.items()):
+        if k not in keys or not url:
+            continue
+        h = hashlib.sha1(url.encode()).hexdigest()[:10]
+        rel = f"art/{h}.jpg"
+        path = ROOT / "docs" / rel
+        if not path.exists():
+            try:
+                resp = requests.get(url, timeout=60, headers={"User-Agent": "CM-spin-tracker/1.0"})
+                resp.raise_for_status()
+                im = Image.open(io.BytesIO(resp.content))
+                im = im.convert("RGB")
+                w, ht = im.size
+                side = min(w, ht)
+                im = im.crop(((w - side) // 2, (ht - side) // 2, (w + side) // 2, (ht + side) // 2))
+                im = im.resize((ART_SIZE, ART_SIZE), Image.LANCZOS)
+                im.save(path, "JPEG", quality=82, optimize=True, progressive=True)
+                made += 1
+            except Exception as e:  # a missing cover never stops the sweep
+                failed.append(f"{k} ({e.__class__.__name__})")
+                continue
+        index[k] = rel
+    # remove thumbnails no longer used
+    used = {ROOT / "docs" / v for v in index.values()}
+    for f in ART_DIR.glob("*.jpg"):
+        if f not in used:
+            f.unlink()
+    ART_INDEX.write_text(json.dumps(index, indent=1, ensure_ascii=False))
+    print(f"Artwork: {len(index)} covers ({made} new)" + (f"; couldn't fetch {len(failed)}: " + "; ".join(failed) if failed else ""))
+
+
 # ---------------------------------------------------------------- health check
 
 def health_problems(scanned: dict[str, int], days: int) -> list[str]:
@@ -437,7 +499,9 @@ def write_dashboard_data(plays: list[dict], roster: list[dict], fetched_from: da
         "stations": CONFIG["stations"],
         "station_labels": LABELS,
         "roster": [{"artist": r["artist"], "track": r["track"], "group": r["group"],
-                    **({"rotation_add": r.get("rotation_add", "")} if HAS_ROTATION_COLUMN else {})} for r in roster],
+                    **({"rotation_add": r.get("rotation_add", "")} if HAS_ROTATION_COLUMN else {}),
+                    **({"first_play": r["first_play"]} if r.get("first_play") else {})} for r in roster],
+        "roster_sheet_url": (CONFIG.get("roster_sheet") or "").strip(),
         "plays": plays,
         "unlisted": unlisted if unlisted is not None else (json.loads(UNLISTED.read_text()) if UNLISTED.exists() else []),
         "unlisted_since": unlisted_since(),
@@ -581,6 +645,7 @@ def main():
     plays = merge_history(new + promoted)
     fetched_from = None if args.skip_fetch else datetime.now(timezone.utc) - timedelta(days=args.days)
     write_dashboard_data(plays, roster, fetched_from, unlisted)
+    update_artwork(roster)
 
     if args.email or args.dry_run_email:
         subject, html, text = build_email(plays, roster)
