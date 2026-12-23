@@ -195,6 +195,22 @@ td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: middle
 tr.track { cursor: pointer; }
 tr.track:hover td { background: color-mix(in srgb, var(--surface) 70%, var(--line)); }
 tr.grp td { background: color-mix(in srgb, var(--bg) 60%, var(--surface)); border-bottom-color: var(--line); padding-top: 14px; }
+tr.grp { cursor: pointer; }
+tr.grp:hover td { background: color-mix(in srgb, var(--bg) 40%, var(--line)); }
+.g-cell { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 10px; }
+.g-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.g-main .g-name { min-width: 0; }
+.g-main .g-covers, .g-main .g-chev { flex: none; }
+.g-chev { width: 16px; height: 16px; color: var(--muted); flex: none; transform: rotate(-90deg); transition: transform .15s ease; }
+tr.grp[aria-expanded="true"] .g-chev { transform: none; }
+.g-covers { display: inline-flex; }
+.g-covers img { width: 28px; height: 28px; border-radius: 4px; object-fit: cover; border: 2px solid var(--surface); margin-left: -8px; background: var(--line); }
+.g-covers img:first-child { margin-left: 0; }
+.t-cell { display: flex; align-items: center; gap: 12px; }
+.art { width: 40px; height: 40px; border-radius: 4px; object-fit: cover; flex: none; background: var(--line); display: block; }
+.art-none { opacity: .5; }
+.art-sm { width: 22px; height: 22px; border-radius: 3px; display: inline-block; vertical-align: middle; }
+@media (prefers-reduced-motion: reduce) { .g-chev { transition: none; } }
 tr.grp .g-name { font-weight: 700; font-size: 1.15rem; }
 tr.grp .g-sub { color: var(--muted); font-size: 0.82rem; margin-left: 8px; }
 tr.grouped td:first-child { padding-left: 26px; }
@@ -263,6 +279,7 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
       <button class="btn" id="dl-summary">Download summary CSV</button>
       <button class="btn" id="dl-log">Download play log CSV</button>
       <button class="btn" id="copy-link">Copy link to this view</button>
+      <a class="btn" id="edit-roster" target="_blank" rel="noopener" hidden>Edit roster</a>
     </div>
   </header>
 </div>
@@ -376,6 +393,8 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const DAY = 864e5;
   let data, days = 7, groupBy = "track", active = new Set(), query = "", open = new Set();
+  let groupState = new Map();   // artist/group blocks: true = expanded, false = collapsed (default collapsed)
+  let art = {};                 // "artist || track" -> artwork thumbnail path (artwork.json)
   let tz = "Australia/Melbourne", rosterMap = new Map(), trackingSince = null, rot = null;
   const NARROW = window.matchMedia("(max-width: 760px)");
 
@@ -398,6 +417,7 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
       const r = await fetch("data.json", { cache: "no-store" });
       if (!r.ok) throw new Error(r.status);
       data = await r.json();
+      try { const a = await fetch("artwork.json", { cache: "no-store" }); if (a.ok) art = await a.json(); } catch (e) { art = {}; }
     } catch (e) {
       document.getElementById("updated").textContent = "Couldn’t load data.json. Check that the daily sweep has run at least once.";
       return;
@@ -418,6 +438,8 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
     box.innerHTML = data.stations.map(s =>
       `<label class="station-toggle"><input type="checkbox" ${active.has(s) ? "checked" : ""} data-s="${esc(s)}"><span class="dot" style="background:${col(s)}"></span>${esc(label(s))}</label>`).join("");
     box.addEventListener("change", e => { const s = e.target.dataset.s; e.target.checked ? active.add(s) : active.delete(s); render(); });
+    const er = document.getElementById("edit-roster");
+    if (data.roster_sheet_url) { er.href = data.roster_sheet_url; er.hidden = false; }
     showNotices();
     syncControls();
     render();
@@ -451,6 +473,7 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
     const st = (q.get("st") || "").split(",").filter(s => data.stations.includes(s));
     active = new Set(st.length ? st : data.stations);
     open = new Set(q.getAll("open"));
+    groupState = new Map(q.getAll("g").map(g => [g, true]));
   }
   function writeLink() {
     const q = new URLSearchParams();
@@ -459,6 +482,7 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
     if (query.trim()) q.set("q", query.trim());
     if (active.size !== data.stations.length) q.set("st", data.stations.filter(s => active.has(s)).join(","));
     open.forEach(k => q.append("open", k));
+    if (groupBy !== "track") groupState.forEach((v, g) => { if (v) q.append("g", g); });
     const h = q.toString();
     history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
   }
@@ -541,6 +565,24 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
     return `<div class="weeks ${small ? "small" : ""}">${bars}</div><div class="wk-labels ${small ? "small" : ""}">${labels}</div>`;
   }
 
+  // artist/group blocks start collapsed; a search, a user click or an open track expands them
+  function groupExpanded(g, rs) {
+    if (groupState.has(g)) return groupState.get(g);
+    return !!query.trim() || rs.some(r => open.has(key(r)));
+  }
+  function toggleGroup(row) {
+    const g = row.dataset.g, nowOpen = row.getAttribute("aria-expanded") !== "true";
+    groupState.set(g, nowOpen);
+    if (!nowOpen) {   // collapsing also closes the tracks inside it
+      const field = groupBy === "artist" ? "artist" : "group";
+      data.roster.concat(data.plays).forEach(r => { if ((r[field] || "No group") === g || (field === "group" && ((rosterMap.get(key(r)) || {}).group || "No group") === g)) open.delete(key(r)); });
+    }
+    render();
+    const again = [...document.querySelectorAll("tr.grp")].find(r => r.dataset.g === g);
+    if (again) again.focus({ preventScroll: true });
+  }
+  const artImg = k => art[k] ? `<img class="art" src="${esc(art[k])}" alt="" loading="lazy">` : `<span class="art art-none" aria-hidden="true"></span>`;
+
   function render() {
     renderRotation();
     const v = view();
@@ -593,7 +635,7 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
       const counts = stations.map(s => `<td class="num ${r.per[s] ? "" : "zero"}">${r.per[s]}</td>`).join("");
       const mini = r.plays.map(p => `<rect x="${x(p.t) - 2}" y="${stations.indexOf(p.station) * (22 / stations.length)}" width="4" height="${22 / stations.length}" fill="${col(p.station)}"/>`).join("");
       let html = `<tr class="track ${grouped ? "grouped" : ""}" tabindex="0" data-k="${esc(k)}" aria-expanded="${isOpen}">
-        <td><div class="t-title">${esc(r.track)}${badge(k)}</div>${groupBy === "artist" ? "" : `<div class="t-artist">${esc(r.artist)}</div>`}</td>
+        <td><div class="t-cell">${artImg(k)}<div><div class="t-title">${esc(r.track)}${badge(k)}</div>${groupBy === "artist" ? "" : `<div class="t-artist">${esc(r.artist)}</div>`}</div></div></td>
         ${counts}<td class="num total">${r.total}</td><td class="chg ${c.cls}">${c.text}</td>
         <td class="mini-col"><svg class="mini" viewBox="0 0 1000 22" preserveAspectRatio="none" aria-hidden="true">${mini}</svg></td>
         <td class="last">${r.last ? esc(fmtWhen(r.last)) : "–"}</td></tr>`;
@@ -625,9 +667,15 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
       }).sort((a, b) => b.tot - a.tot || a.g.localeCompare(b.g)).map(({ g, rs, tot, prev }) => {
         const c = change(tot, prev, v.canCompare);
         const per = stations.map(s => `<td class="num">${rs.reduce((a, r) => a + r.per[s], 0)}</td>`).join("");
-        return `<tr class="grp"><td><span class="g-name">${esc(g)}</span><span class="g-sub">${rs.length} track${rs.length === 1 ? "" : "s"}</span></td>${per}
-          <td class="num total">${tot}</td><td class="chg ${c.cls}">${c.text}</td><td class="mini-col"></td><td></td></tr>` +
-          rs.map(r => trackRow(r, true)).join("");
+        const expanded = groupExpanded(g, rs);
+        const covers = rs.map(r => art[key(r)]).filter(Boolean).slice(0, 3);
+        const lastG = rs.reduce((m, r) => (r.last && (!m || r.last > m) ? r.last : m), null);
+        return `<tr class="grp" tabindex="0" data-g="${esc(g)}" aria-expanded="${expanded}">
+          <td><div class="g-cell"><span class="g-main"><svg class="g-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>` +
+          (covers.length ? `<span class="g-covers">${covers.map(u => `<img src="${esc(u)}" alt="" loading="lazy">`).join("")}</span>` : "") +
+          `<span class="g-name">${esc(g)}</span></span><span class="g-sub">${rs.length} track${rs.length === 1 ? "" : "s"}</span></div></td>${per}
+          <td class="num total">${tot}</td><td class="chg ${c.cls}">${c.text}</td><td class="mini-col"></td><td class="last">${lastG ? esc(fmtWhen(lastG)) : ""}</td></tr>` +
+          (expanded ? rs.map(r => trackRow(r, true)).join("") : "");
       }).join("");
     }
     document.getElementById("tbody").innerHTML = body;
@@ -717,7 +765,8 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
       let t = `<p class="rot-line"><b>${esc(r.label)}</b> on ${sl}, not on rotation` +
         `: ${m.w0} spin${m.w0 === 1 ? "" : "s"} in the last 7 days`;
       if (m.last) t += `, last played ${esc(fmtWhen(m.last))}`;
-      if (m.first) t += `, first played ${esc(fmt(m.first, { day: "numeric", month: "short" }))}`;
+      if (m.first) t += `, first spin ${esc(fmt(m.first, { day: "numeric", month: "short" }))}`;
+      if (m.firstPlayDate) t += `, official First Play ${esc(fmt(m.firstPlayDate, { day: "numeric", month: "short" }))}`;
       return t + `.</p>`;
     }
     let t = `<p class="rot-line"><b>${esc(r.label)}</b> on ${sl}` + (m.addDate ? ` (added ${esc(fmt(m.addDate, { day: "numeric", month: "short" }))})` : "") +
@@ -748,7 +797,7 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
     document.getElementById("rot-grid").innerHTML = sorted.length ? sorted.map(x =>
       `<button type="button" class="alert ${esc(x.alert.tone)}" data-goto="${esc(x.key)}">
         <div class="a-title">${esc(x.alert.title)}</div>
-        <div class="a-track">${esc(x.track)} <span>${esc(x.artist)}</span>${x.alert.id === "new" || x.alert.id === "building" ? "" : badge(x.key)}</div>
+        <div class="a-track">${art[x.key] ? `<img class="art art-sm" src="${esc(art[x.key])}" alt="" loading="lazy">` : ""}${esc(x.track)} <span>${esc(x.artist)}</span>${x.alert.id === "new" || x.alert.id === "building" || x.alert.id === "first-play" ? "" : badge(x.key)}</div>
         <div class="a-detail">${esc(x.alert.detail)}</div></button>`).join("")
       : `<p class="rot-empty">Nothing to flag on ${esc(rot.stationLabel)} right now${q ? " for this search" : ""}.</p>`;
     document.getElementById("rot-note").textContent =
@@ -878,9 +927,14 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
   tb.addEventListener("click", e => {
     const rb = e.target.closest("[data-report]");
     if (rb) { openReport({ mode: "track", tracks: [rb.dataset.report] }); return; }
+    const g = e.target.closest("tr.grp"); if (g) { toggleGroup(g); return; }
     const row = e.target.closest("tr.track"); if (row) toggle(row);
   });
-  tb.addEventListener("keydown", e => { const row = e.target.closest("tr.track"); if (row && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(row); } });
+  tb.addEventListener("keydown", e => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const g = e.target.closest("tr.grp"); if (g) { e.preventDefault(); toggleGroup(g); return; }
+    const row = e.target.closest("tr.track"); if (row) { e.preventDefault(); toggle(row); }
+  });
   const seg = (id, attr, set) => document.getElementById(id).addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     set(b.dataset[attr]);
