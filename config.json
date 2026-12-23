@@ -2,12 +2,14 @@
   "stations": [
     "triplej",
     "doublej",
-    "unearthed"
+    "unearthed",
+    "country"
   ],
   "station_labels": {
     "triplej": "triple j",
     "doublej": "Double J",
-    "unearthed": "Unearthed"
+    "unearthed": "Unearthed",
+    "country": "ABC Country"
   },
   "timezone": "Australia/Melbourne",
   "report_days": 7,

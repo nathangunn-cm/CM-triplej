@@ -156,10 +156,16 @@ def roster_text() -> str:
     return local
 
 
+WATCH_ARTISTS: dict[str, str] = {}   # artist-only roster rows: every track by them shows as "other tracks"
+
+
 def load_roster() -> list[dict]:
     """Roster columns: artist, track, and optionally rotation_add (date the track was added to
-    rotation; leave blank for spot plays) and group. Header names are case-insensitive."""
+    rotation; leave blank for spot plays) and group. Header names are case-insensitive.
+    A row with an artist but no track watches that artist: all their spins appear under
+    "Other tracks by roster artists" on the dashboard until specific tracks are added."""
     global HAS_ROTATION_COLUMN
+    WATCH_ARTISTS.clear()
     rows = []
     import io
     with io.StringIO(roster_text(), newline="") as f:
@@ -173,6 +179,8 @@ def load_roster() -> list[dict]:
         for r in reader:
             artist = (r.get(c_artist) or "").strip() if c_artist else ""
             track = (r.get(c_track) or "").strip() if c_track else ""
+            if artist and not track:
+                WATCH_ARTISTS[norm(artist)] = artist
             if artist and track:
                 row = {"artist": artist, "track": track, "group": (r.get(c_group) or "").strip() if c_group else "",
                        "key": norm_title(track)}
@@ -301,7 +309,7 @@ def roster_artist_for(play_artist_names: list[str], roster_artists: dict[str, st
 
 def find_unlisted(items: list[dict], station: str, roster: list[dict]) -> list[dict]:
     """Plays by a roster artist of a title that isn't on the roster."""
-    roster_artists = {norm(r["artist"]): r["artist"] for r in roster}
+    roster_artists = {**WATCH_ARTISTS, **{norm(r["artist"]): r["artist"] for r in roster}}
     listed = {(norm(r["artist"]), r["key"]) for r in roster}
     out = []
     for it in items:
@@ -415,6 +423,7 @@ def write_dashboard_data(plays: list[dict], roster: list[dict], fetched_from: da
         "unlisted": unlisted if unlisted is not None else (json.loads(UNLISTED.read_text()) if UNLISTED.exists() else []),
         "unlisted_since": unlisted_since(),
         "roster_source": ROSTER_SOURCE,
+        "watch_artists": sorted(WATCH_ARTISTS.values(), key=str.lower),
         "warnings": WARNINGS,
     }, ensure_ascii=False))
 

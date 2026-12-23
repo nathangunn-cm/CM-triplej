@@ -1,6 +1,6 @@
 # Roster radio spin tracker
 
-Counts spins of Community Music roster tracks on triple j, Double J and triple j Unearthed, using ABC's play-history feed (the same log behind the "recently played" lists on the triple j site).
+Counts spins of Community Music roster tracks on triple j, Double J, triple j Unearthed and ABC Country, using ABC's play-history feed (the same log behind the "recently played" lists on the ABC station sites).
 
 - **Daily** (around 6am Melbourne): collects the last two days of plays and updates the dashboard.
 - **Dashboard**: open any time; filter by 7 / 28 / 90 days, by station, or by artist; click a track to see every spin with date and time.
@@ -31,11 +31,11 @@ Counts spins of Community Music roster tracks on triple j, Double J and triple j
 
 ## Day to day
 
-- **Add or remove tracks**: edit the roster Google Sheet ("CM radio spin tracker roster", linked as `roster_sheet` in `config.json`). Columns: `artist`, `track`, `rotation_add` and optionally `group`, with artist and track spelled as they appear on the release. The sheet must be shared as *Anyone with the link: Viewer* so the daily run can read it. Each run saves a copy to `roster.csv`; if the sheet can't be read, the run uses that copy and the dashboard shows a warning. To go back to editing `roster.csv` directly, remove `roster_sheet` from `config.json`.
+- **Add or remove tracks**: edit the roster Google Sheet ("CM radio spin tracker roster", linked as `roster_sheet` in `config.json`). Columns: `artist`, `track`, `rotation_add` and optionally `group`, with artist and track spelled as they appear on the release. A row with an artist but no track watches that artist: all their spins show under *Other tracks by roster artists* until you add specific tracks. The sheet must be shared as *Anyone with the link: Viewer* so the daily run can read it. Each run saves a copy to `roster.csv`; if the sheet can't be read, the run uses that copy and the dashboard shows a warning. To go back to editing `roster.csv` directly, remove `roster_sheet` from `config.json`.
 - **Rotation adds vs spot plays**: put the date a track was added to triple j rotation in `rotation_add` (DD/MM/YYYY, e.g. `02/11/2026`) and leave it blank for tracks that aren't on rotation. Tracks with a date get rotation statuses and alerts (New add, High / Medium / Light rotation, Stepping down, etc.); tracks without one show as First play, Spot plays or No recent plays, with alerts for an artist's first triple j play. Take add dates from the weekly radio adds in the #unified_crossteam_updatez Slack channel: use full rotation adds (or “added to rotation on triple j”), not spot adds or Unearthed-only adds. Changes show up after the next sweep (daily, or Actions → Run workflow). Without a `rotation_add` column, every track is treated as on rotation. Small differences (capitals, "feat.", "(Radio Edit)", "&" vs "and") are handled automatically; remixes are counted separately unless you list the remix title.
 - **Change recipients**: update the `EMAIL_TO` secret.
 - **Run a sweep now**: Actions → Run workflow.
-- **Change stations**: edit `stations` in `config.json` (known IDs: `triplej`, `doublej`, `unearthed`).
+- **Change stations**: edit `stations` in `config.json` (known IDs: `triplej`, `doublej`, `unearthed`, `country`).
 
 ## Notes
 
