@@ -30,15 +30,15 @@
 :root {
   color-scheme: light;
   --bg: #f2f2f2; --surface: #ffffff; --ink: #000000; --muted: #666666; --line: #dcdcdc;
-  /* station colours from the ABC brands (abc.net.au/triplej): triple j red, Double J black/white, Unearthed green */
-  --triplej: #e03124; --doublej: #000000; --unearthed: #6ae859; --other: #8a5cd6;
+  /* station colours from the ABC brands (abc.net.au/triplej): triple j red, Double J black/white, Unearthed green, ABC Country teal */
+  --triplej: #e03124; --doublej: #000000; --unearthed: #6ae859; --country: #0b6b6b; --other: #8a5cd6;
   --up: #12804f; --down: #c23b2e;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
     --bg: #0a0a0a; --surface: #161616; --ink: #f5f5f5; --muted: #9a9a9a; --line: #2e2e2e;
-    --triplej: #ef4134; --doublej: #ffffff; --unearthed: #6ae859; --other: #b394f0;
+    --triplej: #ef4134; --doublej: #ffffff; --unearthed: #6ae859; --country: #2bb5ac; --other: #b394f0;
     --up: #4fd394; --down: #ff7a6b;
   }
 }
@@ -365,13 +365,13 @@ details.silent ul { columns: 2 260px; padding-left: 18px; }
     </form>
   </dialog>
 
-  <p class="note">Source: ABC’s play-history feed, the same log behind the “recently played” lists on the triple j site. Plays aired off vinyl or CD, mostly late-night specialist shows, may not be logged. “vs previous” compares with the same length of time immediately before, and is left blank where that falls before tracking began. Times are shown in <span id="tzname">Melbourne</span> time.</p>
+  <p class="note">Source: ABC’s play-history feed, the same log behind the “recently played” lists on the ABC station sites. Plays aired off vinyl or CD, mostly late-night specialist shows, may not be logged. “vs previous” compares with the same length of time immediately before, and is left blank where that falls before tracking began. Times are shown in <span id="tzname">Melbourne</span> time.</p>
 </main>
 
 <script src="airplay-core.js"></script>
 <script>
 (() => {
-  const COLORS = { triplej: "var(--triplej)", doublej: "var(--doublej)", unearthed: "var(--unearthed)" };
+  const COLORS = { triplej: "var(--triplej)", doublej: "var(--doublej)", unearthed: "var(--unearthed)", country: "var(--country)" };
   const col = s => COLORS[s] || "var(--other)";
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const DAY = 864e5;

@@ -359,7 +359,7 @@ ul.alerts .muted { color: var(--muted); }
     }
 
     // station split
-    const stationLine = stations.map(s => `<span><span class="dot" style="background:${({ triplej: "#e03124", doublej: "#000000", unearthed: "#6ae859" })[s] || "#8a5cd6"}"></span><b>${plays.filter(p => p.station === s).length}</b> ${esc(lab(s))}</span>`).join("");
+    const stationLine = stations.map(s => `<span><span class="dot" style="background:${({ triplej: "#e03124", doublej: "#000000", unearthed: "#6ae859", country: "#0b6b6b" })[s] || "#8a5cd6"}"></span><b>${plays.filter(p => p.station === s).length}</b> ${esc(lab(s))}</span>`).join("");
 
     // daypart table
     let dpRows = "", lastTier = "";
@@ -520,7 +520,7 @@ ul.alerts .muted { color: var(--muted); }
         <div class="method">
           <h3>How to read this report</h3>
           <div>
-            <p>Source: ABC’s play-history feed, the log behind the “recently played” lists on the triple j site. Counts are logged broadcasts, not audience size, and plays aired off vinyl or CD may be missing, so treat them as a floor.</p>
+            <p>Source: ABC’s play-history feed, the log behind the “recently played” lists on the ABC station sites. Counts are logged broadcasts, not audience size, and plays aired off vinyl or CD may be missing, so treat them as a floor.</p>
             <p>Dayparts are clock-based and named after triple j’s weekday shows (Breakfast 6–9am, Mornings 9am–12pm, Lunch 12–3pm, Drive 3–5:30pm). The same hours are used for Double J and Unearthed. Over summer and on public holidays the station runs different shows in these slots.</p>
             <p>Rotation status is judged on ${esc(rot ? rot.stationLabel : "triple j")} over rolling 7-day weeks: high rotation is about 14+ spins a week, medium 7–13, light 3–6; “building” and “stepping down” mean a clear change on the weeks before.${rot && rot.hasAddColumn ? " Tracks without a rotation add date are shown as first plays or spot plays." : ""}</p>
             <p>${per.canCompare ? `Comparisons are with the ${per.lenDays} days immediately before this period.` : `No comparison is shown because the previous period would start before tracking began (${esc(fDate(trackingSince))}).`} All times are ${esc(tz.split("/").pop().replace("_", " "))} time.</p>
