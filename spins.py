@@ -157,15 +157,24 @@ def roster_text() -> str:
 
 
 WATCH_ARTISTS: dict[str, str] = {}   # artist-only roster rows: every track by them shows as "other tracks"
+EXCLUDED: set[tuple[str, str]] = set()   # (artist, title) marked "exclude": never counted or listed
+EXCLUDE_YES = {"yes", "y", "true", "x", "1", "exclude", "excluded"}
+
+
+def is_excluded(artist: str, track: str) -> bool:
+    return (norm(artist), norm_title(track)) in EXCLUDED
 
 
 def load_roster() -> list[dict]:
     """Roster columns: artist, track, and optionally rotation_add (date the track was added to
     rotation; leave blank for spot plays) and group. Header names are case-insensitive.
     A row with an artist but no track watches that artist: all their spins appear under
-    "Other tracks by roster artists" on the dashboard until specific tracks are added."""
+    "Other tracks by roster artists" on the dashboard until specific tracks are added.
+    An optional "exclude" column (yes/x) marks a track that is never counted or listed anywhere,
+    e.g. a collaboration released by another label; spins already saved for it are removed."""
     global HAS_ROTATION_COLUMN
     WATCH_ARTISTS.clear()
+    EXCLUDED.clear()
     rows = []
     import io
     with io.StringIO(roster_text(), newline="") as f:
@@ -175,10 +184,14 @@ def load_roster() -> list[dict]:
         col = lambda *names: next((cols[n] for n in names if n in cols), None)
         c_artist, c_track = col("artist"), col("track", "song", "songtitle", "song_title", "title")
         c_group, c_add = col("group"), col(*ROTATION_ADD_COLUMNS)
+        c_ex = col("exclude", "excluded", "ignore", "skip")
         HAS_ROTATION_COLUMN = c_add is not None
         for r in reader:
             artist = (r.get(c_artist) or "").strip() if c_artist else ""
             track = (r.get(c_track) or "").strip() if c_track else ""
+            if artist and track and c_ex and (r.get(c_ex) or "").strip().lower() in EXCLUDE_YES:
+                EXCLUDED.add((norm(artist), norm_title(track)))
+                continue
             if artist and not track:
                 WATCH_ARTISTS[norm(artist)] = artist
             if artist and track:
@@ -319,7 +332,7 @@ def find_unlisted(items: list[dict], station: str, roster: list[dict]) -> list[d
             continue
         names = play_artists(it)
         artist = roster_artist_for(names, roster_artists)
-        if not artist or (norm(artist), norm_title(title)) in listed:
+        if not artist or (norm(artist), norm_title(title)) in listed or is_excluded(artist, title):
             continue
         if match_plays([it], station, roster):   # already counted under a roster track
             continue
@@ -344,6 +357,8 @@ def update_unlisted(new: list[dict], roster: list[dict]) -> tuple[list[dict], li
     by_key = {(norm(r["artist"]), r["key"]): r for r in roster}
     keep, promoted = [], []
     for p in sorted(seen.values(), key=lambda p: p["played_time"]):
+        if is_excluded(p["artist"], p["track"]):
+            continue
         r = by_key.get((norm(p["artist"]), norm_title(p["track"])))
         if r:
             promoted.append({**p, "artist": r["artist"], "track": r["track"]})
@@ -388,6 +403,10 @@ def merge_history(new: list[dict]) -> list[dict]:
             seen[play_id(p)] = p
             added += 1
     plays = sorted(seen.values(), key=lambda p: p["played_time"])
+    before = len(plays)
+    plays = [p for p in plays if not is_excluded(p["artist"], p["track"])]
+    if before != len(plays):
+        print(f"History: removed {before - len(plays)} spins of excluded tracks")
     HISTORY.parent.mkdir(exist_ok=True)
     HISTORY.write_text(json.dumps(plays, indent=1, ensure_ascii=False))
     print(f"History: {len(plays)} plays ({added} new)")
