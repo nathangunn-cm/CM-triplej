@@ -45,7 +45,7 @@ jobs:
         run: |
           git config user.name "spin-tracker-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/plays.json data/unlisted.json docs/data.json roster.csv
+          git add -A data docs roster.csv
           if git diff --cached --quiet; then echo "Nothing new to save"; exit 0; fi
           git commit -m "Spin sweep $(date -u +%F)"
           # Someone may have pushed (e.g. a code change) while this run was fetching.
