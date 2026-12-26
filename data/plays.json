@@ -25450,5 +25450,285 @@
   "artist": "Wade Forster",
   "track": "Anytime, Anywhere, Antoinette",
   "logged_as": "Wade Forster – Anytime, Anywhere, Antoinette"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-25T23:21:55+00:00",
+  "artist": "Mid Drift",
+  "track": "Madness",
+  "logged_as": "Mid Drift – Madness"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-25T23:38:27+00:00",
+  "artist": "Lara Buchanan",
+  "track": "Gold",
+  "logged_as": "Lara Buchanan – Gold"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-25T23:43:30+00:00",
+  "artist": "daezy",
+  "track": "I WANT YOU",
+  "logged_as": "Daezy – I WANT YOU"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-25T23:50:56+00:00",
+  "artist": "Juice Webster",
+  "track": "Pretty Please",
+  "logged_as": "Juice Webster – Pretty Please"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-26T00:54:02+00:00",
+  "artist": "Nathan Lamont",
+  "track": "Like We Used To",
+  "logged_as": "Nathan Lamont – Like We Used To"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-26T01:10:46+00:00",
+  "artist": "Sarah Grace Buckley",
+  "track": "Tequila & Mexico",
+  "logged_as": "Sarah Grace Buckley – Tequila & Mexico"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-26T01:12:08+00:00",
+  "artist": "Selve",
+  "track": "Weekends",
+  "logged_as": "Selve – Weekends"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-26T02:35:43+00:00",
+  "artist": "Piper Butcher",
+  "track": "Never Know You Again",
+  "logged_as": "Piper Butcher – Never Know You Again"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-26T02:52:48+00:00",
+  "artist": "Charlie O'Derry",
+  "track": "North Frontier",
+  "logged_as": "Charlie O'Derry – North Frontier"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-26T03:51:03+00:00",
+  "artist": "Norwood",
+  "track": "Radiator",
+  "logged_as": "Norwood – Radiator"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-26T04:00:56+00:00",
+  "artist": "daezy",
+  "track": "I WANT YOU",
+  "logged_as": "Daezy – I WANT YOU"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-26T04:10:54+00:00",
+  "artist": "Lara Buchanan",
+  "track": "Gold",
+  "logged_as": "Lara Buchanan – Gold"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-26T04:44:21+00:00",
+  "artist": "Juice Webster",
+  "track": "Pretty Please",
+  "logged_as": "Juice Webster – Pretty Please"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-26T04:47:46+00:00",
+  "artist": "Selve",
+  "track": "Weekends",
+  "logged_as": "Selve – Weekends"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-26T05:57:06+00:00",
+  "artist": "Wade Forster",
+  "track": "Anytime, Anywhere, Antoinette",
+  "logged_as": "Wade Forster – Anytime, Anywhere, Antoinette"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-26T06:36:16+00:00",
+  "artist": "Piper Butcher",
+  "track": "Never Know You Again",
+  "logged_as": "Piper Butcher – Never Know You Again"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-26T07:32:48+00:00",
+  "artist": "Charlie O'Derry",
+  "track": "North Frontier",
+  "logged_as": "Charlie O'Derry – North Frontier"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-26T08:50:31+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-26T08:58:48+00:00",
+  "artist": "Jack Botts",
+  "track": "Where I'm Meant To Be",
+  "logged_as": "Jack Botts – Where I'm Meant To Be"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-26T09:15:40+00:00",
+  "artist": "Charlie O'Derry",
+  "track": "North Frontier",
+  "logged_as": "Charlie O'Derry – North Frontier"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-26T09:57:21+00:00",
+  "artist": "Norwood",
+  "track": "Radiator",
+  "logged_as": "Norwood – Radiator"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-26T11:14:10+00:00",
+  "artist": "Nathan Lamont",
+  "track": "Like We Used To",
+  "logged_as": "Nathan Lamont – Like We Used To"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-26T11:23:56+00:00",
+  "artist": "daezy",
+  "track": "I WANT YOU",
+  "logged_as": "Daezy – I WANT YOU"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-26T11:47:26+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-26T13:07:00+00:00",
+  "artist": "Juice Webster",
+  "track": "Pretty Please",
+  "logged_as": "Juice Webster – Pretty Please"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-26T13:58:53+00:00",
+  "artist": "Charlie O'Derry",
+  "track": "North Frontier",
+  "logged_as": "Charlie O'Derry – North Frontier"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-26T14:44:41+00:00",
+  "artist": "Fanny Lumsden",
+  "track": "Traditions",
+  "logged_as": "Fanny Lumsden – Traditions"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-26T15:07:31+00:00",
+  "artist": "Piper Butcher",
+  "track": "Never Know You Again",
+  "logged_as": "Piper Butcher – Never Know You Again"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-26T15:17:16+00:00",
+  "artist": "Lucky",
+  "track": "Take It",
+  "logged_as": "Lucky – Take It"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-26T15:51:58+00:00",
+  "artist": "Lara Buchanan",
+  "track": "For Some Forsaken Reason",
+  "logged_as": "Lara Buchanan – For Some Forsaken Reason"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-26T16:50:34+00:00",
+  "artist": "Nathan Lamont",
+  "track": "Like We Used To",
+  "logged_as": "Nathan Lamont – Like We Used To"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-26T18:14:39+00:00",
+  "artist": "Norwood",
+  "track": "Radiator",
+  "logged_as": "Norwood – Radiator"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-26T18:17:29+00:00",
+  "artist": "daezy",
+  "track": "I WANT YOU",
+  "logged_as": "Daezy – I WANT YOU"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-26T18:29:34+00:00",
+  "artist": "Selve",
+  "track": "Weekends",
+  "logged_as": "Selve – Weekends"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-26T18:38:44+00:00",
+  "artist": "The Good Kids",
+  "track": "No Parks (At The Beach)",
+  "logged_as": "The Good Kids – No Parks (at the Beach)"
+ },
+ {
+  "station": "doublej",
+  "played_time": "2026-12-26T19:31:46+00:00",
+  "artist": "Fanny Lumsden",
+  "track": "By The River",
+  "logged_as": "Fanny Lumsden, Paul Kelly – By The River"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-26T19:52:20+00:00",
+  "artist": "Juice Webster",
+  "track": "Pretty Please",
+  "logged_as": "Juice Webster – Pretty Please"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-26T20:49:25+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-26T21:08:17+00:00",
+  "artist": "Charlie O'Derry",
+  "track": "North Frontier",
+  "logged_as": "Charlie O'Derry – North Frontier"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-26T21:14:55+00:00",
+  "artist": "Wade Forster",
+  "track": "Anytime, Anywhere, Antoinette",
+  "logged_as": "Wade Forster – Anytime, Anywhere, Antoinette"
  }
 ]
