@@ -1,118 +1,6 @@
 [
  {
   "station": "unearthed",
-  "played_time": "2026-08-28T23:33:42+00:00",
-  "artist": "Jack Botts",
-  "track": "Easy Come, Easy Go",
-  "logged_as": "Jack Botts – Easy Come, Easy Go"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-08-29T03:16:56+00:00",
-  "artist": "Le Shiv",
-  "track": "Gummy Bear",
-  "logged_as": "Le Shiv – Gummy Bear"
- },
- {
-  "station": "triplej",
-  "played_time": "2026-08-29T03:57:39+00:00",
-  "artist": "Selve",
-  "track": "Strange Romance",
-  "logged_as": "Selve – Strange Romance"
- },
- {
-  "station": "country",
-  "played_time": "2026-08-29T05:26:40+00:00",
-  "artist": "Fanny Lumsden",
-  "track": "Difficult Woman",
-  "logged_as": "Fanny Lumsden – Difficult Woman"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-08-29T05:26:50+00:00",
-  "artist": "Juice Webster",
-  "track": "Kind of Fantasy",
-  "logged_as": "Juice Webster – Kind of Fantasy"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-08-29T05:58:09+00:00",
-  "artist": "Coco Elise",
-  "track": "Rest my tyres",
-  "logged_as": "Coco Elise – Rest my tyres"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-08-29T07:51:22+00:00",
-  "artist": "The Good Kids",
-  "track": "Lean In",
-  "logged_as": "The Good Kids – Lean In"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-08-29T10:27:01+00:00",
-  "artist": "Lucky",
-  "track": "Clover",
-  "logged_as": "Lucky – Clover"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-08-29T12:52:36+00:00",
-  "artist": "Selve",
-  "track": "Breaking Into Heaven",
-  "logged_as": "Selve – Breaking Into Heaven"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-08-29T14:03:52+00:00",
-  "artist": "Le Shiv",
-  "track": "Gummy Bear",
-  "logged_as": "Le Shiv – Gummy Bear"
- },
- {
-  "station": "triplej",
-  "played_time": "2026-08-29T16:32:36+00:00",
-  "artist": "The Rions",
-  "track": "Welcome to the Conversation",
-  "logged_as": "The Rions – Welcome to the Conversation"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-08-29T17:09:20+00:00",
-  "artist": "Coco Elise",
-  "track": "Rest my tyres",
-  "logged_as": "Coco Elise – Rest my tyres"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-08-29T19:00:34+00:00",
-  "artist": "Juice Webster",
-  "track": "Kissing",
-  "logged_as": "Juice Webster – Kissing"
- },
- {
-  "station": "country",
-  "played_time": "2026-08-29T19:13:09+00:00",
-  "artist": "Nathan Lamont",
-  "track": "What Comes After",
-  "logged_as": "Nathan Lamont – What Comes After"
- },
- {
-  "station": "country",
-  "played_time": "2026-08-29T19:39:41+00:00",
-  "artist": "Fanny Lumsden",
-  "track": "Difficult Woman",
-  "logged_as": "Fanny Lumsden – Difficult Woman"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-08-29T22:12:08+00:00",
-  "artist": "Selve",
-  "track": "Run Boy Run",
-  "logged_as": "Selve – Run Boy Run"
- },
- {
-  "station": "unearthed",
   "played_time": "2026-08-29T22:56:30+00:00",
   "artist": "The Rions",
   "track": "How to Breathe",
@@ -7579,5 +7467,82 @@
   "artist": "Coco Elise",
   "track": "Avoid your stare",
   "logged_as": "Coco Elise – Avoid your stare"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-26T23:14:20+00:00",
+  "artist": "The Rions",
+  "track": "Scary Movies",
+  "logged_as": "The Rions – Scary Movies"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-27T00:46:39+00:00",
+  "artist": "Fanny Lumsden",
+  "track": "Roll On",
+  "logged_as": "Fanny Lumsden – Roll On"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-27T01:16:49+00:00",
+  "artist": "Jack Botts",
+  "track": "Days & Days",
+  "logged_as": "Jack Botts – Days & Days"
+ },
+ {
+  "station": "doublej",
+  "played_time": "2026-12-27T02:49:43+00:00",
+  "artist": "Norwood",
+  "track": "Bad Things",
+  "logged_as": "Norwood – Bad Things"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-27T04:25:24+00:00",
+  "artist": "Lucky",
+  "track": "Adored",
+  "logged_as": "Lucky – Adored"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-27T07:47:25+00:00",
+  "artist": "Fanny Lumsden",
+  "track": "Roll On",
+  "logged_as": "Fanny Lumsden – Roll On"
+ },
+ {
+  "station": "doublej",
+  "played_time": "2026-12-27T10:28:29+00:00",
+  "artist": "Norwood",
+  "track": "Wasting Time",
+  "logged_as": "Norwood – Wasting Time"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-27T12:47:10+00:00",
+  "artist": "Coco Elise",
+  "track": "His bed is on the beach",
+  "logged_as": "Coco Elise – His bed is on the beach"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-27T15:33:20+00:00",
+  "artist": "Fanny Lumsden",
+  "track": "Difficult Woman (Album Version)",
+  "logged_as": "Fanny Lumsden – Difficult Woman (Album Version)"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-27T18:45:31+00:00",
+  "artist": "Piper Butcher",
+  "track": "Better",
+  "logged_as": "Piper Butcher – Better"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-27T20:31:40+00:00",
+  "artist": "Juice Webster",
+  "track": "Hannah",
+  "logged_as": "Juice Webster – Hannah"
  }
 ]
