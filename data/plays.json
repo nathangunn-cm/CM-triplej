@@ -25940,5 +25940,89 @@
   "artist": "Norwood",
   "track": "Radiator",
   "logged_as": "Norwood – Radiator"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-27T22:45:30+00:00",
+  "artist": "Nathan Lamont",
+  "track": "Like We Used To",
+  "logged_as": "Nathan Lamont – Like We Used To"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-27T23:46:00+00:00",
+  "artist": "Lucky",
+  "track": "Take It",
+  "logged_as": "Lucky – Take It"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-27T23:49:52+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-28T00:37:37+00:00",
+  "artist": "Charlie O'Derry",
+  "track": "North Frontier",
+  "logged_as": "Charlie O'Derry – North Frontier"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-28T03:13:21+00:00",
+  "artist": "Teen Jesus and the Jean Teasers",
+  "track": "GO WASTE MY TIME",
+  "logged_as": "Teen Jesus and the Jean Teasers – GO WASTE MY TIME"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-28T04:22:12+00:00",
+  "artist": "Wade Forster",
+  "track": "Anytime, Anywhere, Antoinette",
+  "logged_as": "Wade Forster – Anytime, Anywhere, Antoinette"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-28T05:56:26+00:00",
+  "artist": "daezy",
+  "track": "I WANT YOU",
+  "logged_as": "Daezy – I WANT YOU"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-28T06:00:28+00:00",
+  "artist": "Lara Buchanan",
+  "track": "Gold",
+  "logged_as": "Lara Buchanan – Gold"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-28T06:13:04+00:00",
+  "artist": "Norwood",
+  "track": "Radiator",
+  "logged_as": "Norwood – Radiator"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-28T07:11:48+00:00",
+  "artist": "Juice Webster",
+  "track": "Pretty Please",
+  "logged_as": "Juice Webster – Pretty Please"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-28T08:03:47+00:00",
+  "artist": "Norwood",
+  "track": "Radiator",
+  "logged_as": "Norwood – Radiator"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-28T08:22:10+00:00",
+  "artist": "Mid Drift",
+  "track": "Madness",
+  "logged_as": "Mid Drift – Madness"
  }
 ]
