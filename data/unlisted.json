@@ -1,103 +1,5 @@
 [
  {
-  "station": "unearthed",
-  "played_time": "2026-09-01T00:42:38+00:00",
-  "artist": "Juice Webster",
-  "track": "Kind of Fantasy",
-  "logged_as": "Juice Webster – Kind of Fantasy"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-09-01T03:20:34+00:00",
-  "artist": "Le Shiv",
-  "track": "Gummy Bear",
-  "logged_as": "Le Shiv – Gummy Bear"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-09-01T03:38:37+00:00",
-  "artist": "Selve",
-  "track": "Run Boy Run",
-  "logged_as": "Selve – Run Boy Run"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-09-01T06:32:20+00:00",
-  "artist": "Coco Elise",
-  "track": "Rest my tyres",
-  "logged_as": "Coco Elise – Rest my tyres"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-09-01T07:40:29+00:00",
-  "artist": "Juice Webster",
-  "track": "Kind of Fantasy",
-  "logged_as": "Juice Webster – Kind of Fantasy"
- },
- {
-  "station": "country",
-  "played_time": "2026-09-01T10:11:44+00:00",
-  "artist": "Fanny Lumsden",
-  "track": "Difficult Woman",
-  "logged_as": "Fanny Lumsden – Difficult Woman"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-09-01T13:24:19+00:00",
-  "artist": "Juice Webster",
-  "track": "Kissing",
-  "logged_as": "Juice Webster – Kissing"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-09-01T13:43:57+00:00",
-  "artist": "daezy",
-  "track": "The Cycle",
-  "logged_as": "Daezy – The Cycle"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-09-01T16:18:46+00:00",
-  "artist": "Le Shiv",
-  "track": "Gummy Bear",
-  "logged_as": "Le Shiv – Gummy Bear"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-09-01T17:43:19+00:00",
-  "artist": "Selve",
-  "track": "Creature of the Night",
-  "logged_as": "Selve – Creature of the Night"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-09-01T19:18:11+00:00",
-  "artist": "Coco Elise",
-  "track": "Colour The Stencil",
-  "logged_as": "Coco Elise – Colour The Stencil"
- },
- {
-  "station": "country",
-  "played_time": "2026-09-01T19:46:54+00:00",
-  "artist": "Fanny Lumsden",
-  "track": "Difficult Woman",
-  "logged_as": "Fanny Lumsden – Difficult Woman"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-09-01T22:02:14+00:00",
-  "artist": "Juice Webster",
-  "track": "Kind of Fantasy",
-  "logged_as": "Juice Webster – Kind of Fantasy"
- },
- {
-  "station": "triplej",
-  "played_time": "2026-09-01T23:11:26+00:00",
-  "artist": "The Rions",
-  "track": "Anakin",
-  "logged_as": "The Rions – Anakin"
- },
- {
   "station": "triplej",
   "played_time": "2026-09-02T02:53:57+00:00",
   "artist": "Mid Drift",
@@ -7481,5 +7383,82 @@
   "artist": "The Rions",
   "track": "Welcome to the Conversation",
   "logged_as": "The Rions – Welcome to the Conversation"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-30T03:26:27+00:00",
+  "artist": "Lucky",
+  "track": "Adored",
+  "logged_as": "Lucky – Adored"
+ },
+ {
+  "station": "doublej",
+  "played_time": "2026-12-30T04:25:37+00:00",
+  "artist": "Norwood",
+  "track": "Wasting Time",
+  "logged_as": "Norwood – Wasting Time"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-30T07:01:31+00:00",
+  "artist": "Coco Elise",
+  "track": "Avoid your stare",
+  "logged_as": "Coco Elise – Avoid your stare"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-30T10:21:40+00:00",
+  "artist": "The Good Kids",
+  "track": "Lean In",
+  "logged_as": "The Good Kids – Lean In"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-30T14:24:46+00:00",
+  "artist": "Jack Botts",
+  "track": "Flicker",
+  "logged_as": "Jack Botts – Flicker"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-30T16:01:56+00:00",
+  "artist": "Coco Elise",
+  "track": "Avoid your stare",
+  "logged_as": "Coco Elise – Avoid your stare"
+ },
+ {
+  "station": "doublej",
+  "played_time": "2026-12-30T17:20:16+00:00",
+  "artist": "Norwood",
+  "track": "Wasting Time",
+  "logged_as": "Norwood – Wasting Time"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-30T19:56:23+00:00",
+  "artist": "Teen Jesus and the Jean Teasers",
+  "track": "BALCONY",
+  "logged_as": "Teen Jesus and the Jean Teasers – BALCONY"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-30T22:22:41+00:00",
+  "artist": "Fanny Lumsden",
+  "track": "Dig",
+  "logged_as": "Fanny Lumsden – Dig"
+ },
+ {
+  "station": "doublej",
+  "played_time": "2026-12-30T23:21:28+00:00",
+  "artist": "Norwood",
+  "track": "Bad Things",
+  "logged_as": "Norwood – Bad Things"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-31T00:15:05+00:00",
+  "artist": "Wade Forster",
+  "track": "Honky-Tonk Bulldoggin' Man",
+  "logged_as": "Wade Forster – Honky-Tonk Bulldoggin' Man"
  }
 ]
