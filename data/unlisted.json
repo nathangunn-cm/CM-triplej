@@ -1,96 +1,5 @@
 [
  {
-  "station": "triplej",
-  "played_time": "2026-09-02T02:53:57+00:00",
-  "artist": "Mid Drift",
-  "track": "Whiplash",
-  "logged_as": "Mid Drift – Whiplash"
- },
- {
-  "station": "country",
-  "played_time": "2026-09-02T04:12:29+00:00",
-  "artist": "Fanny Lumsden",
-  "track": "Difficult Woman",
-  "logged_as": "Fanny Lumsden – Difficult Woman"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-09-02T06:23:23+00:00",
-  "artist": "Selve",
-  "track": "Run Boy Run",
-  "logged_as": "Selve – Run Boy Run"
- },
- {
-  "station": "country",
-  "played_time": "2026-09-02T08:46:22+00:00",
-  "artist": "Wade Forster",
-  "track": "Strange",
-  "logged_as": "Wade Forster – Strange"
- },
- {
-  "station": "country",
-  "played_time": "2026-09-02T09:20:36+00:00",
-  "artist": "Norwood",
-  "track": "Wasting Time",
-  "logged_as": "Norwood – Wasting Time"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-09-02T13:50:10+00:00",
-  "artist": "Le Shiv",
-  "track": "Gummy Bear",
-  "logged_as": "Le Shiv – Gummy Bear"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-09-02T13:55:38+00:00",
-  "artist": "Coco Elise",
-  "track": "Rest my tyres",
-  "logged_as": "Coco Elise – Rest my tyres"
- },
- {
-  "station": "country",
-  "played_time": "2026-09-02T14:36:11+00:00",
-  "artist": "Wade Forster",
-  "track": "Last Of A Dying Breed",
-  "logged_as": "Wade Forster – Last Of A Dying Breed"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-09-02T14:48:43+00:00",
-  "artist": "Mid Drift",
-  "track": "Whiplash",
-  "logged_as": "Mid Drift – Whiplash"
- },
- {
-  "station": "triplej",
-  "played_time": "2026-09-02T17:46:38+00:00",
-  "artist": "The Rions",
-  "track": "How to Breathe",
-  "logged_as": "The Rions, Matt Corby – How to Breathe"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-09-02T21:38:09+00:00",
-  "artist": "Le Shiv",
-  "track": "Gummy Bear",
-  "logged_as": "Le Shiv – Gummy Bear"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-09-02T21:50:03+00:00",
-  "artist": "The Grogans",
-  "track": "Nowhere To Be",
-  "logged_as": "The Grogans – Nowhere To Be"
- },
- {
-  "station": "unearthed",
-  "played_time": "2026-09-02T23:27:26+00:00",
-  "artist": "Selve",
-  "track": "Run Boy Run",
-  "logged_as": "Selve – Run Boy Run"
- },
- {
   "station": "country",
   "played_time": "2026-09-03T00:27:18+00:00",
   "artist": "Fanny Lumsden",
@@ -7460,5 +7369,82 @@
   "artist": "Wade Forster",
   "track": "Honky-Tonk Bulldoggin' Man",
   "logged_as": "Wade Forster – Honky-Tonk Bulldoggin' Man"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-31T02:34:36+00:00",
+  "artist": "Fanny Lumsden",
+  "track": "Roll On",
+  "logged_as": "Fanny Lumsden – Roll On"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-31T03:30:42+00:00",
+  "artist": "Casey Barnes",
+  "track": "Solid Rock",
+  "logged_as": "Casey Barnes – Solid Rock"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2026-12-31T04:32:55+00:00",
+  "artist": "Juice Webster",
+  "track": "Black Coat, Black Skirt",
+  "logged_as": "Juice Webster – Black Coat, Black Skirt"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-31T04:57:33+00:00",
+  "artist": "Coco Elise",
+  "track": "Porcelain Tiles",
+  "logged_as": "Coco Elise – Porcelain Tiles"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-31T07:06:07+00:00",
+  "artist": "Ocean Alley",
+  "track": "The Comedown",
+  "logged_as": "Ocean Alley – The Comedown"
+ },
+ {
+  "station": "country",
+  "played_time": "2026-12-31T07:58:59+00:00",
+  "artist": "Wade Forster",
+  "track": "Gooseneck Party",
+  "logged_as": "Wade Forster – Gooseneck Party"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-31T10:36:38+00:00",
+  "artist": "Mid Drift",
+  "track": "Whiplash",
+  "logged_as": "Mid Drift – Whiplash"
+ },
+ {
+  "station": "doublej",
+  "played_time": "2026-12-31T17:21:35+00:00",
+  "artist": "Norwood",
+  "track": "Bad Things",
+  "logged_as": "Norwood – Bad Things"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-31T20:29:04+00:00",
+  "artist": "Le Shiv",
+  "track": "Gummy Bear",
+  "logged_as": "Le Shiv – Gummy Bear"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-31T20:41:15+00:00",
+  "artist": "Teen Jesus and the Jean Teasers",
+  "track": "See You In A Bit (I Still Care)",
+  "logged_as": "Teen Jesus And The Jean Teasers – See You In A Bit (I Still Care)"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2026-12-31T22:03:24+00:00",
+  "artist": "Coco Elise",
+  "track": "His bed is on the beach",
+  "logged_as": "Coco Elise – His bed is on the beach"
  }
 ]
