@@ -26829,5 +26829,243 @@
   "artist": "Charlie O'Derry",
   "track": "North Frontier",
   "logged_as": "Charlie O'Derry – North Frontier"
+ },
+ {
+  "station": "country",
+  "played_time": "2027-01-01T00:19:29+00:00",
+  "artist": "Piper Butcher",
+  "track": "Never Know You Again",
+  "logged_as": "Piper Butcher – Never Know You Again"
+ },
+ {
+  "station": "country",
+  "played_time": "2027-01-01T00:38:19+00:00",
+  "artist": "Nathan Lamont",
+  "track": "Like We Used To",
+  "logged_as": "Nathan Lamont – Like We Used To"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2027-01-01T01:16:00+00:00",
+  "artist": "Mid Drift",
+  "track": "Red Lights",
+  "logged_as": "Mid Drift – Red Lights"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2027-01-01T04:38:53+00:00",
+  "artist": "Lara Buchanan",
+  "track": "Gold",
+  "logged_as": "Lara Buchanan – Gold"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2027-01-01T04:51:14+00:00",
+  "artist": "Juice Webster",
+  "track": "Pretty Please",
+  "logged_as": "Juice Webster – Pretty Please"
+ },
+ {
+  "station": "country",
+  "played_time": "2027-01-01T05:38:28+00:00",
+  "artist": "Norwood",
+  "track": "Radiator",
+  "logged_as": "Norwood – Radiator"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2027-01-01T06:16:48+00:00",
+  "artist": "daezy",
+  "track": "HERE FOR THE LOVE",
+  "logged_as": "Daezy – Here For The Love"
+ },
+ {
+  "station": "country",
+  "played_time": "2027-01-01T07:39:01+00:00",
+  "artist": "Charlie O'Derry",
+  "track": "North Frontier",
+  "logged_as": "Charlie O'Derry – North Frontier"
+ },
+ {
+  "station": "country",
+  "played_time": "2027-01-01T09:04:38+00:00",
+  "artist": "Wade Forster",
+  "track": "Anytime, Anywhere, Antoinette",
+  "logged_as": "Wade Forster – Anytime, Anywhere, Antoinette"
+ },
+ {
+  "station": "country",
+  "played_time": "2027-01-01T09:53:59+00:00",
+  "artist": "Nathan Lamont",
+  "track": "Like We Used To",
+  "logged_as": "Nathan Lamont – Like We Used To"
+ },
+ {
+  "station": "country",
+  "played_time": "2027-01-01T10:23:55+00:00",
+  "artist": "Piper Butcher",
+  "track": "Never Know You Again",
+  "logged_as": "Piper Butcher – Never Know You Again"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2027-01-01T11:12:21+00:00",
+  "artist": "Lara Buchanan",
+  "track": "Only Once",
+  "logged_as": "Lara Buchanan – Only Once"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2027-01-01T11:41:54+00:00",
+  "artist": "Selve",
+  "track": "Weekends",
+  "logged_as": "Selve – Weekends"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2027-01-01T13:15:56+00:00",
+  "artist": "Lucky",
+  "track": "Take It",
+  "logged_as": "Lucky – Take It"
+ },
+ {
+  "station": "country",
+  "played_time": "2027-01-01T13:45:39+00:00",
+  "artist": "Norwood",
+  "track": "Radiator",
+  "logged_as": "Norwood – Radiator"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2027-01-01T16:16:27+00:00",
+  "artist": "The Good Kids",
+  "track": "No Parks (At The Beach)",
+  "logged_as": "The Good Kids – No Parks (at the Beach)"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2027-01-01T16:30:13+00:00",
+  "artist": "The Grogans",
+  "track": "One Step At A Time",
+  "logged_as": "The Grogans – One Step At A Time"
+ },
+ {
+  "station": "country",
+  "played_time": "2027-01-01T17:58:37+00:00",
+  "artist": "Nathan Lamont",
+  "track": "Like We Used To",
+  "logged_as": "Nathan Lamont – Like We Used To"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2027-01-01T18:01:54+00:00",
+  "artist": "Piper Butcher",
+  "track": "Never Know You Again",
+  "logged_as": "Piper Butcher – Never Know You Again"
+ },
+ {
+  "station": "country",
+  "played_time": "2027-01-01T18:15:17+00:00",
+  "artist": "Charlie O'Derry",
+  "track": "North Frontier",
+  "logged_as": "Charlie O'Derry – North Frontier"
+ },
+ {
+  "station": "country",
+  "played_time": "2027-01-01T18:48:49+00:00",
+  "artist": "Wade Forster",
+  "track": "Anytime, Anywhere, Antoinette",
+  "logged_as": "Wade Forster – Anytime, Anywhere, Antoinette"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2027-01-01T19:13:18+00:00",
+  "artist": "Juice Webster",
+  "track": "Pretty Please",
+  "logged_as": "Juice Webster – Pretty Please"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2027-01-01T19:21:09+00:00",
+  "artist": "Charlie O'Derry",
+  "track": "North Frontier",
+  "logged_as": "Charlie O'Derry – North Frontier"
+ },
+ {
+  "station": "country",
+  "played_time": "2027-01-01T19:27:14+00:00",
+  "artist": "Piper Butcher",
+  "track": "Never Know You Again",
+  "logged_as": "Piper Butcher – Never Know You Again"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2027-01-01T19:35:06+00:00",
+  "artist": "Norwood",
+  "track": "Lonesome",
+  "logged_as": "Norwood – Lonesome"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2027-01-01T20:22:00+00:00",
+  "artist": "Lucky",
+  "track": "Take It",
+  "logged_as": "Lucky – Take It"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2027-01-01T20:43:18+00:00",
+  "artist": "daezy",
+  "track": "I WANT YOU",
+  "logged_as": "Daezy – I WANT YOU"
+ },
+ {
+  "station": "country",
+  "played_time": "2027-01-01T20:47:03+00:00",
+  "artist": "Fanny Lumsden",
+  "track": "By The River",
+  "logged_as": "Fanny Lumsden, Paul Kelly – By The River"
+ },
+ {
+  "station": "country",
+  "played_time": "2027-01-01T22:09:52+00:00",
+  "artist": "Nathan Lamont",
+  "track": "Like We Used To",
+  "logged_as": "Nathan Lamont – Like We Used To"
+ },
+ {
+  "station": "triplej",
+  "played_time": "2027-01-01T22:43:04+00:00",
+  "artist": "Teen Jesus and the Jean Teasers",
+  "track": "GO WASTE MY TIME",
+  "logged_as": "Teen Jesus and the Jean Teasers – GO WASTE MY TIME"
+ },
+ {
+  "station": "country",
+  "played_time": "2027-01-01T22:44:24+00:00",
+  "artist": "Norwood",
+  "track": "Radiator",
+  "logged_as": "Norwood – Radiator"
+ },
+ {
+  "station": "country",
+  "played_time": "2027-01-01T23:36:34+00:00",
+  "artist": "Casey Barnes",
+  "track": "Still In The Fight",
+  "logged_as": "Casey Barnes – STILL IN THE FIGHT"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2027-01-01T23:38:31+00:00",
+  "artist": "Lara Buchanan",
+  "track": "Gold",
+  "logged_as": "Lara Buchanan – Gold"
+ },
+ {
+  "station": "unearthed",
+  "played_time": "2027-01-01T23:50:49+00:00",
+  "artist": "Juice Webster",
+  "track": "Pretty Please",
+  "logged_as": "Juice Webster – Pretty Please"
  }
 ]
